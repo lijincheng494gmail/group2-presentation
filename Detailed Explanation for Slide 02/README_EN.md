@@ -274,24 +274,201 @@ The saturating predation flux in the original model. This equivalent decompositi
 <details>
 <summary><b>③ Predator Growth — emxy/(β + y)</b></summary>
 
+![Predator gain G = eP = emxy/(β+y)](equations/eq-033.svg)
 
-![eP(x,y)=(emxy)/(β+y).](equations/eq-019.svg)
+The expression multiplies the feeding flux P(x,y), developed in the preceding section, by the conversion coefficient e. Its two components are the **predation flux** and **conversion efficiency**.
 
+### Step 1 — Shared Predation Flux
 
-*Detailed construction and teaching examples to be added.*
+We previously obtained the prey loss flux:
+
+![P(x,y) = mxy/(β+y)](equations/eq-018.svg)
+
+It represents prey density lost to consumption per unit time. For predators, the same feeding process provides resources for growth.
+
+![Prey loss −P is converted into predator gain +eP](figures/conversion-flow.svg)
+
+*The same feeding process causes prey loss and predator gain. The unconverted-resource branch illustrates a teaching example with common biomass units.*
+
+The prey equation contains −P, while the predator equation contains +eP. This is a **coupling relationship** between the two ODEs. There are not two independent feeding processes; the same flux has different effects on the two populations.
+
+### Step 2 — Conversion Efficiency
+
+Why multiply by e?
+
+Consumed prey cannot generally be converted into predators on a one-to-one numerical basis. For example, suppose both populations are measured in the same biomass units. Of 10 units of prey biomass consumed per unit time, 4 become new predator biomass.
+
+![e = 4/10 = 0.4, G = eP = 4](equations/eq-034.svg)
+
+![Biomass allocation at different conversion efficiencies](figures/conversion-efficiency.svg)
+
+Fix prey loss at P = 10:
+
+| Conversion efficiency e | Predator gain eP | Unconverted amount (common biomass units) |
+| ---: | ---: | ---: |
+| 0.2 | 2 | 8 |
+| 0.4 | 4 | 6 |
+| 0.8 | 8 | 2 |
+| 1.0 | 10 | 0 |
+
+**Mathematical meaning:** At fixed P, predator gain is proportional to e. Changing e changes the scale of the gain.
+
+**Ecological meaning:** Part of the consumed resources may contribute to new biomass; the remainder may be used in metabolism or not assimilated.
+
+The original model assumes e > 0, not necessarily e ≤ 1. If prey and predator densities have different units, e also performs unit conversion and its numerical value need not be below 1. The proportional allocation above assumes common biomass units.
+
+### Step 3 — Constructing the Predator Growth Term
+
+Follow the construction in ②:
+
+1. Start with mass-action predation P₀(x,y) = axy.
+2. Add conversion efficiency to obtain G₀(x,y) = eaxy.
+3. Add the predator interference factor H(y) = 1/(1+y/β).
+4. Set a = m/β to obtain the original model.
+
+![Step-by-step construction of G(x,y) from mass action](equations/eq-035.svg)
+
+The growth term introduces no separate feeding mechanism. It multiplies the original feeding flux by the conversion coefficient.
+
+### Step 4 — Total vs Per-capita Growth
+
+Here growth means the positive contribution from feeding alone, before mortality.
+
+![Total predator gain G and per-capita gain G/y](equations/eq-036.svg)
+
+![Total and per-capita predator gain](figures/predator-gain-comparison.svg)
+
+*Fix x = 10, m = 2, β = 4 and e = 0.4. The total gain on the left increases and approaches emx; the per-capita gain on the right decreases as predator density increases.*
+
+![Total gain approaches emx; per-capita gain approaches zero](equations/eq-037.svg)
+
+Multiplication by the positive coefficient e preserves the shape and monotonicity of the original feeding response. It is a vertical scaling.
+
+This is not yet the net predator growth rate. Natural mortality must also be subtracted.
 
 </details>
 
 <details>
 <summary><b>④ Predator Mortality — dy</b></summary>
 
+![Natural mortality flux D(y)=dy](equations/eq-020.svg)
 
-![D(y)=dy.](equations/eq-020.svg)
+This is the classical **Linear Mortality Model**.
 
+### Step 1 — Why is mortality proportional to population density?
 
-*Detailed construction and teaching examples to be added.*
+Assume every predator has the same constant instantaneous per-capita mortality rate d. The total mortality flux is the per-capita mortality rate multiplied by predator density.
+
+![D(y)=dy; D(y)/y=d](equations/eq-038.svg)
+
+Set d = 0.2:
+
+| Predator density y | Per-capita mortality d | Total mortality flux dy |
+| ---: | ---: | ---: |
+| 50 | 0.2 | 10 |
+| 100 | 0.2 | 20 |
+| 200 | 0.2 | 40 |
+
+![Linear mortality flux versus predator density](figures/linear-mortality.svg)
+
+Doubling predator density doubles the total mortality flux, while instantaneous per-capita mortality remains d.
+
+Note that d is an instantaneous rate per unit time, not the fraction that necessarily dies during a finite time interval.
+
+### Step 2 — Exponential Decay
+
+If prey are absent (x = 0), the feeding contribution vanishes and only mortality remains. We solve this equation by separation of variables.
+
+![Separation of variables gives y(t)=y₀ exp(−dt)](equations/eq-039.svg)
+
+Integration gives ln y = −dt + C. Substituting the initial condition y(0) = y₀ > 0 gives the analytical solution. Fix the initial predator density at y₀ = 100 and compare different mortality rates:
+
+![Exponential decay at different mortality rates](figures/mortality-decay.svg)
+
+| Mortality d | y(0) | y(5) | y(10) |
+| ---: | ---: | ---: | ---: |
+| 0.1 | 100 | 60.65 | 36.79 |
+| 0.2 | 100 | 36.79 | 13.53 |
+| 0.5 | 100 | 8.21 | 0.67 |
+| 1.0 | 100 | 0.67 | 0.0045 |
+
+A larger d produces faster decay in the absence of food. The mortality flux is linear in population density, while the population trajectory is exponential in time.
+
+### Step 3 — Half-life
+
+The half-life is the time needed for population density to fall to half its initial value. Set y(t₁/₂) = y₀/2 and take natural logarithms.
+
+![Half-life t₁/₂ = ln(2)/d](equations/eq-040.svg)
+
+| Mortality d | Half-life t₁/₂ |
+| ---: | ---: |
+| 0.1 | 6.931 |
+| 0.2 | 3.466 |
+| 0.5 | 1.386 |
+| 1.0 | 0.693 |
+
+Doubling mortality halves the half-life. The horizontal dashed line at y = 50 in the decay figure marks half of the initial density. Its intersection with each curve gives that curve's half-life.
+
+For a strictly positive initial density, exponential decay remains positive at every finite time, but tends to zero in the long run.
+
+![Finite-time positivity and convergence to zero](equations/eq-041.svg)
+
+This illustrates the distinction between strict positivity and extinction. The calculation applies to the mortality-only subsystem without prey; the full coupled system also includes gain from feeding.
 
 </details>
+
+
+<details>
+<summary><b>⑤ Combining Predator Growth and Mortality (Net Predator Growth) — eP − dy</b></summary>
+
+The predator equation contains two competing mechanisms: gain through feeding and loss through natural mortality.
+
+### Numerical Example
+
+Use the preceding parameters x = 10, m = 2 and β = 4, and fix the current predator density at y = 4. This gives
+
+![P(10,4)=10; net predator growth = 10e − 4d](equations/eq-042.svg)
+
+For example, fix e = 0.4. The feeding contribution is 4 units. Compare three different mortality rates.
+
+| Conversion e | Mortality d | Feeding gain eP | Mortality dy | Net growth dy/dt | Current trend |
+| ---: | ---: | ---: | ---: | ---: | --- |
+| 0.4 | 0.5 | 4 | 2 | +2 | Increases |
+| 0.4 | 1.0 | 4 | 4 | 0 | Instantaneous balance |
+| 0.4 | 1.5 | 4 | 6 | −2 | Decreases |
+| 0.8 | 0.5 | 8 | 2 | +6 | Increases |
+
+![Numerical comparison of predator gain and mortality](figures/net-growth.svg)
+
+These are instantaneous rates at the stated population densities, not long-term predictions of the coupled system. An instantaneous dy/dt = 0 does not imply an equilibrium of the full system, because prey density may still change.
+
+### Net Per-capita Growth Rate
+
+Factor y out of the predator equation:
+
+![Predator net growth and net per-capita growth](equations/eq-043.svg)
+
+The term inside the parentheses is the net per-capita growth rate: per-capita gain from feeding minus per-capita natural mortality. This is the expression used on Slide 03 to derive the invasion threshold.
+
+</details>
+
+### Model Construction Summary
+
+![Coupled prey growth, feeding, conversion and mortality](figures/model-construction.svg)
+
+![Full coupled model: prey growth minus predation; converted gain minus mortality](equations/eq-044.svg)
+
+| Mathematical component | Mechanism introduced |
+| --- | --- |
+| rx | Basic exponential growth |
+| 1 − x/k | Resource limitation |
+| 1 + αx | Positive density dependence (initial per-capita facilitation when αk > 1) |
+| xy | Encounters between populations |
+| 1/(1+y/β) | Predator interference |
+| e | Conversion of consumed prey |
+| dy | Linear natural mortality |
+
+The two-dimensional nonlinear ODE combines these simple mathematical mechanisms. Sections 2.3 and 2.4 below prove the two statements on Slide 02 about weak Allee growth and predator interference.
 
 ## 2.3 Weak Allee Growth
 

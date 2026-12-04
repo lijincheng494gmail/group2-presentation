@@ -197,3 +197,75 @@ A(x)=\underbrace{rx}_{\text{basic growth}}\underbrace{\left(1-\frac{x}{k}\right)
 ```tex
 \begin{aligned}P(x,y)&=\frac{mxy}{\beta+y}\\&=\underbrace{\frac{m}{\beta}}_{\text{basic coefficient}}\underbrace{xy}_{\text{encounters}}\underbrace{\frac{1}{1+y/\beta}}_{\text{interference factor}}.\end{aligned}
 ```
+
+## eq-033.svg
+
+```tex
+\boxed{G(x,y)=eP(x,y)=\frac{emxy}{\beta+y}}
+```
+
+## eq-034.svg
+
+```tex
+e=\frac{4}{10}=0.4,\qquad G=eP=0.4\times10=4.
+```
+
+## eq-035.svg
+
+```tex
+\begin{aligned}P_0(x,y)&=axy,\\G_0(x,y)&=eaxy,\\G(x,y)&=eaxy\frac{1}{1+y/\beta}=\frac{emxy}{\beta+y},\quad a=\frac{m}{\beta}.\end{aligned}
+```
+
+## eq-036.svg
+
+```tex
+\begin{aligned}G(x,y)&=\frac{emxy}{\beta+y},\\\frac{G(x,y)}{y}&=\frac{emx}{\beta+y}\quad(y>0).\end{aligned}
+```
+
+## eq-037.svg
+
+```tex
+\begin{aligned}\lim_{y\to\infty}G(x,y)&=emx,\\\lim_{y\to\infty}\frac{G(x,y)}{y}&=0.\end{aligned}
+```
+
+## eq-038.svg
+
+```tex
+D(y)=dy,\qquad \frac{D(y)}{y}=d\quad(y>0).
+```
+
+## eq-039.svg
+
+```tex
+\begin{aligned}\dot y&=-dy,\\\frac{1}{y}\,dy&=-d\,dt,\\\ln y&=-dt+C,\\y(t)&=\boxed{y_0\exp(-dt)}.\end{aligned}
+```
+
+## eq-040.svg
+
+```tex
+\begin{aligned}y(t_{1/2})&=\frac{y_0}{2}=y_0\exp(-dt_{1/2}),\\-\ln2&=-dt_{1/2},\\t_{1/2}&=\boxed{\frac{\ln2}{d}}.\end{aligned}
+```
+
+## eq-041.svg
+
+```tex
+y(t)>0\quad(t<\infty),\qquad \lim_{t\to\infty}y(t)=0.
+```
+
+## eq-042.svg
+
+```tex
+\begin{aligned}P(10,4)&=\frac{2\times10\times4}{4+4}=10,\\\dot y&=10e-4d.\end{aligned}
+```
+
+## eq-043.svg
+
+```tex
+\begin{aligned}\dot y&=\frac{emxy}{\beta+y}-dy\\&=y\left(\frac{emx}{\beta+y}-d\right),\\\frac{\dot y}{y}&=\boxed{\frac{emx}{\beta+y}-d}\quad(y>0).\end{aligned}
+```
+
+## eq-044.svg
+
+```tex
+\boxed{\begin{aligned}\dot x&=A(x)-P(x,y),\\\dot y&=eP(x,y)-D(y).\end{aligned}}
+```
