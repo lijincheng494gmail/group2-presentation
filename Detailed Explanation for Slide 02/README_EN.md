@@ -221,7 +221,7 @@ At fixed x&gt;0, total intake no longer increases without bound as predator dens
 
 ![Mass-action and saturating predation](figures/total-intake.svg)
 
-*Teaching example: x=10, m=2, β=4. The mass-action model uses the same low-density feeding coefficient, a=m/β=0.5.*
+*Teaching example: x=10, m=2, β=4. The mass-action model uses the same low-density feeding coefficient, a=m/β=0.5. The saturation line denotes mx; in this example, mx = 2 × 10 = 20.*
 
 ### Step 4 — Total vs Per-capita Intake
 

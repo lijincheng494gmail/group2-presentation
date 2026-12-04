@@ -57,7 +57,7 @@
 | 2 | 7.39 |
 | 3 | 20.09 |
 
-![指数增长](figures/exponential-step.svg)
+![指数增长](figures/exponential-step-zh.svg)
 
 没有环境资源限制，种群不会自行停在某个有限密度。
 
@@ -83,7 +83,7 @@
 ![x(t)=(k)/(1+(k/x_0−1)e^(−rt))⟶k.](equations/eq-005.svg)
 
 
-![逻辑斯蒂增长](figures/logistic-step.svg)
+![逻辑斯蒂增长](figures/logistic-step-zh.svg)
 
 **加入 1 − x/k 改变了什么？** 原来人均增长率始终为 r；现在随密度线性下降。负密度依赖（Negative Density Dependence）引入了有限环境容量。
 
@@ -115,17 +115,17 @@
 | 8 | 0.20 | 0.84 |
 | 10 | 0.00 | 0.00 |
 
-![人均增长率对比](figures/per-capita-growth.svg)
+![人均增长率对比](figures/per-capita-growth-zh.svg)
 
 Logistic 从一开始就下降；Weak Allee 先升后降。两者都在 k 处为零，所以环境容量不变。
 
 ### 三种模型的图像对照
 
-![三个增长模型的时间轨迹](figures/growth-trajectories.svg)
+![三个增长模型的时间轨迹](figures/growth-trajectories-zh.svg)
 
 *教学演示：r=1, k=10, α=0.4, x₀=1。横轴为时间，纵轴为猎物密度。指数与 Logistic 曲线为解析解，Weak Allee 曲线为 RK4 数值积分。*
 
-![三种模型的人均增长率](figures/per-capita-growth.svg)
+![三种模型的人均增长率](figures/per-capita-growth-zh.svg)
 
 *横轴为猎物密度，纵轴为人均增长率。指数模型为常数，Logistic 线性下降，Weak Allee 在低密度先升后降。*
 
@@ -158,7 +158,7 @@ Logistic 从一开始就下降；Weak Allee 先升后降。两者都在 k 处为
 - 捕食者密度翻倍，相遇机会翻倍。
 - 两个种群密度同时翻倍，相遇机会变为四倍。
 
-![潜在猎物与捕食者配对](figures/mass-action-pairs.svg)
+![潜在猎物与捕食者配对](figures/mass-action-pairs-zh.svg)
 
 *示意：3 个猎物与 2 个捕食者有 6 种潜在配对，6 个猎物与 2 个捕食者有 12 种。配对只是解释乘积形式，并非每次相遇都会发生捕食。*
 
@@ -199,7 +199,7 @@ Logistic 从一开始就下降；Weak Allee 先升后降。两者都在 k 处为
 | 12 | 0.25 | 25% |
 | 36 | 0.1 | 10% |
 
-![捕食者干扰因子](figures/interference-factor.svg)
+![捕食者干扰因子](figures/interference-factor-zh.svg)
 
 *比较不同 β 值；曲线始终从 1 开始，并在 y=β 处降到 1/2。此处比较的是归一化修正因子本身。*
 
@@ -219,9 +219,9 @@ Logistic 从一开始就下降；Weak Allee 先升后降。两者都在 k 处为
 
 固定 x&gt;0，总捕食通量不再随 y 线性无限增长，而是趋于饱和值 mx。当 y=β 时，P(x,β)=mx/2。
 
-![质量作用捕食与饱和捕食对照](figures/total-intake.svg)
+![质量作用捕食与饱和捕食对照](figures/total-intake-zh.svg)
 
-*教学演示：固定 x=10, m=2, β=4，基础模型取相同的低密度捕食系数 a=m/β=0.5。*
+*教学演示：固定 x=10, m=2, β=4，基础模型取相同的低密度捕食系数 a=m/β=0.5。虚线标出的饱和值是 mx；在这组数值中，mx = 2 × 10 = 20。*
 
 ### Step 4 — 总捕食量与个体捕食量（Total vs Per-capita Intake）
 
@@ -231,7 +231,7 @@ Logistic 从一开始就下降；Weak Allee 先升后降。两者都在 k 处为
 ![P(x,y)=(mxy)/(β+y), I(x,y)=(P(x,y))/(y)=(mx)/(β+y) (y&gt;0).](equations/eq-015.svg)
 
 
-![总捕食量与个体捕食量并排对比](figures/intake-comparison.svg)
+![总捕食量与个体捕食量并排对比](figures/intake-comparison-zh.svg)
 
 **左图：** 总捕食量增加，但趋于饱和。**右图：** 个体平均捕食量持续下降。
 
@@ -338,7 +338,7 @@ Slide 2 的陈述：在 αk&gt;1 时，无捕食的稀少猎物仍能增长，�
 
 </details>
 
-![人均增长率比较](figures/per-capita-growth.svg)
+![人均增长率比较](figures/per-capita-growth-zh.svg)
 
 ## 2.4 捕食者干扰（Predator Interference）
 
@@ -390,7 +390,7 @@ Slide 2 的陈述：捕食者越拥挤，个体捕食量越少；接近猎物独
 
 </details>
 
-![个体捕食量随密度下降](figures/per-capita-intake.svg)
+![个体捕食量随密度下降](figures/per-capita-intake-zh.svg)
 
 **参考文献：** Slide 2 引用 Ahrens, R. N. M., Walters, C. J., & Christensen, V. (2012). *Foraging arena theory*. Fish and Fisheries, 13(1), 41–59. [DOI: 10.1111/j.1467-2979.2011.00432.x](https://doi.org/10.1111/j.1467-2979.2011.00432.x)。
 

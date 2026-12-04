@@ -1,5 +1,7 @@
 # Editable LaTeX source for the equation images
 
+The formulas are laid out by XeLaTeX; display images use the resulting vector geometry, with additional margins and localized annotations.
+
 ## eq-001.svg
 
 ```tex
@@ -49,10 +51,7 @@ f(x)=r(1-x/k)(1+\alpha x).
 ## eq-008.svg
 
 ```tex
-P(x,y)=\frac{mxy}{\beta+y}
-=\underbrace{\frac{m}{\beta}}_{\text{基础捕食系数}}
-\underbrace{xy}_{\text{种群相遇}}
-\underbrace{\frac{1}{1+y/\beta}}_{\text{干扰修正}}.
+\begin{aligned}P(x,y)&=\frac{mxy}{\beta+y}\\&=\underbrace{\frac{m}{\beta}}_{\text{基础捕食系数}}\underbrace{xy}_{\text{种群相遇}}\underbrace{\frac{1}{1+y/\beta}}_{\text{干扰修正}}.\end{aligned}
 ```
 
 ## eq-009.svg
@@ -76,9 +75,7 @@ H(y)=\frac{1}{1+y/\beta}=\frac{\beta}{\beta+y}.
 ## eq-012.svg
 
 ```tex
-H(0)=1,\qquad H(\beta)=\frac12,\qquad
-H'(y)=-\frac{\beta}{(\beta+y)^2}<0,\qquad
-\lim_{y\to\infty}H(y)=0.
+\begin{aligned}H(0)&=1,\qquad H(\beta)=\frac12,\\H'(y)&=-\frac{\beta}{(\beta+y)^2}<0,\\\lim_{y\to\infty}H(y)&=0.\end{aligned}
 ```
 
 ## eq-013.svg
@@ -90,15 +87,13 @@ P(x,y)=axyH(y)=axy\frac{\beta}{\beta+y}.
 ## eq-014.svg
 
 ```tex
-P(x,y)=\frac{m}{\beta}xy\frac{\beta}{\beta+y}
-=\boxed{\frac{mxy}{\beta+y}}.
+\begin{aligned}P(x,y)&=\frac{m}{\beta}xy\frac{\beta}{\beta+y}\\&=\boxed{\frac{mxy}{\beta+y}}.\end{aligned}
 ```
 
 ## eq-015.svg
 
 ```tex
-P(x,y)=\frac{mxy}{\beta+y},\qquad
-I(x,y)=\frac{P(x,y)}{y}=\frac{mx}{\beta+y}\quad(y>0).
+\begin{aligned}P(x,y)&=\frac{mxy}{\beta+y},\\I(x,y)&=\frac{P(x,y)}{y}=\frac{mx}{\beta+y}\quad(y>0).\end{aligned}
 ```
 
 ## eq-016.svg
@@ -140,8 +135,7 @@ f(x)=r\left[1+\left(\alpha-\frac1k\right)x-\frac{\alpha}{k}x^2\right].
 ## eq-022.svg
 
 ```tex
-f'(x)=r\left(\alpha-\frac1k-\frac{2\alpha x}{k}\right),\qquad
-f''(x)=-\frac{2r\alpha}{k}<0.
+\begin{aligned}f'(x)&=r\left(\alpha-\frac1k-\frac{2\alpha x}{k}\right),\\f''(x)&=-\frac{2r\alpha}{k}<0.\end{aligned}
 ```
 
 ## eq-023.svg
@@ -171,15 +165,13 @@ I(x,y)=\frac{mx}{\beta+y}.
 ## eq-027.svg
 
 ```tex
-\frac{\partial P}{\partial y}=\frac{mx\beta}{(\beta+y)^2}>0,\qquad
-\frac{\partial^2 P}{\partial y^2}=-\frac{2mx\beta}{(\beta+y)^3}<0.
+\begin{aligned}\frac{\partial P}{\partial y}&=\frac{mx\beta}{(\beta+y)^2}>0,\\\frac{\partial^2 P}{\partial y^2}&=-\frac{2mx\beta}{(\beta+y)^3}<0.\end{aligned}
 ```
 
 ## eq-028.svg
 
 ```tex
-\lim_{y\to\infty}P(x,y)=mx,\qquad
-\lim_{y\to\infty}I(x,y)=0.
+\begin{aligned}\lim_{y\to\infty}P(x,y)&=mx,\\\lim_{y\to\infty}I(x,y)&=0.\end{aligned}
 ```
 
 ## eq-029.svg
@@ -203,8 +195,5 @@ A(x)=\underbrace{rx}_{\text{basic growth}}\underbrace{\left(1-\frac{x}{k}\right)
 ## eq-032.svg
 
 ```tex
-P(x,y)=\frac{mxy}{\beta+y}
-=\underbrace{\frac{m}{\beta}}_{\text{basic coefficient}}
-\underbrace{xy}_{\text{encounters}}
-\underbrace{\frac{1}{1+y/\beta}}_{\text{interference factor}}.
+\begin{aligned}P(x,y)&=\frac{mxy}{\beta+y}\\&=\underbrace{\frac{m}{\beta}}_{\text{basic coefficient}}\underbrace{xy}_{\text{encounters}}\underbrace{\frac{1}{1+y/\beta}}_{\text{interference factor}}.\end{aligned}
 ```
