@@ -4,8 +4,6 @@
 
 > Presentation Slide 2: Can predators establish? What happens if they do?
 
-[2.1 Parameters and Variables](#21-parameters-and-variables) · [2.2 Mathematical Formulation](#22-mathematical-formulation) · [2.3 Weak Allee Growth](#23-weak-allee-growth) · [2.4 Predator Interference](#24-predator-interference)
-
 ## 2.1 Parameters and Variables
 
 | Symbol | Name | Mathematical and ecological meaning |
@@ -54,7 +52,18 @@ $$
 
 The growth rate is proportional to the current population density. Per-capita growth is constant, $\dot x/x=r$. When $r>0$, every positive initial population grows without bound. The model does not yet include resource limitation.
 
-For example, take $r=1,\ x_0=1$. Then $x(1)=\exp(1)\approx2.72$ and $x(2)=\exp(2)\approx7.39$.
+**Why exponential growth?** Take r = 1 and x₀ = 1. The population is multiplied by the same factor, approximately 2.72, every unit of time.
+
+| Time t | Prey density x(t) |
+| ---: | ---: |
+| 0 | 1.00 |
+| 1 | 2.72 |
+| 2 | 7.39 |
+| 3 | 20.09 |
+
+![Exponential growth](figures/exponential-step.svg)
+
+There is no resource limitation, so the population does not settle at a finite density.
 
 ### Step 2 — Logistic Growth
 
@@ -78,7 +87,9 @@ $$
 x(t)=\frac{k}{1+(k/x_0-1)e^{-rt}}\longrightarrow k.
 $$
 
-This new factor introduces a finite carrying capacity instead of unbounded growth.
+![Logistic growth](figures/logistic-step.svg)
+
+**What changes when we add 1 − x/k?** Per-capita growth is no longer constant: it decreases linearly with density. This negative density dependence introduces a finite carrying capacity.
 
 ### Step 3 — Weak Allee Growth
 
@@ -97,6 +108,20 @@ f(x)=r(1-x/k)(1+\alpha x).
 $$
 
 When $\alpha k>1$, positive density dependence dominates resource limitation at low density, so per-capita growth first increases and then decreases. Since $1+\alpha x>0$ for $x\ge0$, the sign of total growth is still determined by $x(1-x/k)$. Without predators, every positive initial prey population approaches $k$, with no positive extinction threshold. Section 2.3 provides the derivative calculation.
+
+**Numerical example:** Set r = 1, k = 10 and α = 0.4. Compare per-capita growth before and after adding the Allee factor.
+
+| Prey density x | Logistic | Weak Allee |
+| ---: | ---: | ---: |
+| 0 (limit) | 1.00 | 1.00 |
+| 1 | 0.90 | 1.26 |
+| 4 | 0.60 | 1.56 |
+| 8 | 0.20 | 0.84 |
+| 10 | 0.00 | 0.00 |
+
+![Per-capita growth comparison](figures/per-capita-growth.svg)
+
+Logistic growth decreases from the beginning; weak Allee growth initially rises and then falls. Both vanish at k, so carrying capacity is unchanged.
 
 ### Visual comparison of the three growth models
 
@@ -134,7 +159,11 @@ $$
 P_0(x,y)=axy,\qquad a>0.
 $$
 
-Consumption requires encounters between prey and predators. In a fixed area, if the number of potential encounters is proportional to the product of the two population densities, doubling either population doubles the number of possible encounters. Doubling both multiplies it by four.
+**Why xy?** Feeding requires encounters between prey and predators. In a well-mixed area of fixed size, assume the potential encounter rate is proportional to the product of both densities.
+
+- Doubling prey density doubles the potential encounter rate.
+- Doubling predator density also doubles it.
+- Doubling both densities multiplies it by four.
 
 ![Potential prey and predator pairs](figures/mass-action-pairs.svg)
 
@@ -146,7 +175,9 @@ $$
 \frac{P_0(x,y)}{y}=ax.
 $$
 
-At fixed $x$, this does not depend on predator density. The basic model therefore has no predator interference.
+This is the response used in the classical Lotka–Volterra model. But at fixed x, the average intake of one predator is independent of predator density.
+
+**Even when there are more predators, individual feeding efficiency does not decrease.** We now introduce interference.
 
 ### Step 2 — Predator Interference Factor
 
@@ -164,7 +195,18 @@ H'(y)=-\frac{\beta}{(\beta+y)^2}<0,\qquad
 \lim_{y\to\infty}H(y)=0.
 $$
 
-As predator density increases, this factor reduces each predator's baseline feeding efficiency. The parameter $\beta$ controls the density scale of this reduction.
+**Mathematical meaning:** More predators cause a larger reduction in baseline feeding efficiency.
+
+**Ecological meaning:** Predators may compete for food, interfere with one another or occupy the same feeding space.
+
+β controls the density scale. At y = β, 50% of baseline feeding efficiency remains. For β = 4:
+
+| Predator density y | H(y) | Baseline feeding efficiency retained |
+| ---: | ---: | ---: |
+| 0 (limit) | 1 | 100% |
+| 4 | 0.5 | 50% |
+| 12 | 0.25 | 25% |
+| 36 | 0.1 | 10% |
 
 ![Predator interference factor](figures/interference-factor.svg)
 
@@ -200,7 +242,9 @@ P(x,y)=\frac{mxy}{\beta+y},\qquad
 I(x,y)=\frac{P(x,y)}{y}=\frac{mx}{\beta+y}\quad(y>0).
 $$
 
-![Per-capita intake versus predator density](figures/per-capita-intake.svg)
+![Total and per-capita intake side by side](figures/intake-comparison.svg)
+
+**Left:** Total intake increases and saturates. **Right:** Individual intake continuously decreases.
 
 For $x=10,\ m=2,\ \beta=4$:
 
@@ -214,7 +258,27 @@ For $x=10,\ m=2,\ \beta=4$:
 
 At fixed prey density, more predators increase total intake but decrease per-capita intake. Section 2.4 proves these properties using partial derivatives and limits.
 
-This is an equivalent decomposition of the original equation for teaching purposes, not a claim about the historical derivation of the response.
+### Summary of the construction
+
+$$
+axy
+$$
+
+Basic mass-action predation
+
+↓ Add the interference factor
+
+$$
+axy\times\frac{1}{1+y/\beta}
+$$
+
+↓ Set a = m/β
+
+$$
+\boxed{P(x,y)=\frac{mxy}{\beta+y}}
+$$
+
+The saturating predation flux in the original model. This equivalent decomposition explains the mechanism.
 
 </details>
 
