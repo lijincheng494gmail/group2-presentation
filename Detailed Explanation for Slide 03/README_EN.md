@@ -4,6 +4,91 @@
 
 > One threshold for predator invasion and permanence
 
+This page starts with the boundary equilibria, calculates the invasion growth rate of a rare predator, and distinguishes a **local invasion criterion** from the **global extinction and uniform permanence results**. The main text explains the slide directly. The original complete derivations, equations, and figures remain in four expandable sections below.
+
+---
+
+### 01 · Boundary Equilibria
+
+The predator–prey system has two boundary equilibria in the nonnegative state space:
+
+![Boundary equilibria E₀=(0,0) and E₁=(k,0)](equations/eq-005.svg)
+
+At the origin, the Jacobian is
+
+![Jacobian at E₀](equations/eq-014.svg)
+
+with eigenvalues $r>0$ and $-d<0$. Therefore **$E_0$ is a saddle**. Without predators, the invariant prey axis $y=0$ obeys
+
+$$
+\dot x=rx(1-x/k)(1+\alpha x).
+$$
+
+For every $x(0)>0$, the derivative is positive on $0<x<k$ and negative on $x>k$. Thus
+
+$$
+\boxed{(x(t),0)\longrightarrow(k,0).}
+$$
+
+This is convergence along the prey axis. Stability in the full two-dimensional system also depends on the predator direction.
+
+### 02 · Predator Invasion Threshold
+
+For $y>0$, the net per-capita growth rate of predators is
+
+$$
+\frac{\dot y}{y}=\frac{emx}{\beta+y}-d.
+$$
+
+Near the prey-only state $(x,y)\to(k,0)$, its rare-predator limit is
+
+![Derivation of the invasion growth rate](equations/eq-032.svg)
+
+Since $\beta>0$, the sign depends on $emk-d\beta$:
+
+| Parameter condition | Invasion eigenvalue $\lambda_{\mathrm{inv}}$ | Local result |
+|:---|:---:|:---|
+| $emk<d\beta$ | $<0$ | Rare predators decline |
+| $emk=d\beta$ | $=0$ | Nonhyperbolic threshold |
+| $emk>d\beta$ | $>0$ | Rare predators grow |
+
+**Important distinction:** the invasion eigenvalue is a **local** statement at $E_1$. Global conclusions from all feasible positive starting states require additional proofs.
+
+### 03 · Extinction vs Permanence
+
+| Extinction | Uniform permanence |
+|:---|:---|
+| **Condition:** $emk\le d\beta$ | **Condition:** $emk>d\beta$ |
+| For all $x_0>0,\ y_0\ge0$, $$(x(t),y(t))\to(k,0).$$ | For all $x_0,y_0>0$, there exist $\varepsilon_x,\varepsilon_y>0$ independent of the initial state such that $$\liminf_{t\to\infty}x(t)\ge\varepsilon_x,\quad\liminf_{t\to\infty}y(t)\ge\varepsilon_y.$$ |
+| Predators eventually go extinct and prey approach the prey-only state. | Both species remain away from the extinction boundary at long times; convergence to one equilibrium is not required. |
+| **Proof tools:** Lyapunov function and LaSalle invariance principle. | **Proof tools:** ultimate boundedness and uniform persistence, with explicit positive lower bounds. |
+
+For extinction, use the Lyapunov function
+
+$$
+V(x,y)=x-k-k\ln(x/k)+y/e.
+$$
+
+Differentiation along trajectories of the original model gives
+
+$$
+\dot V=-\frac r k(x-k)^2(1+\alpha x)
++\frac{y(emk-d\beta-dy)}{e(\beta+y)}.
+$$
+
+When $emk\le d\beta$, $\dot V<0$ except at $E_1$. **The extinction result also covers the equality case.**
+
+For $emk>d\beta$, a weighted total $W=ex+y$ first gives a common ultimate upper bound. Low-density recovery estimates and boundary repulsion then provide positive lower bounds independent of the initial state. **A positive invasion eigenvalue alone is not a full permanence proof.**
+
+---
+
+## Detailed Mathematical Explanations
+
+The four sections below retain the **entire original derivations**, including foundational explanations, explicit upper and lower bounds, all equation SVGs, numerical illustrations, and report correspondence. They are collapsed by default for quick Q&A lookup.
+
+<details>
+<summary><strong>3.1 Boundary Equilibria</strong> · Open the complete derivation, SVG equations and numerical figures</summary>
+
 ## 3.1 Boundary Equilibria
 
 > E₀ = (0,0) is a saddle. In the absence of predators, a positive prey population approaches E₁ = (k,0).
@@ -294,7 +379,10 @@ However, stability along an invariant boundary does not imply stability in the f
 | E₀ is a saddle | Two real Jacobian eigenvalues of opposite signs |
 | Prey approach k in the absence of predators | Phase line analysis and monotone convergence |
 
----
+</details>
+
+<details>
+<summary><strong>3.2 Predator Invasion Threshold</strong> · Open the complete derivation, SVG equations and numerical figures</summary>
 
 ## 3.2 Predator Invasion Threshold
 
@@ -474,7 +562,10 @@ When emk = dβ, λ_inv = 0. First-order linearisation alone does not determine t
 
 Report correspondence: Report Group 2 v9, Theorem 3.2(i)–(ii), original LaTeX lines 260–288. Related invasion analysis cited on Slide 03: M. Haque (2011), *A detailed study of the Beddington–DeAngelis predator–prey model*, Mathematical Biosciences 234, 1–16. [DOI](https://doi.org/10.1016/j.mbs.2011.07.003).
 
----
+</details>
+
+<details>
+<summary><strong>3.3 Global Extinction Proof</strong> · Open the complete derivation, SVG equations and numerical figures</summary>
 
 ## 3.3 Extinction
 
@@ -680,7 +771,10 @@ Thus the basin of E₁ is (0,∞) × [0,∞), and the basin of E₀ is {0} × [0
 
 Report correspondence: Report Group 2 v9, Theorem 3.2(ii), Basin and persistence, original LaTeX lines 290–298. The motivation, intermediate algebra, plots and numerical examples are supplementary mathematical explanations. The critical decay-rate proof in part (iv) is not included.
 
----
+</details>
+
+<details>
+<summary><strong>3.4 Uniform Permanence Proof</strong> · Open the complete derivation, SVG equations and numerical figures</summary>
 
 ## 3.4 Permanence
 
@@ -984,3 +1078,5 @@ For this model with positive parameters, uniform permanence from every strictly 
 ![Necessary and sufficient threshold for uniform permanence](equations/eq-079.svg)
 
 Report correspondence: Report Group 2 v9, Theorem 3.2(ii), Basin and persistence, original LaTeX lines 288–290. The explicit constants, intermediate excursion estimates and numerical examples expand the proof route used in the report.
+
+</details>

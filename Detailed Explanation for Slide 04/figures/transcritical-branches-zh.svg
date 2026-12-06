@@ -1,0 +1,30 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="1100" height="600" viewBox="0 0 1100 600" role="img" aria-label="跨临界分岔示意；实线为稳定分支，虚线为鞍点分支。未按精确参数比例绘制。">
+  <title>跨临界分岔示意；实线为稳定分支，虚线为鞍点分支。未按精确参数比例绘制。</title>
+  <rect x="0" y="0" width="1100" height="600" rx="16" fill="#ffffff"/>
+  <rect x="105" y="325" width="890" height="190" fill="#f3f4f6"/>
+  <g fill="none" stroke="#36504b" stroke-width="2.5" stroke-linecap="round">
+    <path d="M105 64 V515 H995"/>
+    <path d="M105 325 H995" stroke-width="1.6" opacity=".55"/>
+  </g>
+  <path d="M105 325 H550" stroke="#91694b" stroke-width="8" fill="none"/>
+  <path d="M550 325 H995" stroke="#91694b" stroke-width="8" stroke-dasharray="17 13" fill="none"/>
+  <path d="M105 498 L550 325" stroke="#087c6a" stroke-width="8" stroke-dasharray="17 13" fill="none"/>
+  <path d="M550 325 L995 145" stroke="#087c6a" stroke-width="8" fill="none"/>
+  <path d="M550 85 V515" stroke="#7d8f8a" stroke-dasharray="9 10" stroke-width="2" fill="none"/>
+  <circle cx="550" cy="325" r="13" fill="#ffffff" stroke="#087c6a" stroke-width="6"/>
+  <g font-family="Arial, 'Noto Sans CJK SC', 'Microsoft YaHei', sans-serif" fill="#17332f">
+    <text x="105" y="42" font-size="30" font-weight="600">捕食者平衡密度 Y</text>
+    <text x="995" y="582" font-size="28" text-anchor="end">捕食强度 m</text>
+    <text x="75" y="335" text-anchor="end" font-size="26">0</text>
+    <text x="105" y="550" text-anchor="middle" font-size="25">1.8</text>
+    <text x="550" y="550" text-anchor="middle" font-size="25">2.0</text>
+    <text x="995" y="550" text-anchor="middle" font-size="25">2.2</text>
+    <text x="550" y="80" text-anchor="middle" font-size="25" font-weight="600">临界点 mᶜ = 2</text>
+    <text x="284" y="295" text-anchor="middle" font-size="26" fill="#855f43">猎物独存 · Sink</text>
+    <text x="803" y="371" text-anchor="middle" font-size="26" fill="#855f43">猎物独存 · Saddle</text>
+    <text x="829" y="129" text-anchor="middle" font-size="26" fill="#087c6a">共存 · Sink</text>
+    <text x="322" y="448" text-anchor="middle" font-size="26" fill="#087c6a">Saddle（Y &lt; 0）</text>
+    <text x="839" y="473" text-anchor="middle" font-size="20" fill="#66737b">生态不可行：Y &lt; 0</text>
+  </g>
+</svg>
