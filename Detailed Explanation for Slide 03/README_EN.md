@@ -59,7 +59,7 @@ Since $\beta>0$, the sign depends on $emk-d\beta$:
 | Extinction | Uniform permanence |
 |:---|:---|
 | **Condition:** $emk\le d\beta$ | **Condition:** $emk>d\beta$ |
-| For all $x_0>0,\ y_0\ge0$, $$(x(t),y(t))\to(k,0).$$ | For all $x_0,y_0>0$, there exist $\varepsilon_x,\varepsilon_y>0$ independent of the initial state such that $$\liminf_{t\to\infty}x(t)\ge\varepsilon_x,\quad\liminf_{t\to\infty}y(t)\ge\varepsilon_y.$$ |
+| For all $x_0>0,\ y_0\ge0$, $(x(t),y(t))\to(k,0)$. | For all $x_0,y_0>0$, there exist $\varepsilon_x,\varepsilon_y>0$ independent of initial conditions such that $\liminf_{t\to\infty}x(t)\ge\varepsilon_x$ and $\liminf_{t\to\infty}y(t)\ge\varepsilon_y$. |
 | Predators eventually go extinct and prey approach the prey-only state. | Both species remain away from the extinction boundary at long times; convergence to one equilibrium is not required. |
 | **Proof tools:** Lyapunov function and LaSalle invariance principle. | **Proof tools:** ultimate boundedness and uniform persistence, with explicit positive lower bounds. |
 

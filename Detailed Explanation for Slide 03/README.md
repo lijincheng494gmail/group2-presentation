@@ -59,7 +59,7 @@ $$
 | Extinction（灭绝） | Permanence（一致持续生存） |
 |:---|:---|
 | **条件：** $emk\le d\beta$ | **条件：** $emk>d\beta$ |
-| 对任意 $x_0>0,\ y_0\ge0$，有 $$(x(t),y(t))\to(k,0).$$ | 对任意 $x_0,y_0>0$，存在与初值无关的 $\varepsilon_x,\varepsilon_y>0$，满足 $$\liminf_{t\to\infty}x(t)\ge\varepsilon_x,\quad\liminf_{t\to\infty}y(t)\ge\varepsilon_y.$$ |
+| 对任意 $x_0>0,\ y_0\ge0$，有 $(x(t),y(t))\to(k,0)$。 | 对任意 $x_0,y_0>0$，存在与初值无关的 $\varepsilon_x,\varepsilon_y>0$，满足 $\liminf_{t\to\infty}x(t)\ge\varepsilon_x$ 与 $\liminf_{t\to\infty}y(t)\ge\varepsilon_y$。 |
 | 捕食者最终灭绝，猎物趋向单独生存状态。 | 两种群最终远离灭绝边界，不要求收敛到单个平衡点。 |
 | **证明工具：** Lyapunov Function（李雅普诺夫函数）与 LaSalle 不变性分析。 | **证明工具：** Boundedness（有界性）与 Uniform Persistence（一致持续生存），包括显式正下界。 |
 
