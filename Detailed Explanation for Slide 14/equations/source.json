@@ -77,6 +77,592 @@
     {
       "file": "math-2315541fdcc0.svg",
       "latex": "D=d(1-s/X)P_k'(X),"
+    },
+    {
+      "file": "math-78d1cee198b4.svg",
+      "latex": "A_0=D_zF(z_0,0)\\quad\\text{没有实部为零的特征值}."
+    },
+    {
+      "file": "math-a45ec2c5f82d.svg",
+      "latex": "F(z_*(\\mu),\\mu)=0,\\qquad z_*(0)=z_0."
+    },
+    {
+      "file": "math-7bbbc1acc029.svg",
+      "latex": "A(\\mu)z_*'(\\mu)+F_\\mu(z_*(\\mu),\\mu)=0,"
+    },
+    {
+      "file": "math-680106f0885b.svg",
+      "latex": "z_*'(\\mu)=-A(\\mu)^{-1}F_\\mu(z_*(\\mu),\\mu)."
+    },
+    {
+      "file": "math-7517a037a25a.svg",
+      "latex": "\\dot\\xi=A(\\mu)\\xi+g(\\xi,\\mu),\\qquad g(0,\\mu)=0,\\quad D_\\xi g(0,\\mu)=0."
+    },
+    {
+      "file": "math-c67db1552f02.svg",
+      "latex": "\\lambda_{s,u}=\\frac{T\\mp\\sqrt{T^2-4D}}2,"
+    },
+    {
+      "file": "math-8b274c6bee90.svg",
+      "latex": "P_s=\\frac{A-\\lambda_u I}{\\lambda_s-\\lambda_u},\\qquad P_u=\\frac{A-\\lambda_s I}{\\lambda_u-\\lambda_s}."
+    },
+    {
+      "file": "math-2b4d90a059b3.svg",
+      "latex": "K_{a,\\mu}[\\xi](t)=e^{A(\\mu)t}P_s(\\mu)a+\\int_0^t e^{A(\\mu)(t-r)}P_s(\\mu)g(\\xi(r),\\mu)\\,dr"
+    },
+    {
+      "file": "math-7992898487ce.svg",
+      "latex": "\\hspace{10mm}-\\int_t^\\infty e^{A(\\mu)(t-r)}P_u(\\mu)g(\\xi(r),\\mu)\\,dr."
+    },
+    {
+      "file": "math-580de6505142.svg",
+      "latex": "W^s_{\\rm loc}(z_*(\\mu))=\\{z_*(\\mu)+P_s(\\mu)a+h_s(a,\\mu)\\}."
+    },
+    {
+      "file": "inline-487a342b2a88.svg",
+      "latex": "\\dot z=F(z,\\mu)",
+      "display": false
+    },
+    {
+      "file": "inline-0a329f963426.svg",
+      "latex": "F(z_0,0)=0",
+      "display": false
+    },
+    {
+      "file": "inline-5feceb66ffc8.svg",
+      "latex": "0",
+      "display": false
+    },
+    {
+      "file": "inline-993220b6cfa7.svg",
+      "latex": "A_0",
+      "display": false
+    },
+    {
+      "file": "inline-594e519ae499.svg",
+      "latex": "z",
+      "display": false
+    },
+    {
+      "file": "inline-559aead08264.svg",
+      "latex": "A",
+      "display": false
+    },
+    {
+      "file": "inline-0833f76e071d.svg",
+      "latex": "\\lambda_s<0<\\lambda_u",
+      "display": false
+    },
+    {
+      "file": "inline-78aa8f72acca.svg",
+      "latex": "P_s",
+      "display": false
+    },
+    {
+      "file": "inline-7cd951ba120b.svg",
+      "latex": "P_u",
+      "display": false
+    },
+    {
+      "file": "inline-c62d1e7621e9.svg",
+      "latex": "A,P_s,P_u,g",
+      "display": false
+    },
+    {
+      "file": "inline-a7297249394a.svg",
+      "latex": "D_\\xi g",
+      "display": false
+    },
+    {
+      "file": "inline-bdee9e932b74.svg",
+      "latex": "h_s(a,\\mu)",
+      "display": false
+    },
+    {
+      "file": "inline-00bed47d8621.svg",
+      "latex": "k\\in[1,5/4]",
+      "display": false
+    },
+    {
+      "file": "inline-deb2aa357890.svg",
+      "latex": "T<0",
+      "display": false
+    },
+    {
+      "file": "inline-3f39d5c348e5.svg",
+      "latex": "D",
+      "display": false
+    },
+    {
+      "file": "inline-5617229ccff1.svg",
+      "latex": "s=11/980",
+      "display": false
+    },
+    {
+      "file": "inline-8254c329a928.svg",
+      "latex": "k",
+      "display": false
+    },
+    {
+      "file": "inline-daba9c77d539.svg",
+      "latex": "1\\le k\\le5/4",
+      "display": false
+    },
+    {
+      "file": "inline-df9422f42501.svg",
+      "latex": "s<X<k",
+      "display": false
+    },
+    {
+      "file": "inline-afdf12b3b479.svg",
+      "latex": "E_L(k),E_S(k),E_H(k)",
+      "display": false
+    },
+    {
+      "file": "inline-fe3fe9e1d7c4.svg",
+      "latex": "P_k(X)=0",
+      "display": false
+    },
+    {
+      "file": "inline-0180d4d07bf2.svg",
+      "latex": "k\\ge1",
+      "display": false
+    },
+    {
+      "file": "inline-e48e46c22575.svg",
+      "latex": "X>0",
+      "display": false
+    },
+    {
+      "file": "inline-c23fdb82fe0f.svg",
+      "latex": "4\\le\\alpha k\\le5",
+      "display": false
+    },
+    {
+      "file": "inline-e7710039d743.svg",
+      "latex": "s<k",
+      "display": false
+    },
+    {
+      "file": "inline-06edc5335a98.svg",
+      "latex": "y=4",
+      "display": false
+    },
+    {
+      "file": "math-93929f32703b.svg",
+      "latex": "\\Sigma=\\{z:S(z)=0\\}."
+    },
+    {
+      "file": "math-b061faf1fa4b.svg",
+      "latex": "DS(q)F(q)\\ne0."
+    },
+    {
+      "file": "math-6d9ec30ff324.svg",
+      "latex": "H(t,z)=S(\\Phi(t,z))=0."
+    },
+    {
+      "file": "math-c99ace189440.svg",
+      "latex": "\\partial_tH(T,z_0)=DS(q)F(q)\\ne0."
+    },
+    {
+      "file": "math-9c6fa1fb08be.svg",
+      "latex": "S\\bigl(\\Phi(\\tau(z),z)\\bigr)=0."
+    },
+    {
+      "file": "math-db0d7edc830b.svg",
+      "latex": "Z(t,\\mu)=\\Phi_t^\\mu(q_s(\\mu))."
+    },
+    {
+      "file": "math-bfd8aebc7462.svg",
+      "latex": "DS(Z)\\,[Z_\\mu+F(Z,\\mu)\\tau'(\\mu)]=0,"
+    },
+    {
+      "file": "math-a1cf846f78b0.svg",
+      "latex": "\\tau'(\\mu)=-\\frac{DS(Z)Z_\\mu}{DS(Z)F(Z,\\mu)}."
+    },
+    {
+      "file": "math-f9d57a89db36.svg",
+      "latex": "\\chi'(\\mu)=U_\\mu+F_1\\tau'(\\mu)=U_\\mu-\\frac{F_1}{F_2}V_\\mu."
+    },
+    {
+      "file": "math-2e70e6e56378.svg",
+      "latex": "\\frac{dZ_\\mu}{dt}=D_zF(Z,\\mu)Z_\\mu+F_\\mu(Z,\\mu),\\qquad Z_\\mu(0,\\mu)=q_s'(\\mu)."
+    },
+    {
+      "file": "math-f41866490210.svg",
+      "latex": "g(\\mu)=\\chi(\\mu)-u_0=0."
+    },
+    {
+      "file": "inline-bffcd9000114.svg",
+      "latex": "S(z)",
+      "display": false
+    },
+    {
+      "file": "inline-c4793e73b1ff.svg",
+      "latex": "q=\\Phi(T,z_0)",
+      "display": false
+    },
+    {
+      "file": "inline-a75e70b27fa3.svg",
+      "latex": "(T,z_0)",
+      "display": false
+    },
+    {
+      "file": "inline-590f054846e3.svg",
+      "latex": "t=\\tau(z)",
+      "display": false
+    },
+    {
+      "file": "inline-78f0e53828ad.svg",
+      "latex": "\\Phi(\\tau(z),z)",
+      "display": false
+    },
+    {
+      "file": "inline-dddb1a0f586a.svg",
+      "latex": "q_s(\\mu)",
+      "display": false
+    },
+    {
+      "file": "inline-d853d8d86d95.svg",
+      "latex": "S(Z(\\tau(\\mu),\\mu))=0",
+      "display": false
+    },
+    {
+      "file": "inline-bd9715b22f46.svg",
+      "latex": "Z=(U,V)",
+      "display": false
+    },
+    {
+      "file": "inline-e2684cbca4a6.svg",
+      "latex": "S(U,V)=V-\\bar v",
+      "display": false
+    },
+    {
+      "file": "inline-ad078258e8fa.svg",
+      "latex": "F_2\\ne0",
+      "display": false
+    },
+    {
+      "file": "inline-6fa5f7be7204.svg",
+      "latex": "\\chi(\\mu)=U(\\tau(\\mu),\\mu)",
+      "display": false
+    },
+    {
+      "file": "inline-d33b73a9a8a8.svg",
+      "latex": "Z_t=F(Z,\\mu)",
+      "display": false
+    },
+    {
+      "file": "inline-bd1407a8c7ac.svg",
+      "latex": "(u_0,\\bar v)",
+      "display": false
+    },
+    {
+      "file": "inline-221b40c78269.svg",
+      "latex": "g'(\\mu_*)\\ne0",
+      "display": false
+    },
+    {
+      "file": "inline-02b0b5ff2a25.svg",
+      "latex": "g'",
+      "display": false
+    },
+    {
+      "file": "inline-988797c81f02.svg",
+      "latex": "\\phi_t^{(k)}(z_0)",
+      "display": false
+    },
+    {
+      "file": "inline-a4473c4aa36c.svg",
+      "latex": "z_0=(3/25,4)",
+      "display": false
+    },
+    {
+      "file": "inline-268c17fd3c31.svg",
+      "latex": "\\chi(4,k)",
+      "display": false
+    },
+    {
+      "file": "inline-e166a17646f4.svg",
+      "latex": "x_0=0.12",
+      "display": false
+    },
+    {
+      "file": "inline-64db0fedbdbd.svg",
+      "latex": "1.084976819222\\ldots",
+      "display": false
+    },
+    {
+      "file": "inline-b3acc8472266.svg",
+      "latex": "z_0\\in W^s(E_S(k_*))",
+      "display": false
+    },
+    {
+      "file": "inline-a2cd81cd0c74.svg",
+      "latex": "k=1.084977",
+      "display": false
+    },
+    {
+      "file": "math-de5a6bf276a2.svg",
+      "latex": "h(t)=S(z(t))=0."
+    },
+    {
+      "file": "math-efe9e658f5c8.svg",
+      "latex": "S(\\widehat z(t_*))=0,\\qquad t_*\\in[t_n,t_{n+1}]."
+    },
+    {
+      "file": "math-167ae11f1a9f.svg",
+      "latex": "\\dot q=v,\\quad\\dot v=-\\tfrac12,\\quad q(0)=0,\\quad v(0)=10."
+    },
+    {
+      "file": "math-7d4bfcca4df7.svg",
+      "latex": "g(a)g(b)<0."
+    },
+    {
+      "file": "math-b68d68f7b782.svg",
+      "latex": "\\delta_{\\rm tol}=\\frac{\\mathrm{xtol}+\\mathrm{rtol}|b|}{2},\\qquad s_{\\rm bis}=\\frac{c-b}{2}."
+    },
+    {
+      "file": "math-f82d9f4621b7.svg",
+      "latex": "s_{\\rm try}=-g_b\\frac{b-a}{g_b-g_a}."
+    },
+    {
+      "file": "math-d4200de7ad16.svg",
+      "latex": "d_a=\\frac{g_a-g_b}{a-b},\\qquad d_c=\\frac{g_c-g_b}{c-b},"
+    },
+    {
+      "file": "math-eb03f68172f7.svg",
+      "latex": "s_{\\rm try}=-g_b\\frac{g_cd_c-g_ad_a}{d_cd_a(g_c-g_a)}."
+    },
+    {
+      "file": "math-942d35325399.svg",
+      "latex": "2|s_{\\rm try}|<\\min\\bigl(|s_{\\rm prev}|,\\ 3|s_{\\rm bis}|-\\delta_{\\rm tol}\\bigr)"
+    },
+    {
+      "file": "math-9bb03407f2d5.svg",
+      "latex": "\\Delta k\\approx-\\frac{\\eta}{g'(k_*)}."
+    },
+    {
+      "file": "inline-f7eacb47ec21.svg",
+      "latex": "z(t)",
+      "display": false
+    },
+    {
+      "file": "inline-c6267d697df5.svg",
+      "latex": "\\widehat z(t)",
+      "display": false
+    },
+    {
+      "file": "inline-6329c9fbb67a.svg",
+      "latex": "v(t)=10-t/2",
+      "display": false
+    },
+    {
+      "file": "inline-cf88e3b72aff.svg",
+      "latex": "q(t)=10t-t^2/4",
+      "display": false
+    },
+    {
+      "file": "inline-bb0990d08d50.svg",
+      "latex": "S(q,v)=q",
+      "display": false
+    },
+    {
+      "file": "inline-c9860d436afd.svg",
+      "latex": "t=40",
+      "display": false
+    },
+    {
+      "file": "inline-be8eccc12dfd.svg",
+      "latex": "S(q,v)=v",
+      "display": false
+    },
+    {
+      "file": "inline-f94bc257eba2.svg",
+      "latex": "t=20",
+      "display": false
+    },
+    {
+      "file": "inline-4d88b6a45dd2.svg",
+      "latex": "q=100",
+      "display": false
+    },
+    {
+      "file": "inline-40445da942a1.svg",
+      "latex": "S(x,y)=y-4",
+      "display": false
+    },
+    {
+      "file": "inline-cc5f2c2fc115.svg",
+      "latex": "g(\\mu)",
+      "display": false
+    },
+    {
+      "file": "inline-1eb7c54d5283.svg",
+      "latex": "a,b",
+      "display": false
+    },
+    {
+      "file": "inline-a7dd0c5f507f.svg",
+      "latex": "g(k)=\\chi(4,k)-0.12",
+      "display": false
+    },
+    {
+      "file": "inline-205830ca5b23.svg",
+      "latex": "a,b,c",
+      "display": false
+    },
+    {
+      "file": "inline-a517fda4e8df.svg",
+      "latex": "g_a,g_b,g_c",
+      "display": false
+    },
+    {
+      "file": "inline-3e23e8160039.svg",
+      "latex": "b",
+      "display": false
+    },
+    {
+      "file": "inline-2e7d2c03a950.svg",
+      "latex": "c",
+      "display": false
+    },
+    {
+      "file": "inline-5d428c324800.svg",
+      "latex": "a=c",
+      "display": false
+    },
+    {
+      "file": "inline-1898a06f40f1.svg",
+      "latex": "s_{\\rm prev}",
+      "display": false
+    },
+    {
+      "file": "inline-ae5aabba4b36.svg",
+      "latex": "s_{\\rm bis}",
+      "display": false
+    },
+    {
+      "file": "inline-2425aa43e327.svg",
+      "latex": "\\delta_{\\rm tol}",
+      "display": false
+    },
+    {
+      "file": "inline-d230c9e7fd4e.svg",
+      "latex": "g_b",
+      "display": false
+    },
+    {
+      "file": "inline-2c7288c58205.svg",
+      "latex": "g_b=0",
+      "display": false
+    },
+    {
+      "file": "inline-d794ea670b67.svg",
+      "latex": "|s_{\\rm bis}|<\\delta_{\\rm tol}",
+      "display": false
+    },
+    {
+      "file": "inline-90c49e428495.svg",
+      "latex": "g'(k_*)\\ne0",
+      "display": false
+    },
+    {
+      "file": "inline-59a94416a2a3.svg",
+      "latex": "\\eta",
+      "display": false
+    },
+    {
+      "file": "inline-d4737801d499.svg",
+      "latex": "P_k",
+      "display": false
+    },
+    {
+      "file": "inline-32fa5179c2d2.svg",
+      "latex": "X_S(k)",
+      "display": false
+    },
+    {
+      "file": "inline-88b72e5b860d.svg",
+      "latex": "Y_S=980X_S/11-1",
+      "display": false
+    },
+    {
+      "file": "inline-c07310b5bed0.svg",
+      "latex": "v_s",
+      "display": false
+    },
+    {
+      "file": "inline-daec86669d42.svg",
+      "latex": "\\varepsilon",
+      "display": false
+    },
+    {
+      "file": "inline-5d943cc54cfb.svg",
+      "latex": "10^{-5}",
+      "display": false
+    },
+    {
+      "file": "inline-b6e32a066db0.svg",
+      "latex": "10^{-10}/10^{-13}",
+      "display": false
+    },
+    {
+      "file": "inline-01c970e4aa1a.svg",
+      "latex": "10^{-6}",
+      "display": false
+    },
+    {
+      "file": "inline-0828afa57732.svg",
+      "latex": "10^{-11}/10^{-14}",
+      "display": false
+    },
+    {
+      "file": "inline-5d6560a3e10d.svg",
+      "latex": "3.5\\times10^{-13}",
+      "display": false
+    },
+    {
+      "file": "inline-af7af9f7a879.svg",
+      "latex": "k=1.08",
+      "display": false
+    },
+    {
+      "file": "inline-7409530c24ec.svg",
+      "latex": "t=160",
+      "display": false
+    },
+    {
+      "file": "inline-8d50b5beb7fe.svg",
+      "latex": "\\chi",
+      "display": false
+    },
+    {
+      "file": "inline-95f0d33190cd.svg",
+      "latex": "10^{-8}",
+      "display": false
+    },
+    {
+      "file": "math-f6b5370ffec5.svg",
+      "latex": "A_0=D_zF(z_0,0)\\quad\\text{has no eigenvalue with zero real part}."
+    },
+    {
+      "file": "inline-1f0b48345dde.svg",
+      "latex": "z_0",
+      "display": false
+    },
+    {
+      "file": "inline-e7e9788a22fa.svg",
+      "latex": "W^s(E_S(k_*))",
+      "display": false
+    },
+    {
+      "file": "math-2af46c0de27f.svg",
+      "latex": "2|s_{\\rm try}|<\\min\\bigl(|s_{\\rm prev}|,\\ 3|s_{\\rm bis}|-\\delta_{\\rm tol}\\bigr)."
+    },
+    {
+      "file": "math-6ec282858a54.svg",
+      "latex": "S(\\widehat z(t_*))=0,\\qquad t_*\\in[\\min(t_n,t_{n+1}),\\max(t_n,t_{n+1})]."
     }
   ]
 }

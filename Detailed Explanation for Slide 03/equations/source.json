@@ -33,6 +33,1468 @@
     {
       "file": "math-804e99d866fc.svg",
       "latex": "V(x,y)=x-k-k\\ln(x/k)+y/e."
+    },
+    {
+      "file": "math-35865b4b8bea.svg",
+      "latex": "Q=ax+by+c,\\quad F_1=rx(1-x/k)-\\frac{mxy}{Q},\\quad F_2=\\frac{emxy}{Q}-dy-hy^2."
+    },
+    {
+      "file": "math-7d8c3a15ba6e.svg",
+      "latex": "F_1(x,0)=rx(1-x/k)=0\\iff x=0\\ \\text{or}\\ x=k."
+    },
+    {
+      "file": "math-dcfb11e746f3.svg",
+      "latex": "F_2(0,y)=-y(d+hy)=0."
+    },
+    {
+      "file": "math-dd6f3c3d93b9.svg",
+      "latex": "E_0=(0,0),\\qquad E_1=(k,0)."
+    },
+    {
+      "file": "math-83870d3b070a.svg",
+      "latex": "\\partial_x\\frac{xy}{Q}=\\frac{yQ-axy}{Q^2}=\\frac{y(by+c)}{Q^2},\\qquad\n\\partial_y\\frac{xy}{Q}=\\frac{xQ-bxy}{Q^2}=\\frac{x(ax+c)}{Q^2}."
+    },
+    {
+      "file": "math-13172486019b.svg",
+      "latex": "\\begin{aligned}\nF_{1x}&=r(1-2x/k)-\\frac{my}{Q}+\\frac{amxy}{Q^2},\\\\\nF_{1y}&=-\\frac{mx}{Q}+\\frac{bmxy}{Q^2}=-\\frac{mx(ax+c)}{Q^2},\\\\\nF_{2x}&=\\frac{emy}{Q}-\\frac{aemxy}{Q^2}=\\frac{emy(by+c)}{Q^2},\\\\\nF_{2y}&=\\frac{emx}{Q}-\\frac{bemxy}{Q^2}-d-2hy.\n\\end{aligned}"
+    },
+    {
+      "file": "math-116491eefc2e.svg",
+      "latex": "J(E_0)=\\begin{pmatrix}r&0\\\\0&-d\\end{pmatrix},\\qquad\n\\det(\\lambda I-J)=(\\lambda-r)(\\lambda+d)."
+    },
+    {
+      "file": "math-d1d3f98d078b.svg",
+      "latex": "\\dot u=ru,\\quad\\dot v=-dv,\\qquad u(t)=u_0e^{rt},\\quad v(t)=v_0e^{-dt}."
+    },
+    {
+      "file": "math-25d9d021a0db.svg",
+      "latex": "\\frac{dx}{x(1-x/k)}=r\\,dt,\\qquad\n\\log\\frac{x}{|k-x|}=rt+C,"
+    },
+    {
+      "file": "math-c3ee74ed0905.svg",
+      "latex": "x(t)=\\frac{k}{1+(k/x_0-1)e^{-rt}}\\longrightarrow k."
+    },
+    {
+      "file": "math-11fec8dc855d.svg",
+      "latex": "y(t)=\\frac{d y_0e^{-dt}}{d+h y_0(1-e^{-dt})}\\longrightarrow0."
+    },
+    {
+      "file": "math-c6bebae16a52.svg",
+      "latex": "J(E_1)=\\begin{pmatrix}-r&-mk/q_0\\\\0&emk/q_0-d\\end{pmatrix}."
+    },
+    {
+      "file": "inline-ca978112ca1b.svg",
+      "latex": "a",
+      "display": false
+    },
+    {
+      "file": "inline-3e23e8160039.svg",
+      "latex": "b",
+      "display": false
+    },
+    {
+      "file": "inline-aaa9402664f1.svg",
+      "latex": "h",
+      "display": false
+    },
+    {
+      "file": "inline-4893e9df8b54.svg",
+      "latex": "\\alpha",
+      "display": false
+    },
+    {
+      "file": "inline-c49641d768f5.svg",
+      "latex": "y=0",
+      "display": false
+    },
+    {
+      "file": "inline-3a7be619ff9a.svg",
+      "latex": "F_2=0",
+      "display": false
+    },
+    {
+      "file": "inline-794d66ff4ebd.svg",
+      "latex": "x=0",
+      "display": false
+    },
+    {
+      "file": "inline-24960cb25f11.svg",
+      "latex": "F_1=0",
+      "display": false
+    },
+    {
+      "file": "inline-0a15c1bda273.svg",
+      "latex": "y=0,-d/h",
+      "display": false
+    },
+    {
+      "file": "inline-31d8d77b38bb.svg",
+      "latex": "Q_x=a,Q_y=b",
+      "display": false
+    },
+    {
+      "file": "inline-90e02e57bc87.svg",
+      "latex": "F_{2y}",
+      "display": false
+    },
+    {
+      "file": "inline-75898ec86e83.svg",
+      "latex": "-2hy",
+      "display": false
+    },
+    {
+      "file": "inline-a1a94987fba6.svg",
+      "latex": "-hy^2",
+      "display": false
+    },
+    {
+      "file": "inline-50e09407a18b.svg",
+      "latex": "-d",
+      "display": false
+    },
+    {
+      "file": "inline-a5ac7022eae7.svg",
+      "latex": "F_1,F_2",
+      "display": false
+    },
+    {
+      "file": "inline-968e772cf168.svg",
+      "latex": "x,y",
+      "display": false
+    },
+    {
+      "file": "inline-6da43b944e49.svg",
+      "latex": "J",
+      "display": false
+    },
+    {
+      "file": "inline-535f17963fb5.svg",
+      "latex": "E_0",
+      "display": false
+    },
+    {
+      "file": "inline-33b0fbe5f5ed.svg",
+      "latex": "Q=c>0",
+      "display": false
+    },
+    {
+      "file": "inline-2d711642b726.svg",
+      "latex": "x",
+      "display": false
+    },
+    {
+      "file": "inline-a1fce4363854.svg",
+      "latex": "y",
+      "display": false
+    },
+    {
+      "file": "inline-19a6bd83b467.svg",
+      "latex": "r>0,-d<0",
+      "display": false
+    },
+    {
+      "file": "inline-36770cd2ea1a.svg",
+      "latex": "x_0>0",
+      "display": false
+    },
+    {
+      "file": "inline-84c353038839.svg",
+      "latex": "x_0<k",
+      "display": false
+    },
+    {
+      "file": "inline-e5f58406bc56.svg",
+      "latex": "x_0>k",
+      "display": false
+    },
+    {
+      "file": "inline-a84261a19159.svg",
+      "latex": "x_0=k",
+      "display": false
+    },
+    {
+      "file": "inline-9bf22fda14d4.svg",
+      "latex": "\\dot y=-dy-hy^2",
+      "display": false
+    },
+    {
+      "file": "inline-a6ee72f7ee07.svg",
+      "latex": "E_1",
+      "display": false
+    },
+    {
+      "file": "inline-63067773b0e6.svg",
+      "latex": "q_0=ak+c",
+      "display": false
+    },
+    {
+      "file": "inline-1e1caaf8cf28.svg",
+      "latex": "-r",
+      "display": false
+    },
+    {
+      "file": "inline-99166a718fca.svg",
+      "latex": "Q=ax+by+c",
+      "display": false
+    },
+    {
+      "file": "inline-ced5e520079a.svg",
+      "latex": "\\beta+y",
+      "display": false
+    },
+    {
+      "file": "math-64724bded795.svg",
+      "latex": "\\dot y=y\\left(\\frac{emx}{ax+by+c}-d-hy\\right),\\qquad\ng(x,y)=\\frac{emx}{ax+by+c}-d-hy."
+    },
+    {
+      "file": "math-a17ff07ec30d.svg",
+      "latex": "g(k,0)=\\frac{emk}{ak+c}-d\n=\\frac{emk-d(ak+c)}{ak+c}."
+    },
+    {
+      "file": "math-14dff51ce4eb.svg",
+      "latex": "\\det(\\lambda I-J(E_1))=(\\lambda+r)\\left(\\lambda-\\frac{emk}{ak+c}+d\\right)."
+    },
+    {
+      "file": "math-364d7e33885b.svg",
+      "latex": "\\lambda_1=-r<0,\\qquad \\lambda_2=\\frac{ek}{ak+c}(m-m^{[tc]}),\\qquad\nm^{[tc]}=\\frac{d(ak+c)}{ek}."
+    },
+    {
+      "file": "math-45fcff5578bc.svg",
+      "latex": "\\eta(t)\\approx\\eta_0e^{\\lambda_2t}."
+    },
+    {
+      "file": "math-0d4388ef40ff.svg",
+      "latex": "\\frac{d\\lambda_2}{dm}=\\frac{ek}{ak+c}>0."
+    },
+    {
+      "file": "inline-c534a2350bc1.svg",
+      "latex": "m^{[tc]}",
+      "display": false
+    },
+    {
+      "file": "inline-0dcb2824833a.svg",
+      "latex": "y>0",
+      "display": false
+    },
+    {
+      "file": "inline-cc805f910dc2.svg",
+      "latex": "g=\\dot y/y",
+      "display": false
+    },
+    {
+      "file": "inline-cd0aa9856147.svg",
+      "latex": "g",
+      "display": false
+    },
+    {
+      "file": "inline-c622de46fcfe.svg",
+      "latex": "c>0",
+      "display": false
+    },
+    {
+      "file": "inline-ff53b8d3a14f.svg",
+      "latex": "x\\to k,y\\to0^+",
+      "display": false
+    },
+    {
+      "file": "inline-02b9fee20b66.svg",
+      "latex": "hy",
+      "display": false
+    },
+    {
+      "file": "inline-a7e2d26e8d15.svg",
+      "latex": "by",
+      "display": false
+    },
+    {
+      "file": "inline-7f093592aebb.svg",
+      "latex": "ak",
+      "display": false
+    },
+    {
+      "file": "inline-c4b3419db762.svg",
+      "latex": "a,c",
+      "display": false
+    },
+    {
+      "file": "inline-465b29c731aa.svg",
+      "latex": "b,h",
+      "display": false
+    },
+    {
+      "file": "inline-845e7a395a0f.svg",
+      "latex": "F_2=y g",
+      "display": false
+    },
+    {
+      "file": "inline-9a82d35632d4.svg",
+      "latex": "F_{2y}(k,0)=g(k,0)",
+      "display": false
+    },
+    {
+      "file": "inline-e1363bc1e6a9.svg",
+      "latex": "F_{2x}(k,0)=0",
+      "display": false
+    },
+    {
+      "file": "inline-ae95786b1381.svg",
+      "latex": "m<m^{[tc]}",
+      "display": false
+    },
+    {
+      "file": "inline-0ce6c0f71367.svg",
+      "latex": "m>m^{[tc]}",
+      "display": false
+    },
+    {
+      "file": "inline-19c021b39435.svg",
+      "latex": "m=m^{[tc]}",
+      "display": false
+    },
+    {
+      "file": "inline-46b9be475632.svg",
+      "latex": "-r,0",
+      "display": false
+    },
+    {
+      "file": "inline-62c66a7a5dd7.svg",
+      "latex": "m",
+      "display": false
+    },
+    {
+      "file": "inline-98e5b155c617.svg",
+      "latex": "emk/\\beta-d",
+      "display": false
+    },
+    {
+      "file": "inline-f3f3804480e8.svg",
+      "latex": "\\beta",
+      "display": false
+    },
+    {
+      "file": "math-4824c9ec2fd4.svg",
+      "latex": "L_1(x,y)=\\frac12(x-k)^2+\\frac12y^2+y."
+    },
+    {
+      "file": "math-7f7dc1c95642.svg",
+      "latex": "L_{1x}=x-k,\\qquad L_{1y}=y+1."
+    },
+    {
+      "file": "math-c9a41adc66d8.svg",
+      "latex": "\\begin{aligned}\n\\dot L_1&=(x-k)\\left[rx(1-x/k)-\\frac{mxy}{Q}\\right]\\\\\n&\\quad +(y+1)\\left[\\frac{emxy}{Q}-dy-hy^2\\right].\n\\end{aligned}"
+    },
+    {
+      "file": "math-1d47643639a4.svg",
+      "latex": "rx(x-k)(1-x/k)=-\\frac r kx(x-k)^2."
+    },
+    {
+      "file": "math-bf74011b4125.svg",
+      "latex": "-\\frac{mxy(x-k)}Q+\\frac{emxy(y+1)}Q\n=-\\frac{mx^2y}Q+\\frac{m(k+e)xy}Q+\\frac{emxy^2}Q."
+    },
+    {
+      "file": "math-55de3cf39e65.svg",
+      "latex": "-(y+1)(dy+hy^2)=-dy-(d+h)y^2-hy^3."
+    },
+    {
+      "file": "math-7f2803a4b385.svg",
+      "latex": "\\begin{aligned}\n\\dot L_1={}&-\\frac r kx(x-k)^2-\\frac{mx^2y}Q\n+\\frac{m(k+e)xy}Q+\\frac{emxy^2}Q\\\\\n&-dy-(d+h)y^2-hy^3.\n\\end{aligned}"
+    },
+    {
+      "file": "math-4df70ac355c3.svg",
+      "latex": "0<\\frac{x}{Q}\\le\\frac1a."
+    },
+    {
+      "file": "math-04c85bb9fe6e.svg",
+      "latex": "\\dot L_1\\le-\\frac r kx(x-k)^2-\\frac{mx^2y}Q\n-\\left[d-\\frac{m(k+e)}a\\right]y\n-\\left[d+h-\\frac{em}a\\right]y^2."
+    },
+    {
+      "file": "math-4eec95a0bafb.svg",
+      "latex": "\\frac{m(k+e)}a-\\left(\\frac{em}a-h\\right)=\\frac{mk}a+h>0,"
+    },
+    {
+      "file": "math-45385255d91f.svg",
+      "latex": "\\dot L_1=0\\quad\\Longleftrightarrow\\quad(x,y)=(k,0)\\quad(x>0,y\\ge0)."
+    },
+    {
+      "file": "math-8e64c4c366c2.svg",
+      "latex": "\\gamma=d-\\frac{em}a\\ge\\frac{mk}a>0."
+    },
+    {
+      "file": "math-6d77ba7efdee.svg",
+      "latex": "\\frac{\\dot y}{y}=\\frac{emx}Q-d-hy\\le-\\gamma,\n\\qquad y(t)\\le y_0e^{-\\gamma t}\\longrightarrow0."
+    },
+    {
+      "file": "math-996a671dc4db.svg",
+      "latex": "r(1-x/k)-\\varepsilon\\le\\frac{\\dot x}{x}\\le r(1-x/k)."
+    },
+    {
+      "file": "math-067ac6fbcef3.svg",
+      "latex": "k(1-\\varepsilon/r)\\le\\liminf x(t)\\le\\limsup x(t)\\le k."
+    },
+    {
+      "file": "inline-b26291347a4f.svg",
+      "latex": "E_1=(k,0)",
+      "display": false
+    },
+    {
+      "file": "inline-4b44ac8c53d4.svg",
+      "latex": "x>0,y\\ge0",
+      "display": false
+    },
+    {
+      "file": "inline-80d9d485c912.svg",
+      "latex": "(x,y)=(k,0)",
+      "display": false
+    },
+    {
+      "file": "inline-8254c329a928.svg",
+      "latex": "k",
+      "display": false
+    },
+    {
+      "file": "inline-13308d7f525b.svg",
+      "latex": "y^2/2+y",
+      "display": false
+    },
+    {
+      "file": "inline-7e8bfb1dbe7f.svg",
+      "latex": "-dy",
+      "display": false
+    },
+    {
+      "file": "inline-da5333b17ebe.svg",
+      "latex": "Q=ax+by+c\\ge ax",
+      "display": false
+    },
+    {
+      "file": "inline-17be29a8a74e.svg",
+      "latex": "x>0",
+      "display": false
+    },
+    {
+      "file": "inline-72d7e3c155f9.svg",
+      "latex": "-hy^3",
+      "display": false
+    },
+    {
+      "file": "inline-71fd9b12e41a.svg",
+      "latex": "d\\ge m(k+e)/a",
+      "display": false
+    },
+    {
+      "file": "inline-d4972e4cdf37.svg",
+      "latex": "x\\ne k",
+      "display": false
+    },
+    {
+      "file": "inline-d0794792e9e5.svg",
+      "latex": "x=k,y>0",
+      "display": false
+    },
+    {
+      "file": "inline-aacfb5e5cd28.svg",
+      "latex": "L_1",
+      "display": false
+    },
+    {
+      "file": "inline-386b614adf82.svg",
+      "latex": "x\\to0",
+      "display": false
+    },
+    {
+      "file": "inline-219c7f993554.svg",
+      "latex": "\\dot L_1=0",
+      "display": false
+    },
+    {
+      "file": "inline-c21aad663b5a.svg",
+      "latex": "\\varepsilon\\in(0,r)",
+      "display": false
+    },
+    {
+      "file": "inline-48951abdf39b.svg",
+      "latex": "my/c\\le\\varepsilon",
+      "display": false
+    },
+    {
+      "file": "inline-1ab899e64df8.svg",
+      "latex": "Q\\ge c",
+      "display": false
+    },
+    {
+      "file": "inline-e25a2f93389d.svg",
+      "latex": "k(1-\\varepsilon/r)",
+      "display": false
+    },
+    {
+      "file": "inline-3a75125c5b56.svg",
+      "latex": "\\varepsilon\\downarrow0",
+      "display": false
+    },
+    {
+      "file": "inline-e603167240a5.svg",
+      "latex": "x(t)\\to k",
+      "display": false
+    },
+    {
+      "file": "inline-d4419804e7fc.svg",
+      "latex": "L_1\\le C_0",
+      "display": false
+    },
+    {
+      "file": "inline-81ae7f7973ad.svg",
+      "latex": "|x-k|\\le\\sqrt{2C_0}",
+      "display": false
+    },
+    {
+      "file": "inline-4a4d59d2879c.svg",
+      "latex": "0\\le y\\le\\sqrt{2C_0}",
+      "display": false
+    },
+    {
+      "file": "inline-4292ac5dbe5b.svg",
+      "latex": "x/Q\\le1/a",
+      "display": false
+    },
+    {
+      "file": "inline-659ec846b59a.svg",
+      "latex": "H'(x)=1-k/x",
+      "display": false
+    },
+    {
+      "file": "inline-9d57bbe2bb2e.svg",
+      "latex": "1/e",
+      "display": false
+    },
+    {
+      "file": "inline-076e2be40904.svg",
+      "latex": "emk\\le d\\beta",
+      "display": false
+    },
+    {
+      "file": "math-3a0e3f15ac4d.svg",
+      "latex": "x(t)=x_0\\exp\\!\\int_0^t\\left[r(1-x/k)-my/Q\\right]ds,"
+    },
+    {
+      "file": "math-2f65b300c20a.svg",
+      "latex": "y(t)=y_0\\exp\\!\\int_0^t\\left[emx/Q-d-hy\\right]ds."
+    },
+    {
+      "file": "math-d99e76ad5c49.svg",
+      "latex": "\\dot W=eF_1+F_2=erx(1-x/k)-dy-hy^2."
+    },
+    {
+      "file": "math-7d80c5bef98d.svg",
+      "latex": "\\dot W+\\delta W\n\\le e\\left[(r+\\delta)x-\\frac r kx^2\\right]\n\\le \\frac{ek(r+\\delta)^2}{4r}=:C."
+    },
+    {
+      "file": "math-c66f296926e0.svg",
+      "latex": "(r+\\delta)x-\\frac r kx^2\n=\\frac{k(r+\\delta)^2}{4r}-\\frac r k\\left[x-\\frac{k(r+\\delta)}{2r}\\right]^2."
+    },
+    {
+      "file": "math-5045c0e51ec1.svg",
+      "latex": "W(t)\\le W(0)e^{-\\delta t}+\\frac C\\delta(1-e^{-\\delta t})."
+    },
+    {
+      "file": "math-b06339fc2bf5.svg",
+      "latex": "\\mathcal L=x^{\\rho_1}y^{\\rho_2},\\qquad\n\\log\\mathcal L=\\rho_1\\log x+\\rho_2\\log y."
+    },
+    {
+      "file": "math-e356d9064cee.svg",
+      "latex": "\\begin{aligned}\n\\Delta(x,y):=\\frac{\\dot{\\mathcal L}}{\\mathcal L}\n&=\\rho_1\\frac{F_1}{x}+\\rho_2\\frac{F_2}{y}\\\\\n&=\\rho_1\\left[r(1-x/k)-\\frac{my}Q\\right]\n+\\rho_2\\left[\\frac{emx}Q-d-hy\\right].\n\\end{aligned}"
+    },
+    {
+      "file": "math-8e5eb06943cd.svg",
+      "latex": "\\Delta(E_0)=\\rho_1r-\\rho_2d,\\qquad\n\\Delta(E_1)=\\rho_2\\left[\\frac{emk}{ak+c}-d\\right]."
+    },
+    {
+      "file": "math-8be587fb2eec.svg",
+      "latex": "\\rho_2=1,\\qquad \\rho_1=1+d/r,"
+    },
+    {
+      "file": "math-6de0659bc9e7.svg",
+      "latex": "\\liminf_{t\\to\\infty}\\operatorname{dist}((x(t),y(t)),\\partial\\mathbb R_+^2)\\ge\\eta."
+    },
+    {
+      "file": "math-5b293005c2b0.svg",
+      "latex": "\\liminf x(t)\\ge\\eta,\\qquad\\liminf y(t)\\ge\\eta."
+    },
+    {
+      "file": "inline-cfc6f37a4485.svg",
+      "latex": "\\mathcal L=x^{\\rho_1}y^{\\rho_2}",
+      "display": false
+    },
+    {
+      "file": "inline-530938fe26b3.svg",
+      "latex": "Q=ax+by+c\\ge c>0",
+      "display": false
+    },
+    {
+      "file": "inline-7716c55eff49.svg",
+      "latex": "W=ex+y",
+      "display": false
+    },
+    {
+      "file": "inline-4ff6f0b2db08.svg",
+      "latex": "0<\\delta\\le d",
+      "display": false
+    },
+    {
+      "file": "inline-392547a30e4e.svg",
+      "latex": "ex+y\\le C/\\delta+1",
+      "display": false
+    },
+    {
+      "file": "inline-67ab059da4d1.svg",
+      "latex": "\\rho_1,\\rho_2>0",
+      "display": false
+    },
+    {
+      "file": "inline-f1941b975ffc.svg",
+      "latex": "\\Delta",
+      "display": false
+    },
+    {
+      "file": "inline-5bf5fbc21fc9.svg",
+      "latex": "\\mathcal L=0",
+      "display": false
+    },
+    {
+      "file": "inline-66408f8eee1b.svg",
+      "latex": "m>m^{[tc]}=d(ak+c)/(ek)",
+      "display": false
+    },
+    {
+      "file": "inline-0bb4ec6f19b1.svg",
+      "latex": "r>0",
+      "display": false
+    },
+    {
+      "file": "inline-d200f798e496.svg",
+      "latex": "(k,0)",
+      "display": false
+    },
+    {
+      "file": "inline-a2c508f756fd.svg",
+      "latex": "(0,0)",
+      "display": false
+    },
+    {
+      "file": "inline-c841fa76e96a.svg",
+      "latex": "F_1/x",
+      "display": false
+    },
+    {
+      "file": "inline-4ada2ad2e956.svg",
+      "latex": "\\dot x\\ge(r/2)x",
+      "display": false
+    },
+    {
+      "file": "inline-15d1bd5e1c8d.svg",
+      "latex": "g_*=emk/(ak+c)-d>0",
+      "display": false
+    },
+    {
+      "file": "inline-7603ddc2b53c.svg",
+      "latex": "\\dot y\\ge(g_*/2)y",
+      "display": false
+    },
+    {
+      "file": "inline-8617f48f51e9.svg",
+      "latex": "y\\to0",
+      "display": false
+    },
+    {
+      "file": "inline-ae1c26bac518.svg",
+      "latex": "\\eta>0",
+      "display": false
+    },
+    {
+      "file": "inline-5b1f8f03007b.svg",
+      "latex": "\\min(x,y)",
+      "display": false
+    },
+    {
+      "file": "inline-18ccf6dee093.svg",
+      "latex": "\\varepsilon_x,\\varepsilon_y",
+      "display": false
+    },
+    {
+      "file": "math-bbe0d63d00e3.svg",
+      "latex": "x(t)=\\frac{k}{1+(k/x_0-1)e^{-rt}}\\longrightarrow k\\qquad(x_0>0)."
+    },
+    {
+      "file": "inline-377aea2a1913.svg",
+      "latex": "0,-d/h",
+      "display": false
+    },
+    {
+      "file": "inline-5feceb66ffc8.svg",
+      "latex": "0",
+      "display": false
+    },
+    {
+      "file": "inline-bf69af5152a7.svg",
+      "latex": "Q_x=a",
+      "display": false
+    },
+    {
+      "file": "inline-f5266de07eb0.svg",
+      "latex": "Q_y=b",
+      "display": false
+    },
+    {
+      "file": "inline-479c99761253.svg",
+      "latex": "-d<0",
+      "display": false
+    },
+    {
+      "file": "inline-a1f6e600c42f.svg",
+      "latex": "F_2=yg",
+      "display": false
+    },
+    {
+      "file": "math-d13d8df7f6e5.svg",
+      "latex": "\\frac{m(k+e)}a-\\left(\\frac{em}a-h\\right)=\\frac{mk}a+h>0."
+    },
+    {
+      "file": "math-ea9478ab2b22.svg",
+      "latex": "\\dot L_1=0\\iff(x,y)=(k,0)\\qquad(x>0,y\\ge0)."
+    },
+    {
+      "file": "inline-0b58b38a1b94.svg",
+      "latex": "Q\\ge ax",
+      "display": false
+    },
+    {
+      "file": "math-126f393354c7.svg",
+      "latex": "\\rho_2=1,\\qquad \\rho_1=1+d/r."
+    },
+    {
+      "file": "math-a09b8670a472.svg",
+      "latex": "F(E+z)=F(E)+DF(E)z+R(z),\\qquad \\|R(z)\\|\\le K\\|z\\|^2."
+    },
+    {
+      "file": "math-8ae428315ad1.svg",
+      "latex": "\\frac{d}{dt}(e^{\\lambda t}q)=\\lambda e^{\\lambda t}q=J(e^{\\lambda t}q)."
+    },
+    {
+      "file": "inline-a9f51566bd67.svg",
+      "latex": "E",
+      "display": false
+    },
+    {
+      "file": "inline-3c131a509820.svg",
+      "latex": "z=(u,v)",
+      "display": false
+    },
+    {
+      "file": "inline-42ca639465c9.svg",
+      "latex": "F(E)=0",
+      "display": false
+    },
+    {
+      "file": "inline-392da14b1916.svg",
+      "latex": "Jq=\\lambda q",
+      "display": false
+    },
+    {
+      "file": "inline-99880f121f12.svg",
+      "latex": "0<x_0<k",
+      "display": false
+    },
+    {
+      "file": "inline-a014f1f2d8cb.svg",
+      "latex": "\\dot x>0",
+      "display": false
+    },
+    {
+      "file": "inline-ff9dbd8529f1.svg",
+      "latex": "\\ell\\in[x_0,k]",
+      "display": false
+    },
+    {
+      "file": "inline-a90642059871.svg",
+      "latex": "\\ell<k",
+      "display": false
+    },
+    {
+      "file": "inline-7f717f224a3e.svg",
+      "latex": "\\dot x\\ge r\\ell(1-\\ell/k)/2>0",
+      "display": false
+    },
+    {
+      "file": "inline-47dffd315b1f.svg",
+      "latex": "\\ell>k",
+      "display": false
+    },
+    {
+      "file": "inline-bbf3c5b9cef4.svg",
+      "latex": "\\dot x\\le r\\ell(1-\\ell/k)/2<0",
+      "display": false
+    },
+    {
+      "file": "inline-3078a09641b0.svg",
+      "latex": "x_0",
+      "display": false
+    },
+    {
+      "file": "inline-0a2645da66dd.svg",
+      "latex": "|x(t)-k|\\le|x_0-k|",
+      "display": false
+    },
+    {
+      "file": "inline-a70784f65ed1.svg",
+      "latex": "r=0.806,d=0.3,h=0.01",
+      "display": false
+    },
+    {
+      "file": "inline-fc60285c6dea.svg",
+      "latex": "k=100",
+      "display": false
+    },
+    {
+      "file": "inline-10fe1475be93.svg",
+      "latex": "y_0=0",
+      "display": false
+    },
+    {
+      "file": "inline-dce0da5bc13b.svg",
+      "latex": "x_0=0,y_0=10",
+      "display": false
+    },
+    {
+      "file": "inline-e3b98a4da31a.svg",
+      "latex": "t",
+      "display": false
+    },
+    {
+      "file": "inline-28f3c5f43cb0.svg",
+      "latex": "x_0=10",
+      "display": false
+    },
+    {
+      "file": "inline-4b098ca9aebf.svg",
+      "latex": "x_0=60",
+      "display": false
+    },
+    {
+      "file": "inline-4cf2c9fd016c.svg",
+      "latex": "x_0=140",
+      "display": false
+    },
+    {
+      "file": "inline-d0e213320474.svg",
+      "latex": "y_0=10",
+      "display": false
+    },
+    {
+      "file": "inline-ef2d127de37b.svg",
+      "latex": "5",
+      "display": false
+    },
+    {
+      "file": "inline-4a44dc153642.svg",
+      "latex": "10",
+      "display": false
+    },
+    {
+      "file": "math-b97fe6a89681.svg",
+      "latex": "\\dot u=-ru-\\frac{mk}{q_0}\\eta,\\qquad \\dot\\eta=\\lambda_2\\eta,\\qquad q_0=ak+c."
+    },
+    {
+      "file": "math-007167290326.svg",
+      "latex": "\\eta(t)=\\eta_0e^{\\lambda_2t},\\qquad\nu(t)=u_0e^{-rt}-\\frac{mk\\eta_0}{q_0(r+\\lambda_2)}(e^{\\lambda_2t}-e^{-rt})."
+    },
+    {
+      "file": "math-03312f46047a.svg",
+      "latex": "[em-a(d+hy)]x=(d+hy)(by+c)."
+    },
+    {
+      "file": "math-b5da806a5b61.svg",
+      "latex": "x_{\\mathrm{crit}}(y)=\\frac{(d+hy)(by+c)}{em-a(d+hy)}."
+    },
+    {
+      "file": "math-0b771b430060.svg",
+      "latex": "s_H<k\\iff emk>d(ak+c)\\iff m>m^{[tc]}."
+    },
+    {
+      "file": "inline-38350195de8c.svg",
+      "latex": "u=x-k,\\eta=y",
+      "display": false
+    },
+    {
+      "file": "inline-ad16eb4c7447.svg",
+      "latex": "\\lambda_2\\ne-r",
+      "display": false
+    },
+    {
+      "file": "inline-a381a19e0a29.svg",
+      "latex": "\\lambda_2=-r",
+      "display": false
+    },
+    {
+      "file": "inline-98f273c25409.svg",
+      "latex": "u(t)=e^{-rt}[u_0-(mk/q_0)\\eta_0t]",
+      "display": false
+    },
+    {
+      "file": "inline-c89eedf67af3.svg",
+      "latex": "\\lambda_2=0",
+      "display": false
+    },
+    {
+      "file": "inline-59a94416a2a3.svg",
+      "latex": "\\eta",
+      "display": false
+    },
+    {
+      "file": "inline-e0b4262355e5.svg",
+      "latex": "em-a(d+hy)>0",
+      "display": false
+    },
+    {
+      "file": "inline-57122724dd05.svg",
+      "latex": "em>ad",
+      "display": false
+    },
+    {
+      "file": "inline-6f2836e56d9c.svg",
+      "latex": "s_H=dc/(em-ad)",
+      "display": false
+    },
+    {
+      "file": "inline-3b6d7136eb27.svg",
+      "latex": "a=15,c=17,e=0.333,d=0.3",
+      "display": false
+    },
+    {
+      "file": "inline-df069ed5a02d.svg",
+      "latex": "m^{[tc]}=13.666666667",
+      "display": false
+    },
+    {
+      "file": "inline-26d7962988d7.svg",
+      "latex": "m=13",
+      "display": false
+    },
+    {
+      "file": "inline-6777ad92b67d.svg",
+      "latex": "-0.01463414634",
+      "display": false
+    },
+    {
+      "file": "inline-154c467bf9c6.svg",
+      "latex": "m=14",
+      "display": false
+    },
+    {
+      "file": "inline-932e240d5593.svg",
+      "latex": "0.00731707317",
+      "display": false
+    },
+    {
+      "file": "inline-e66079329f12.svg",
+      "latex": "e^{50\\lambda_2}=0.48108692",
+      "display": false
+    },
+    {
+      "file": "inline-375d68ca7771.svg",
+      "latex": "1.44174424",
+      "display": false
+    },
+    {
+      "file": "math-052635892274.svg",
+      "latex": "z(t)=\\frac{k(1-\\varepsilon/r)}{1+[k(1-\\varepsilon/r)/x_T-1]e^{-(r-\\varepsilon)(t-T)}},"
+    },
+    {
+      "file": "math-8150e12c17b5.svg",
+      "latex": "w(t)=\\frac{k}{1+(k/x_T-1)e^{-r(t-T)}}."
+    },
+    {
+      "file": "math-07cfa9133a51.svg",
+      "latex": "\\frac{emk}{ak+c}<\\frac{em}{a}<\\frac{m(k+e)}a\\le d."
+    },
+    {
+      "file": "inline-e632b7095b0b.svg",
+      "latex": "T",
+      "display": false
+    },
+    {
+      "file": "inline-c9adcaa4a292.svg",
+      "latex": "t\\ge T",
+      "display": false
+    },
+    {
+      "file": "inline-ae42da3a3c48.svg",
+      "latex": "my(t)/c\\le\\varepsilon",
+      "display": false
+    },
+    {
+      "file": "inline-609f2c963130.svg",
+      "latex": "x_T=x(T)>0",
+      "display": false
+    },
+    {
+      "file": "inline-a35f21a1a0bb.svg",
+      "latex": "\\dot z=(r-\\varepsilon)z-(r/k)z^2",
+      "display": false
+    },
+    {
+      "file": "inline-35faeb8c46f2.svg",
+      "latex": "\\dot w=rw-(r/k)w^2",
+      "display": false
+    },
+    {
+      "file": "inline-606b2175123b.svg",
+      "latex": "x_T",
+      "display": false
+    },
+    {
+      "file": "inline-6028df9a26fc.svg",
+      "latex": "z(t)\\le x(t)\\le w(t)",
+      "display": false
+    },
+    {
+      "file": "inline-0bedda108305.svg",
+      "latex": "x(t)",
+      "display": false
+    },
+    {
+      "file": "inline-139db8b5face.svg",
+      "latex": "\\varepsilon=r/2",
+      "display": false
+    },
+    {
+      "file": "inline-79f3da73042f.svg",
+      "latex": "k/4",
+      "display": false
+    },
+    {
+      "file": "inline-9122e871ff9e.svg",
+      "latex": "L_1\\ge[(x-k)^2+y^2]/2",
+      "display": false
+    },
+    {
+      "file": "inline-a7d0e6117a0f.svg",
+      "latex": "R>0",
+      "display": false
+    },
+    {
+      "file": "inline-28c5f4f559bc.svg",
+      "latex": "\\delta>0",
+      "display": false
+    },
+    {
+      "file": "inline-3abcb88b85df.svg",
+      "latex": "\\delta^2/2+\\delta<R^2/2",
+      "display": false
+    },
+    {
+      "file": "inline-ef394c6ae96f.svg",
+      "latex": "(x_0-k)^2+y_0^2<\\delta^2",
+      "display": false
+    },
+    {
+      "file": "inline-b8b8b779f49b.svg",
+      "latex": "y_0\\ge0",
+      "display": false
+    },
+    {
+      "file": "inline-593f9b7d1252.svg",
+      "latex": "L_1(x_0,y_0)<R^2/2",
+      "display": false
+    },
+    {
+      "file": "inline-c0b6d3578dd2.svg",
+      "latex": "(x(t)-k)^2+y(t)^2<R^2",
+      "display": false
+    },
+    {
+      "file": "inline-cb1cf8244f8f.svg",
+      "latex": "x_0>0,y_0\\ge0",
+      "display": false
+    },
+    {
+      "file": "inline-1ddabc4d2738.svg",
+      "latex": "d=m(k+e)/a",
+      "display": false
+    },
+    {
+      "file": "math-f0c8e2aeb8fe.svg",
+      "latex": "C_H=\\frac{ek(r+d)^2}{4r},\\quad M_H=C_H/d+1,\\quad M_x=M_H/e,\\quad M_y=M_H."
+    },
+    {
+      "file": "math-833a43293459.svg",
+      "latex": "s_H=\\frac{dc}{em-ad}<k,\\qquad x_-:=\\frac{dc}{2em},\\qquad x_+:=\\frac{s_H+k}{2}."
+    },
+    {
+      "file": "math-f45a5cfa58ac.svg",
+      "latex": "\\frac{\\dot y}{y}\\le\\frac{emx_-}{c}-d=-d/2."
+    },
+    {
+      "file": "math-4478df5c5b62.svg",
+      "latex": "y(t)\\le M_y e^{-d(t-t_0)/2},\\qquad\n\\int_{t_0}^{t}\\frac{my(\\tau)}{Q(\\tau)}\\,d\\tau\n\\le\\frac{2mM_y}{cd}=:A_H."
+    },
+    {
+      "file": "math-f3b00ad2bcc3.svg",
+      "latex": "\\log\\frac{x(t)}{x(t_0)}\\ge q_-(t-t_0)-A_H."
+    },
+    {
+      "file": "math-97fa6d388a1d.svg",
+      "latex": "x(t)\\ge x_-e^{-A_H}=: \\varepsilon_x^H>0."
+    },
+    {
+      "file": "math-e07334f47210.svg",
+      "latex": "q_+=r(1-x_+/k)>0,\\quad Q_+=ax_++c,\\quad\ng_+=emx_+/Q_+-d>0,"
+    },
+    {
+      "file": "math-fc4c23c8a762.svg",
+      "latex": "K_H=h+\\frac{emx_+b}{Q_+^2},\\qquad\n\\eta_H=\\min\\left\\{\\frac{cq_+}{2m},\\frac{g_+}{2K_H}\\right\\}>0."
+    },
+    {
+      "file": "math-6f6188ea21e9.svg",
+      "latex": "\\frac{\\dot x}{x}\\ge\\gamma_H:=q_+/2>0."
+    },
+    {
+      "file": "math-6335ef22e0ba.svg",
+      "latex": "\\frac{1}{Q_++by}\\ge\\frac1{Q_+}-\\frac{by}{Q_+^2}"
+    },
+    {
+      "file": "math-5edabb03571b.svg",
+      "latex": "g(x_+,y)\\ge g_+-K_Hy\\ge g_+/2>0\\qquad(0\\le y\\le\\eta_H)."
+    },
+    {
+      "file": "math-1a5eba8847f3.svg",
+      "latex": "T_H=\\frac1{\\gamma_H}\\log\\frac{x_+}{\\varepsilon_x^H}"
+    },
+    {
+      "file": "math-b1e6c207de6c.svg",
+      "latex": "\\frac{\\dot y}{y}\\ge-d-hM_y=:-D_H,"
+    },
+    {
+      "file": "math-c91fdfc55773.svg",
+      "latex": "\\boxed{\\varepsilon_y^H=\\eta_H e^{-D_HT_H}>0.}"
+    },
+    {
+      "file": "math-66cf8bdbd508.svg",
+      "latex": "\\varepsilon_x^H\\le x(t)\\le M_x,\\qquad\n\\varepsilon_y^H\\le y(t)\\le M_y\\qquad(t\\ge T)."
+    },
+    {
+      "file": "inline-e0ce1b70288b.svg",
+      "latex": "\\delta=d",
+      "display": false
+    },
+    {
+      "file": "inline-ffe6d3960617.svg",
+      "latex": "x\\le M_x,y\\le M_y",
+      "display": false
+    },
+    {
+      "file": "inline-887c2e73ceeb.svg",
+      "latex": "0<x_-<s_H<x_+<k",
+      "display": false
+    },
+    {
+      "file": "inline-d73d519839dd.svg",
+      "latex": "x_-<s_H",
+      "display": false
+    },
+    {
+      "file": "inline-61b6f1697fd5.svg",
+      "latex": "(em-ad)/(2em)<1",
+      "display": false
+    },
+    {
+      "file": "inline-fbff61980ee6.svg",
+      "latex": "x\\le x_-",
+      "display": false
+    },
+    {
+      "file": "inline-60637919cef5.svg",
+      "latex": "t_0",
+      "display": false
+    },
+    {
+      "file": "inline-b1e34a81ed1c.svg",
+      "latex": "r(1-x/k)\\ge q_-:=r(1-x_-/k)>0",
+      "display": false
+    },
+    {
+      "file": "inline-c308349366d4.svg",
+      "latex": "x(t_0)=x_-",
+      "display": false
+    },
+    {
+      "file": "inline-116244ef7056.svg",
+      "latex": "x\\ge x_-",
+      "display": false
+    },
+    {
+      "file": "inline-761b679035d2.svg",
+      "latex": "x\\le x_+,y\\le\\eta_H",
+      "display": false
+    },
+    {
+      "file": "inline-9929dc9199bd.svg",
+      "latex": "m\\eta_H/c\\le q_+/2",
+      "display": false
+    },
+    {
+      "file": "inline-8a359b5541be.svg",
+      "latex": "x=x_+",
+      "display": false
+    },
+    {
+      "file": "inline-a08f80f663e5.svg",
+      "latex": "(by)^2/[Q_+^2(Q_++by)]\\ge0",
+      "display": false
+    },
+    {
+      "file": "inline-90128e16948a.svg",
+      "latex": "g_x=em(by+c)/Q^2>0",
+      "display": false
+    },
+    {
+      "file": "inline-bc86c7a67905.svg",
+      "latex": "x\\ge x_+",
+      "display": false
+    },
+    {
+      "file": "inline-3f8b4eae69ab.svg",
+      "latex": "x\\ge\\varepsilon_x^H",
+      "display": false
+    },
+    {
+      "file": "inline-3b559865b485.svg",
+      "latex": "x_+",
+      "display": false
+    },
+    {
+      "file": "inline-e8f251d8c7f7.svg",
+      "latex": "x=x_+,y\\le\\eta_H",
+      "display": false
+    },
+    {
+      "file": "inline-4522586e272c.svg",
+      "latex": "g_+/2",
+      "display": false
+    },
+    {
+      "file": "inline-722df4f40030.svg",
+      "latex": "\\eta_H",
+      "display": false
+    },
+    {
+      "file": "inline-bf7be47d5c41.svg",
+      "latex": "y(t_0)=\\eta_H",
+      "display": false
+    },
+    {
+      "file": "inline-558b95d00cd6.svg",
+      "latex": "T_H",
+      "display": false
+    },
+    {
+      "file": "inline-44de871a657b.svg",
+      "latex": "y<\\eta_H",
+      "display": false
+    },
+    {
+      "file": "inline-338630ec89f9.svg",
+      "latex": "\\varepsilon_x^H,\\varepsilon_y^H,M_x,M_y",
+      "display": false
+    },
+    {
+      "file": "inline-10678e29db88.svg",
+      "latex": "x_0,y_0>0",
+      "display": false
+    },
+    {
+      "file": "inline-10b073a77824.svg",
+      "latex": "T(x_0,y_0)",
+      "display": false
+    },
+    {
+      "file": "inline-ba2625176692.svg",
+      "latex": "(r,k,a,b,c,e,d,h,m)=(0.806,100,15,16,17,0.333,0.3,0.01,20)",
+      "display": false
+    },
+    {
+      "file": "inline-ae6a0f71cf82.svg",
+      "latex": "13.666666667<20",
+      "display": false
+    },
+    {
+      "file": "inline-20c762a5ffda.svg",
+      "latex": "C_H",
+      "display": false
+    },
+    {
+      "file": "inline-9976f5212bc4.svg",
+      "latex": "12.634540571",
+      "display": false
+    },
+    {
+      "file": "inline-5219f0452a9a.svg",
+      "latex": "M_H=M_y",
+      "display": false
+    },
+    {
+      "file": "inline-65142397bc33.svg",
+      "latex": "43.115135236",
+      "display": false
+    },
+    {
+      "file": "inline-8a9f605aee04.svg",
+      "latex": "s_H",
+      "display": false
+    },
+    {
+      "file": "inline-31534f7bab80.svg",
+      "latex": "2.361111111",
+      "display": false
+    },
+    {
+      "file": "inline-5a1516334c53.svg",
+      "latex": "x_-,x_+",
+      "display": false
+    },
+    {
+      "file": "inline-9e363ce8b875.svg",
+      "latex": "0.382882883,\\ 51.180555556",
+      "display": false
+    },
+    {
+      "file": "inline-658c399ebd16.svg",
+      "latex": "A_H",
+      "display": false
+    },
+    {
+      "file": "inline-c3cf06892d0d.svg",
+      "latex": "338.157923418",
+      "display": false
+    },
+    {
+      "file": "inline-19feb91f7d6a.svg",
+      "latex": "\\gamma_H",
+      "display": false
+    },
+    {
+      "file": "inline-d26f3d51ab04.svg",
+      "latex": "0.196742361",
+      "display": false
+    },
+    {
+      "file": "inline-a5ed456a8619.svg",
+      "latex": "0.167231007",
+      "display": false
+    },
+    {
+      "file": "inline-2c5080f581f8.svg",
+      "latex": "g(x_+,\\eta_H)",
+      "display": false
+    },
+    {
+      "file": "inline-beb5c9fc54bd.svg",
+      "latex": "0.131232711>g_+/2",
+      "display": false
+    },
+    {
+      "file": "inline-a99a71cf6208.svg",
+      "latex": "D_H,T_H",
+      "display": false
+    },
+    {
+      "file": "inline-57612e651c66.svg",
+      "latex": "0.731151352,\\ 1743.667745426",
+      "display": false
+    },
+    {
+      "file": "inline-f5aaec7b1376.svg",
+      "latex": "\\log_{10}\\varepsilon_x^H",
+      "display": false
+    },
+    {
+      "file": "inline-2add89040a7c.svg",
+      "latex": "-147.277054201",
+      "display": false
+    },
+    {
+      "file": "inline-656322dc9898.svg",
+      "latex": "\\log_{10}\\varepsilon_y^H",
+      "display": false
+    },
+    {
+      "file": "inline-f4096cc58b4b.svg",
+      "latex": "-554.452216842",
+      "display": false
+    },
+    {
+      "file": "inline-8e35c2cd3bf6.svg",
+      "latex": "q",
+      "display": false
+    },
+    {
+      "file": "inline-594cca1a76b3.svg",
+      "latex": "x(t)\\equiv k",
+      "display": false
+    },
+    {
+      "file": "inline-b009f45cac79.svg",
+      "latex": "r=0.806,k=100,d=0.3,h=0.01",
+      "display": false
+    },
+    {
+      "file": "inline-b8f5288a9c40.svg",
+      "latex": "u=x-k",
+      "display": false
+    },
+    {
+      "file": "inline-a14807c295a4.svg",
+      "latex": "\\eta=y",
+      "display": false
+    },
+    {
+      "file": "inline-9b39aa055e7e.svg",
+      "latex": "k=100,a=15,c=17,e=0.333,d=0.3",
+      "display": false
+    },
+    {
+      "file": "math-063c592180c2.svg",
+      "latex": "s_H=\\frac{dc}{em-ad},\\qquad x_-:=\\frac{dc}{2em},\\qquad x_+:=\\frac{s_H+k}{2}."
+    },
+    {
+      "file": "math-4580a065d322.svg",
+      "latex": "\\frac{\\dot y}{y}\\le\\frac{emx_-}{c}-d=-d/2,"
+    },
+    {
+      "file": "math-377fa9c9e398.svg",
+      "latex": "x(t)\\ge x_-e^{-A_H}=:\\varepsilon_x^H>0."
+    },
+    {
+      "file": "math-4c7dc0507a95.svg",
+      "latex": "T_H=\\frac1{\\gamma_H}\\log\\frac{x_+}{\\varepsilon_x^H}."
+    },
+    {
+      "file": "inline-aab8d6eb18a2.svg",
+      "latex": "s_H<k",
+      "display": false
+    },
+    {
+      "file": "inline-c6d17f8052d0.svg",
+      "latex": "x\\le x_+",
+      "display": false
+    },
+    {
+      "file": "inline-c10fb6e6ae9b.svg",
+      "latex": "y\\le\\eta_H",
+      "display": false
+    },
+    {
+      "file": "inline-ff6eb2279734.svg",
+      "latex": "g(x,y)=emx/(ax+by+c)-d-hy",
+      "display": false
     }
   ]
 }

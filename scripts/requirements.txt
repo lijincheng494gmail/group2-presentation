@@ -1,0 +1,5 @@
+markdown-it-py
+lxml
+sympy
+numpy
+scipy
