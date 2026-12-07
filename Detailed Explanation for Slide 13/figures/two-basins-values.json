@@ -1,0 +1,52 @@
+{
+  "parameters": {
+    "r": 1,
+    "k": 1,
+    "alpha": 4,
+    "m": "147/100",
+    "beta": 1,
+    "e": "2000/33",
+    "d": 1
+  },
+  "equilibria": [
+    {
+      "X": "1/20",
+      "Y": "38/11",
+      "trace": "-3163/4900",
+      "determinant": "38/245",
+      "spectral_discriminant": "-4891431/24010000"
+    },
+    {
+      "X": "3/20",
+      "Y": "136/11",
+      "trace": "-9631/14700",
+      "determinant": "-544/3675",
+      "spectral_discriminant": "220704961/216090000"
+    },
+    {
+      "X": "11/20",
+      "Y": "48",
+      "trace": "-8573/4900",
+      "determinant": "192/245",
+      "spectral_discriminant": "-1767671/24010000"
+    }
+  ],
+  "trajectory_checks": [
+    {
+      "initial": [
+        0.12,
+        4.0
+      ],
+      "destination": "EL",
+      "terminal_error": 2.1893598045608087e-12
+    },
+    {
+      "initial": [
+        0.24,
+        4.0
+      ],
+      "destination": "EH",
+      "terminal_error": 1.496260892963619e-10
+    }
+  ]
+}

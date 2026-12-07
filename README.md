@@ -2,47 +2,40 @@
 
 # Detailed Mathematical Explanations
 
-Supplementary materials for the MATH3082 Group 2 presentation and Q&A.
+**中文** · [English](README_EN.md)
 
-Select the corresponding slide below. Each section opens in Chinese by default, with a link to the English version.
+MATH3082 Group 2 展示与 Q&A 的数学说明。按幻灯片编号进入对应页面；每页默认中文，可在顶部切换英文。
 
-| Slide | Topic |
-| --- | --- |
-| [Slide 02](Detailed%20Explanation%20for%20Slide%2002/) | Model Formulation |
-| [Slide 03](Detailed%20Explanation%20for%20Slide%2003/) | Predator Invasion, Extinction and Permanence |
-| [Slide 04](Detailed%20Explanation%20for%20Slide%2004/) | Transcritical Bifurcation |
-| [Slide 05](Detailed%20Explanation%20for%20Slide%2005/) | Coexistence Equilibria |
-| [Slide 06](Detailed%20Explanation%20for%20Slide%2006/) | Fold Bifurcations |
-| [Slide 07](Detailed%20Explanation%20for%20Slide%2007/) | Local Stability |
-| [Slide 08](Detailed%20Explanation%20for%20Slide%2008/) | Nonhyperbolic Equilibria |
-| [Slide 09](Detailed%20Explanation%20for%20Slide%2009/) | Hopf Bifurcation |
-| [Slide 10](Detailed%20Explanation%20for%20Slide%2010/) | Cusp Bifurcation |
-| [Slide 11](Detailed%20Explanation%20for%20Slide%2011/) | Bogdanov–Takens Bifurcation |
-| [Slide 12](Detailed%20Explanation%20for%20Slide%2012/) | Global Stability |
-| [Slide 13](Detailed%20Explanation%20for%20Slide%2013/) | Bistability and Basins of Attraction |
-| [Slide 14](Detailed%20Explanation%20for%20Slide%2014/) | Enrichment and Basin Switching |
+## 按幻灯片查阅
 
-
-## Reading Slides 03–08 as one argument
-
-这六页沿着同一条主线展开：**能否生存 → 阈值处发生什么 → 有几个共存状态 → 状态怎样产生或消失 → 哪些稳定 → 临界点需要什么非线性分析。**
-
-Each page starts with a compact explanation of the slide. Open the numbered **expandable mathematical notes** only when you need the full calculation or a Q&A follow-up. The Chinese and English pages use the same mathematics, with previous/next links throughout.
-
-| Mathematical object | What it means | Where to look |
+| Slide | 主题 | 这一页回答的数学问题 |
 | --- | --- | --- |
-| Trajectory / 轨迹 | A population state evolving with time | Slide 03; local behaviour in 07–08 |
-| Equilibrium / 平衡点 | A state where both population derivatives vanish | Slide 05 |
-| Equilibrium branch / 平衡点分支 | Equilibria traced while a model parameter changes | Slides 04 and 06 |
+| [02](Detailed%20Explanation%20for%20Slide%2002/README.md) | 模型构建 | 每个变量、参数和增长／捕食项表示什么？ |
+| [03](Detailed%20Explanation%20for%20Slide%2003/README.md) | 入侵、灭绝与持续生存 | 捕食者能否建立种群？这个阈值对所有正初值意味着什么？ |
+| [04](Detailed%20Explanation%20for%20Slide%2004/README.md) | Transcritical 分岔 | 猎物独存与共存分支如何在入侵阈值交换稳定性？ |
+| [05](Detailed%20Explanation%20for%20Slide%2005/README.md) | 共存平衡点的数量 | 为什么三次方程能给出一个、两个或三个共存位置？ |
+| [06](Detailed%20Explanation%20for%20Slide%2006/README.md) | Fold 分岔 | 哪两条分支发生碰撞？平衡点数量怎样变化？ |
+| [07](Detailed%20Explanation%20for%20Slide%2007/README.md) | 局部稳定性 | 小扰动会衰减还是增长？中间点为什么必为鞍点？ |
+| [08](Detailed%20Explanation%20for%20Slide%2008/README.md) | 非双曲平衡点 | 出现零实部特征值时，哪些非线性项决定行为？ |
+| [09](Detailed%20Explanation%20for%20Slide%2009/README.md) | Hopf 分岔 | 稳定共存如何失稳，并产生小振幅振荡？ |
+| [10](Detailed%20Explanation%20for%20Slide%2010/README.md) | Cusp 分岔 | 两条折叠曲线怎样在三重根处汇合？ |
+| [11](Detailed%20Explanation%20for%20Slide%2011/README.md) | Bogdanov–Takens 分岔 | Fold 与 Hopf 曲线为什么在双零点附近相遇？ |
+| [12](Detailed%20Explanation%20for%20Slide%2012/README.md) | 全局稳定性 | 哪些充分条件保证每个正初始状态都趋向唯一共存点？ |
+| [13](Detailed%20Explanation%20for%20Slide%2013/README.md) | 双稳定与吸引域 | 相同参数下，为什么不同初值会趋向不同稳定点？ |
+| [14](Detailed%20Explanation%20for%20Slide%2014/README.md) | 富营养化与吸引域切换 | 两个稳定点仍然稳定时，提高环境容量为何能改变最终状态？ |
 
-Permanence means both species remain away from extinction; it does not require convergence to a sink. A transcritical crossing exchanges stability between intersecting branches; a fold creates or removes a pair. Slide 07 handles the hyperbolic cases, while Slide 08 examines the nonlinear terms in critical directions.
+## 每页的阅读顺序
 
-**Reproducible figures:** the figures added for Slides 04–07 have same-name Python source files beside their SVGs. Run a source file to regenerate its image using the original model parameters. Slide 08 also includes an exact symbolic verification of its model-specific coefficients.
+P3–P14 采用统一的三部分结构：
 
+1. **Mathematical Questions · 数学问题**：先确定要判断的对象和问题。
+2. **Main Results · 核心结果**：展示幻灯片的结论、条件、图像及其含义。
+3. **Literature & Mathematical Analysis · 文献与数学分析**：左列列出我们调研的文献、链接和分析方法；右列说明本模型如何代入、计算和验证。每个步骤下面的 **具体数学说明** 保存完整推导。
 
-Display equations are stored as self-contained SVGs so they also render inside collapsed notes. Each slide's `equations/source.json` preserves the complete LaTeX. To regenerate these images:
+页面采用原模型的变量、参数和时间。平衡点、随时间的轨迹、随参数变化的平衡分支，以及参数平面中的分岔曲线，分别在相应页面解释。
 
-```bash
-npm --prefix scripts install
-node scripts/render_equations.mjs
-```
+## 原稿与复算
+
+[原报告与代码](references/report-v9/README.md) · [文献索引](references/README.md) · [公式与图像的复算方法](scripts/README.md)
+
+原稿、解释页中的解析计算、以及数值图像都提供对应来源。公式的可编辑 LaTeX 存于各页 `equations/source.json`；新绘图的 Python 代码与图像放在同页。P14 对数值定位的切换阈值标明了计算方法与证据范围。

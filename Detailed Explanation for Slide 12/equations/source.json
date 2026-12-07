@@ -1,0 +1,114 @@
+{
+  "slide": 12,
+  "format": "LaTeX display mathematics; original model variables and time",
+  "equations": [
+    {
+      "file": "math-7dede7a3b5be.svg",
+      "latex": "s=\\frac{d\\beta}{em}<k,\\qquad L=k-\\frac1\\alpha,\\qquad x_p=\\frac L2."
+    },
+    {
+      "file": "math-95ecd27be893.svg",
+      "latex": "(x(t),y(t))\\longrightarrow E_2=(X,Y)\n\\quad\\text{for every }x_0>0,\\ y_0>0."
+    },
+    {
+      "file": "math-22cf12f0d3ca.svg",
+      "latex": "\\begin{aligned}\n\\dot x&=F(x,y)=xf(x)-\\frac{mxy}{\\beta+y},\\\\\n\\dot y&=G(x,y)=y\\left(\\frac{emx}{\\beta+y}-d\\right),\\\\\nf(x)&=r(1-x/k)(1+\\alpha x).\n\\end{aligned}"
+    },
+    {
+      "file": "math-cc283f909763.svg",
+      "latex": "Y=\\frac{emX}{d}-\\beta,\\qquad\nf(X)=m\\left(1-\\frac{s}{X}\\right),\\qquad s<X<k."
+    },
+    {
+      "file": "math-832bcce80288.svg",
+      "latex": "h(x)=f(x)-m\\left(1-\\frac{s}{x}\\right)."
+    },
+    {
+      "file": "math-033e6a281769.svg",
+      "latex": "h'(x)=f'(x)-\\frac{ms}{x^2}<0,\n\\qquad h(s)=f(s)>0,\\qquad h(k)=-m(1-s/k)<0."
+    },
+    {
+      "file": "math-18d6dc8faddb.svg",
+      "latex": "P'(X)=-Xh'(X)>0,\n\\quad D=d(1-s/X)P'(X)>0,\n\\quad T=Xf'(X)-d(1-s/X)<0."
+    },
+    {
+      "file": "math-e111eb58036c.svg",
+      "latex": "a=\\frac{r\\alpha}{k}>0,\\qquad b=r\\left(\\alpha-\\frac1k\\right)=aL,\n\\qquad q(y)=\\left(\\frac y\\beta\\right)^{\\kappa-1},\\qquad B(x,y)=\\frac{q(y)}x."
+    },
+    {
+      "file": "math-1fcf4c31cc8f.svg",
+      "latex": "\\frac{1}{q}\\left[\\frac{\\partial(BF)}{\\partial x}\n+\\frac{\\partial(BG)}{\\partial y}\\right]\n=b-2ax-\\frac{\\kappa d}{x}\n+\\frac{em\\kappa}{\\beta+y}-\\frac{emy}{(\\beta+y)^2}."
+    },
+    {
+      "file": "math-bbeb1e5d3996.svg",
+      "latex": "\\frac{em\\kappa}{\\beta+y}-\\frac{emy}{(\\beta+y)^2}<\\frac{em\\kappa}{\\beta}."
+    },
+    {
+      "file": "math-1224f44f6221.svg",
+      "latex": "2ax+\\frac{\\kappa d}{x}\\ge2\\sqrt{2a\\kappa d}."
+    },
+    {
+      "file": "math-c1ba7e4eefe9.svg",
+      "latex": "b+\\frac{em}{\\beta}\\kappa-2\\sqrt{2a\\kappa d}."
+    },
+    {
+      "file": "math-2b395c03b1b2.svg",
+      "latex": "\\kappa_* =\\frac{2as^2}{d}>0."
+    },
+    {
+      "file": "math-fe9a70883518.svg",
+      "latex": "\\frac{\\operatorname{div}(BF,BG)}{q}\n<b-2as=a(L-2s)\\le0."
+    },
+    {
+      "file": "math-4b144a32ce02.svg",
+      "latex": "0=\\oint_{\\partial A}(BF,BG)\\cdot n\\,ds\n=\\iint_A\\operatorname{div}(BF,BG)\\,dx\\,dy<0,"
+    },
+    {
+      "file": "math-4dc2f0cfc288.svg",
+      "latex": "P(L)=m(L-s)-rL\n=m\\left[L\\left(1-\\frac rm\\right)-s\\right]\\le0,\n\\qquad P(k)=m(k-s)>0."
+    },
+    {
+      "file": "math-ee098b2c4829.svg",
+      "latex": "H(v,v_*)=v-v_*-v_*\\log\\frac v{v_*},\n\\qquad v>0,\\quad v_*>0."
+    },
+    {
+      "file": "math-5ae040e4d086.svg",
+      "latex": "c=\\frac{e(\\beta+Y)}{\\beta},\\qquad\nV(x,y)=cH(x,X)+H(y,Y)."
+    },
+    {
+      "file": "math-8a300cf5bf16.svg",
+      "latex": "\\begin{aligned}\n\\frac Fx&=f(x)-f(X)-\\frac{m\\beta(y-Y)}{(\\beta+y)(\\beta+Y)},\\\\\n\\frac Gy&=\\frac{em(x-X)}{\\beta+y}\n-\\frac{emX(y-Y)}{(\\beta+y)(\\beta+Y)}.\n\\end{aligned}"
+    },
+    {
+      "file": "math-40efa3cc159f.svg",
+      "latex": "\\dot V=c(x-X)\\frac Fx+(y-Y)\\frac Gy."
+    },
+    {
+      "file": "math-6d2869bdf553.svg",
+      "latex": "\\left[-\\frac{cm\\beta}{(\\beta+y)(\\beta+Y)}\n+\\frac{em}{\\beta+y}\\right](x-X)(y-Y)=0."
+    },
+    {
+      "file": "math-14e8f67369a7.svg",
+      "latex": "\\dot V=c(x-X)[f(x)-f(X)]\n-\\frac{emX(y-Y)^2}{(\\beta+y)(\\beta+Y)}."
+    },
+    {
+      "file": "math-83d435307baf.svg",
+      "latex": "f(x)-f(X)=-a(x-X)(x+X-L)."
+    },
+    {
+      "file": "math-1028d5ff1156.svg",
+      "latex": "\\boxed{\n\\dot V=-\\frac{e(\\beta+Y)a}{\\beta}(x-X)^2(x+X-L)\n-\\frac{emX(y-Y)^2}{(\\beta+y)(\\beta+Y)}.}"
+    },
+    {
+      "file": "math-d28489fc6311.svg",
+      "latex": "\\dot V<0\\quad\\text{when }(x,y)\\ne(X,Y),\\qquad\n\\dot V=0\\iff(x,y)=(X,Y)."
+    },
+    {
+      "file": "math-5504a4a9c3a2.svg",
+      "latex": "2ax+\\frac{\\kappa d}{x}\\ge2\\sqrt{2a\\kappa d}\n\\qquad(x>0)."
+    },
+    {
+      "file": "math-4b7f33cb1f25.svg",
+      "latex": "\\left[-\\frac{cm\\beta}{(\\beta+y)(\\beta+Y)}\n+\\frac{em}{\\beta+y}\\right](x-X)(y-Y)=0,"
+    }
+  ]
+}

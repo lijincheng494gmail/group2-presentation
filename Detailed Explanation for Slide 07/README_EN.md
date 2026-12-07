@@ -1,4 +1,4 @@
-[Back to contents](../README.md) · [中文](README.md) · **English**
+[Back to contents](../README_EN.md) · [中文](README.md) · **English**
 
 [Previous：Slide 06](../Detailed%20Explanation%20for%20Slide%2006/README_EN.md) · [Next：Slide 08](../Detailed%20Explanation%20for%20Slide%2008/README_EN.md)
 
@@ -6,9 +6,17 @@
 
 > What happens after a small disturbance near an equilibrium?
 
-Slides 05–06 establish how many coexistence equilibria exist and how they appear or disappear as a parameter changes. This page asks whether a small disturbance near a particular equilibrium decays or grows.
+This page studies trajectories near one equilibrium at fixed parameters. Local stability describes the fate of nearby perturbations.
 
-### 01 · Write the motion near an equilibrium
+## 01 — Mathematical Questions
+
+- Given an equilibrium, how do we tell whether small perturbations decay or grow?
+- Why do the Jacobian trace and determinant classify the hyperbolic cases?
+- What does the slope of the equilibrium polynomial tell us, and what still needs a separate test?
+
+## 02 — Main Results
+
+### Write the motion near an equilibrium
 
 At $`E^{(j)}=(X_j,Y_j)`$, set $`u=x-X_j`$ and $`v=y-Y_j`$. The Jacobian describes the first-order change of these small disturbances:
 
@@ -16,7 +24,7 @@ At $`E^{(j)}=(X_j,Y_j)`$, set $`u=x-X_j`$ and $`v=y-Y_j`$. The Jacobian describe
 
 The real parts of the eigenvalues describe growth or decay in the corresponding directions. If both real parts are nonzero, the equilibrium is **hyperbolic**, and linearisation determines its local stability.
 
-### 02 · Summarise the eigenvalues with two numbers
+### Summarise the eigenvalues with two numbers
 
 Define the trace and determinant:
 
@@ -34,7 +42,7 @@ The eigenvalues satisfy
 
 Attraction here is **local**. It does not assert convergence from every initial state, and it is different from permanence in Slide 03.
 
-### 03 · The cubic already gives part of the answer
+### The cubic already gives part of the answer
 
 Recall the equilibrium polynomial $`P(X)=m(X-s)-Xf(X)`$, where $`s=d\beta/(em)`$. For this model,
 
@@ -48,14 +56,20 @@ Since every coexistence root satisfies $`X_j\gt s`$, the prefactor is positive: 
 
 If $`D_j=0`$, or $`D_j\gt 0`$ and $`T_j=0`$, continue to the [nonlinear analysis in Slide 08](../Detailed%20Explanation%20for%20Slide%2008/README_EN.md).
 
----
+## 03 — Literature & Mathematical Analysis
 
-## Expandable mathematical notes
+Each step pairs the work we reviewed with its application to our equations. The calculation beneath that step includes the intermediate reasoning and all assumptions. General references provide methods; the model-specific conclusions are established by the calculations and the linked group report.
+
+### 7.1 · Apply linearisation to this model
+
+| Literature We Reviewed | Application to Our Model |
+| --- | --- |
+| [A. Megretski (2003), *Local Behavior at Equilibria*, MIT Lecture 8](https://ocw.mit.edu/courses/6-243j-dynamics-of-nonlinear-systems-fall-2003/resources/lec8_6243_2003/)<br><br>Lecture 8, Theorem 8.1: near a smooth equilibrium, the Jacobian controls first-order perturbations and the remainder is of higher order. | Differentiate F and G, then use both coexistence conditions to obtain the model-specific J, T and D. |
 
 <details>
-<summary><strong>7.1 · All four Jacobian entries and their simplification at coexistence</strong></summary>
+<summary><strong>Mathematical Details: 7.1 · All four Jacobian entries and their simplification at coexistence</strong></summary>
 
-### Start with the original system
+#### Start with the original system
 
 We keep the original state variables and time throughout, without nondimensionalisation. Write
 
@@ -71,7 +85,7 @@ The product and quotient rules give
 
 For example, $`\partial_y[y/(\beta+y)]=\beta/(\beta+y)^2`$, which explains the factor $`\beta`$ in $`F_y`$.
 
-### Use both equilibrium conditions
+#### Use both equilibrium conditions
 
 At $`E^{(j)}=(X_j,Y_j)`$ with $`X_j,Y_j\gt 0`$,
 
@@ -94,7 +108,7 @@ Consequently,
 
 The upper-left entry describes the local feedback in the prey direction. The lower-right entry is negative. The off-diagonal entries are negative and positive, reflecting the negative effect of more predators on prey and the positive effect of more prey on predators. Stability depends on the full matrix, rather than any single entry.
 
-### An explicit trace formula
+#### An explicit trace formula
 
 Adding the diagonal entries gives
 
@@ -110,16 +124,22 @@ we can also write
 
 </details>
 
-<details>
-<summary><strong>7.2 · The determinant identity, with the sign argument for every root configuration</strong></summary>
+### 7.2 · Connect the equilibrium polynomial to the determinant
 
-### Step 1: expand the determinant
+| Literature We Reviewed | Application to Our Model |
+| --- | --- |
+| [Group 2, *Report_Group2_v9*](../references/report-v9/Report_Group2_v9.pdf)<br><br>Theorem 3.3(i) connects the equilibrium equation with linearisation through a model-specific algebraic identity, checked by direct expansion. | Prove D=d(1−s/X)P′(X). The prefactor is positive at feasible roots, so slopes +,−,+ force the middle point to be a saddle. |
+
+<details>
+<summary><strong>Mathematical Details: 7.2 · The determinant identity, with the sign argument for every root configuration</strong></summary>
+
+#### Step 1: expand the determinant
 
 Temporarily write $`\theta_j=1-s/X_j\gt 0`$. From the matrix in 7.1,
 
 ![\begin{aligned} D_j &=(X_jf'(X_j))(-d\theta_j) -\left(-\frac{ds}{eX_j}\right)(em\theta_j)\\ &=-d\theta_jX_jf'(X_j)+\frac{dms}{X_j}\theta_j\\ &=d\theta_j\left(\frac{ms}{X_j}-X_jf'(X_j)\right). \end{aligned}](equations/math-a0fa7fca9800.svg)
 
-### Step 2: differentiate the equilibrium polynomial
+#### Step 2: differentiate the equilibrium polynomial
 
 The parameters are fixed when differentiating with respect to $`X`$, so $`s`$ is constant:
 
@@ -139,7 +159,7 @@ This is precisely the bracket in the determinant calculation. Hence
 
 Here $`D_j`$ denotes the Jacobian determinant. It is different from the constant coefficient $`D`$ in Slide 05's notation $`AX^3+BX^2+CX+D`$.
 
-### Step 3: prove the positive–negative–positive slope pattern
+#### Step 3: prove the positive–negative–positive slope pattern
 
 Let $`X_1\lt X_2\lt X_3`$, with leading coefficient $`A=r\alpha/k\gt 0`$. Then
 
@@ -151,7 +171,7 @@ At each root, only the differentiated factor associated with that root contribut
 
 Thus $`D_2\lt 0`$. Its two eigenvalues are real and have opposite signs, making the middle point a saddle. The inequalities $`D_1,D_3\gt 0`$ exclude saddles at the outer points, but still allow sinks, sources or a zero-trace critical case.
 
-### The other root configurations
+#### The other root configurations
 
 **A sole simple feasible root.** Slide 05 gives $`P(s)\lt 0\lt P(k)`$. With just one root in this interval, the curve must cross from negative to positive. Simplicity excludes zero derivative, so $`P'(X_j)\gt 0`$ and $`D_j\gt 0`$.
 
@@ -169,10 +189,16 @@ The simple equilibrium therefore has positive determinant. At the double root, $
 
 </details>
 
-<details>
-<summary><strong>7.3 · Trace, determinant, eigenvalues, nodes and foci: the complete classification</strong></summary>
+### 7.3 · Classify the hyperbolic cases with trace and determinant
 
-### Why do trace and determinant suffice?
+| Literature We Reviewed | Application to Our Model |
+| --- | --- |
+| [G. Teschl (2012), *Ordinary Differential Equations and Dynamical Systems*](https://www.mat.univie.ac.at/~gerald/ftp/book-ode/ode.pdf)<br><br>Sections 9.1–9.3 cover the spectrum, stable and unstable directions, and local structure near hyperbolic equilibria. | Use λ²−Tλ+D=0 to distinguish saddle, sink and source, then T²−4D for nodes versus foci. Zero-real-part cases are handled in P8. |
+
+<details>
+<summary><strong>Mathematical Details: 7.3 · Trace, determinant, eigenvalues, nodes and foci: the complete classification</strong></summary>
+
+#### Why do trace and determinant suffice?
 
 Write
 
@@ -190,7 +216,7 @@ It follows that
 - **$`D_j\gt 0`$, $`T_j\lt 0`$.** If the eigenvalues are real, they have the same sign and a negative sum, so both are negative. If they are a complex conjugate pair, their common real part is $`T_j/2\lt 0`$. The equilibrium is a locally asymptotically stable sink.
 - **$`D_j\gt 0`$, $`T_j\gt 0`$.** The same argument gives positive real parts, so the equilibrium is a source.
 
-### Node or focus?
+#### Node or focus?
 
 First check $`D_j\gt 0`$ and $`T_j\ne0`$. Define the characteristic discriminant
 
@@ -208,7 +234,7 @@ For this model, $`J_{12}=-ds/(eX_j)\ne0`$. At $`Q_j=0`$, the matrix cannot equal
 
 **A repeated eigenvalue does not imply a nonhyperbolic equilibrium.** Linearisation still determines stability when the common real part is nonzero. The issue in Slide 08 is a zero real part.
 
-### What does linearisation guarantee?
+#### What does linearisation guarantee?
 
 Writing $`\xi=(u,v)^{\mathsf T}`$, the original system near the equilibrium is
 
@@ -220,8 +246,14 @@ This remains a local conclusion. A saddle has attracting directions, but every s
 
 </details>
 
+### 7.4 · Check the classification in an original-parameter example
+
+| Literature We Reviewed | Application to Our Model |
+| --- | --- |
+| [Group 2, *Report_Group2_v9*](../references/report-v9/Report_Group2_v9.pdf)<br><br>The Section 4.2.1 family lets root counting and stability use the same model. Here we take a parameter cut between its two folds. | At m=73/6 compute all three roots and their T and D. The low outer point repels and the high outer point attracts: being outer alone does not imply stability. |
+
 <details>
-<summary><strong>7.4 · A reproducible three-equilibrium example: the outer points need not both be stable</strong></summary>
+<summary><strong>Mathematical Details: 7.4 · A reproducible three-equilibrium example: the outer points need not both be stable</strong></summary>
 
 Use the parameter family from Slide 06 and choose $`m=73/6`$ between its two folds:
 
@@ -265,10 +297,16 @@ The script prints the numerical values and generates `root-slopes.svg` and `root
 
 </details>
 
-<details>
-<summary><strong>7.5 · Interpreting the trace, the boundary with Slide 08, and useful Q&amp;A distinctions</strong></summary>
+### 7.5 · State the scope of the criterion
 
-### When is the trace automatically negative?
+| Literature We Reviewed | Application to Our Model |
+| --- | --- |
+| [A. Megretski (2003), *Local Behavior at Equilibria*, MIT Lecture 8](https://ocw.mit.edu/courses/6-243j-dynamics-of-nonlinear-systems-fall-2003/resources/lec8_6243_2003/)<br><br>Theorem 8.1 also identifies the limit of first-order tests: zero real parts without a positive real part require further analysis. | Explain why X≥xp forces a negative trace, distinguish local attraction, global convergence and permanence, and identify the two critical cases passed to P8. |
+
+<details>
+<summary><strong>Mathematical Details: 7.5 · Interpreting the trace, the boundary with Slide 08, and useful Q&amp;A distinctions</strong></summary>
+
+#### When is the trace automatically negative?
 
 First restrict attention to $`D_j\gt 0`$. The trace is
 
@@ -284,7 +322,7 @@ If $`X_j\ge x_p`$, then $`f'(X_j)\le0`$, so $`T_j\lt 0`$ and the equilibrium is 
 
 Equality gives zero trace. This is a **pointwise test at a specified equilibrium and parameter vector**. When $`d`$ varies, both $`X_j`$ and $`s`$ generally vary as well; the right-hand side is not a constant threshold independent of $`d`$.
 
-### Which cases belong to Slide 08?
+#### Which cases belong to Slide 08?
 
 **A repeated root has zero determinant.** If $`P'(z)=0`$, then
 
@@ -298,7 +336,7 @@ The linear term does not resolve attraction or repulsion in the zero-eigenvalue 
 
 The linear system has critical oscillatory behaviour, but the nonlinear system may attract or repel nearby trajectories. Slide 08 examines the first nonzero nonlinear coefficient in the amplitude equation. Purely imaginary eigenvalues alone also do not establish a Hopf bifurcation; parameter-crossing conditions belong to the subsequent bifurcation analysis.
 
-### Four useful distinctions for Q&amp;A
+#### Four useful distinctions for Q&amp;A
 
 - **Existence and stability are separate questions.** Slide 05 finds roots; Slide 07 studies disturbances near them.
 - **A positive cubic slope guarantees a positive determinant.** It does not replace the trace test.
@@ -307,10 +345,12 @@ The linear system has critical oscillatory behaviour, but the nonlinear system m
 
 </details>
 
-## Sources and connections
+### Sources and connections
 
-This page corresponds to Slide 07 of `MATH3082_Group_Presentation_v4.pdf` and **Theorem 3.3(i)** of `Report_Group2_v9.pdf`, with equations **(3.13)** (trace, determinant and eigenvalues), **(3.26)** (the coexistence Jacobian) and **(3.27)** (the trace in original parameters). These numbers have been checked against v9; earlier report versions may use different numbers. The figure uses the parameter family from report §4.2.1 and includes independent reproduction code on this page.
+This page corresponds to Slide 07 of `MATH3082_Group_Presentation_v4.pdf` and **Theorem 3.3(i)** of [Report_Group2_v9.pdf](../references/report-v9/Report_Group2_v9.pdf), with equations **(3.13)** (trace, determinant and eigenvalues), **(3.26)** (the coexistence Jacobian) and **(3.27)** (the trace in original parameters). These numbers have been checked against v9; earlier report versions may use different numbers. The figure uses the parameter family from report §4.2.1 and includes independent reproduction code on this page.
 
 [Slide 06: creation and loss of equilibria through folds](../Detailed%20Explanation%20for%20Slide%2006/README_EN.md) · [Slide 08: nonlinear analysis in zero-real-part directions](../Detailed%20Explanation%20for%20Slide%2008/README_EN.md) · [Contents](../README.md)
 
 **Equation source:** [complete LaTeX](equations/source.json) · [SVG renderer](../scripts/render_equations.mjs). The vector formulas remain readable inside expanded notes.
+
+**Report source:** [Report_Group2_v9.tex](../references/report-v9/Report_Group2_v9.tex) · [Source materials and reproduction](../references/README.md)

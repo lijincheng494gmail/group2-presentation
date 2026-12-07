@@ -6,9 +6,17 @@
 
 > Local Stability from the Linearisation
 
-P5–P6 已经回答共存平衡点有几个、怎样随参数产生或消失。这一页继续问：**在某个平衡点附近轻轻扰动种群，轨迹会回来，还是离开？**
+本页研究固定参数下、某个平衡点附近的轨迹。局部稳定性回答附近扰动的去向。
 
-### 01 · 先把平衡点附近的运动写出来
+## 01 — Mathematical Questions（数学问题）
+
+- 已知平衡点后，怎样判断一个小扰动最终衰减还是增大？
+- 为什么只算 Jacobian 的迹和行列式，就能完成双曲情形的分类？
+- 三次方程根处的斜率能告诉我们什么，又有哪些结论必须另查？
+
+## 02 — Main Results（核心结果）
+
+### 先把平衡点附近的运动写出来
 
 令 $`E^{(j)}=(X_j,Y_j)`$，用 $`u=x-X_j`$、$`v=y-Y_j`$ 表示小扰动。Jacobian（雅可比矩阵）给出扰动的一阶变化：
 
@@ -16,7 +24,7 @@ P5–P6 已经回答共存平衡点有几个、怎样随参数产生或消失。
 
 特征值的实部表示小扰动在相应方向上的增长或衰减。两个实部都不为零时，平衡点是 **Hyperbolic（双曲）** 的，线性化可以判断局部稳定性。
 
-### 02 · 用两个数概括特征值
+### 用两个数概括特征值
 
 定义 Trace（迹）和 Determinant（行列式）：
 
@@ -34,7 +42,7 @@ P5–P6 已经回答共存平衡点有几个、怎样随参数产生或消失。
 
 这里的吸引是**局部**结论，不代表所有初始状态都趋向这个点；也不等同于 P3 的 Permanence（持续生存）。
 
-### 03 · 三次方程已经告诉了我们一半答案
+### 三次方程已经告诉了我们一半答案
 
 沿用 P5 的平衡多项式 $`P(X)=m(X-s)-Xf(X)`$，其中 $`s=d\beta/(em)`$。本模型有一个关键联系：
 
@@ -48,14 +56,20 @@ P5–P6 已经回答共存平衡点有几个、怎样随参数产生或消失。
 
 若出现 $`D_j=0`$，或 $`D_j\gt 0`$ 且 $`T_j=0`$，就进入 [P8 的非线性分析](../Detailed%20Explanation%20for%20Slide%2008/README.md)。
 
----
+## 03 — Literature & Mathematical Analysis（文献与数学分析）
 
-## 可展开的数学笔记
+每一步把调研文献与本模型的操作放在同一行。下方的具体数学说明保留中间推导与适用条件；文献提供方法，本模型的结论由对应计算和所链接的小组报告支撑。
+
+### 7.1 · 把线性化写到本模型上
+
+| Literature We Reviewed · 我们调研的文献 | Application to Our Model · 我们的模型与计算 |
+| --- | --- |
+| [A. Megretski (2003), *Local Behavior at Equilibria*, MIT Lecture 8](https://ocw.mit.edu/courses/6-243j-dynamics-of-nonlinear-systems-fall-2003/resources/lec8_6243_2003/)<br><br>Lecture 8，Theorem 8.1：在光滑平衡点附近，用 Jacobian 控制一阶扰动；非线性余项相对线性变量更高阶。 | 对 F、G 求四个偏导数，再代入两条共存平衡条件，得到本模型的 J、T、D。 |
 
 <details>
-<summary><strong>7.1 · Jacobian 的四个偏导数，以及平衡条件怎样简化矩阵</strong></summary>
+<summary><strong>具体数学说明：7.1 · Jacobian 的四个偏导数，以及平衡条件怎样简化矩阵</strong></summary>
 
-### 从原始系统开始
+#### 从原始系统开始
 
 本页保持原始状态变量和时间，不作无量纲化。记
 
@@ -71,7 +85,7 @@ P5–P6 已经回答共存平衡点有几个、怎样随参数产生或消失。
 
 例如，$`\partial_y[y/(\beta+y)]=\beta/(\beta+y)^2`$，因此 $`F_y`$ 中必须保留因子 $`\beta`$。
 
-### 在共存平衡点代入两条平衡条件
+#### 在共存平衡点代入两条平衡条件
 
 在 $`E^{(j)}=(X_j,Y_j)`$，$`X_j,Y_j\gt 0`$，所以
 
@@ -94,7 +108,7 @@ P5–P6 已经回答共存平衡点有几个、怎样随参数产生或消失。
 
 矩阵的左上项描述猎物方向的局部反馈，右下项为负，两个非对角项分别为负、正，反映捕食者增加对猎物的负影响，以及猎物增加对捕食者的正影响。最终稳定性由整个矩阵决定，不能只看某一个元素。
 
-### 迹的显式表达式
+#### 迹的显式表达式
 
 直接相加对角项：
 
@@ -110,16 +124,22 @@ P5–P6 已经回答共存平衡点有几个、怎样随参数产生或消失。
 
 </details>
 
-<details>
-<summary><strong>7.2 · 行列式与根处斜率的恒等式：从展开到所有根结构</strong></summary>
+### 7.2 · 连接平衡多项式与行列式
 
-### 第一步：展开行列式
+| Literature We Reviewed · 我们调研的文献 | Application to Our Model · 我们的模型与计算 |
+| --- | --- |
+| [Group 2, *Report_Group2_v9*](../references/report-v9/Report_Group2_v9.pdf)<br><br>Theorem 3.3(i) 的关键化简把平衡方程与线性化联系起来。它是本模型的代数恒等式，需直接展开核对。 | 证明 D=d(1−s/X)P′(X)。可行根处前因子为正，因此三根斜率 +,−,+ 给出中间点必为鞍点。 |
+
+<details>
+<summary><strong>具体数学说明：7.2 · 行列式与根处斜率的恒等式：从展开到所有根结构</strong></summary>
+
+#### 第一步：展开行列式
 
 为方便阅读，暂记 $`\theta_j=1-s/X_j\gt 0`$。由 7.1 的矩阵，
 
 ![\begin{aligned} D_j &=(X_jf'(X_j))(-d\theta_j) -\left(-\frac{ds}{eX_j}\right)(em\theta_j)\\ &=-d\theta_jX_jf'(X_j)+\frac{dms}{X_j}\theta_j\\ &=d\theta_j\left(\frac{ms}{X_j}-X_jf'(X_j)\right). \end{aligned}](equations/math-a0fa7fca9800.svg)
 
-### 第二步：对平衡多项式求导
+#### 第二步：对平衡多项式求导
 
 求关于 $`X`$ 的导数时，模型参数固定，所以 $`s`$ 是常数：
 
@@ -139,7 +159,7 @@ P5–P6 已经回答共存平衡点有几个、怎样随参数产生或消失。
 
 这里 $`D_j`$ 是 Jacobian 的行列式；它不是 P5 写三次多项式 $`AX^3+BX^2+CX+D`$ 时使用的常数项 $`D`$。
 
-### 第三步：三个不同根为什么必有“正、负、正”斜率？
+#### 第三步：三个不同根为什么必有“正、负、正”斜率？
 
 设 $`X_1\lt X_2\lt X_3`$，首项系数 $`A=r\alpha/k\gt 0`$。因式分解为
 
@@ -151,7 +171,7 @@ P5–P6 已经回答共存平衡点有几个、怎样随参数产生或消失。
 
 所以 $`D_2\lt 0`$，中间点的两个特征值为异号实数，它必然是鞍点。$`D_1,D_3\gt 0`$ 只排除了鞍点；它们还可能是吸引型、排斥型，或处于零迹的临界情况。
 
-### 其他根结构也可以一起判断
+#### 其他根结构也可以一起判断
 
 **仅有一个简单可行根。** 由 P5 的 $`P(s)\lt 0\lt P(k)`$，且区间内只有这个根，曲线必由负穿到正。简单根的导数不为零，因此 $`P'(X_j)\gt 0`$、$`D_j\gt 0`$。
 
@@ -169,10 +189,16 @@ P5–P6 已经回答共存平衡点有几个、怎样随参数产生或消失。
 
 </details>
 
-<details>
-<summary><strong>7.3 · 迹、行列式、特征值与节点／焦点：完整判别过程</strong></summary>
+### 7.3 · 由迹与行列式完成双曲分类
 
-### 为什么只有迹和行列式就够用？
+| Literature We Reviewed · 我们调研的文献 | Application to Our Model · 我们的模型与计算 |
+| --- | --- |
+| [G. Teschl (2012), *Ordinary Differential Equations and Dynamical Systems*](https://www.mat.univie.ac.at/~gerald/ftp/book-ode/ode.pdf)<br><br>§§9.1–9.3：线性系统的谱、稳定／不稳定方向及双曲平衡点的局部结构。 | 从特征多项式 λ²−Tλ+D=0 得到 saddle、sink、source；再用 T²−4D 区分节点和焦点。零实部情形转到 P8。 |
+
+<details>
+<summary><strong>具体数学说明：7.3 · 迹、行列式、特征值与节点／焦点：完整判别过程</strong></summary>
+
+#### 为什么只有迹和行列式就够用？
 
 写
 
@@ -190,7 +216,7 @@ P5–P6 已经回答共存平衡点有几个、怎样随参数产生或消失。
 - **$`D_j\gt 0`$、$`T_j\lt 0`$：** 若特征值为实数，则同号且和为负，因此都为负；若为共轭复数，则共同实部为 $`T_j/2\lt 0`$。平衡点局部渐近稳定，是 sink。
 - **$`D_j\gt 0`$、$`T_j\gt 0`$：** 同理，两特征值的实部都为正。平衡点是 source。
 
-### 节点还是焦点？
+#### 节点还是焦点？
 
 先确认 $`D_j\gt 0`$ 且 $`T_j\ne0`$，再定义线性化判别量
 
@@ -200,15 +226,15 @@ P5–P6 已经回答共存平衡点有几个、怎样随参数产生或消失。
 
 | $`Q_j`$ | 特征值 | 局部类型 |
 |:---|:---|:---|
-| $`Q_j\gt 0`$ | 两个不同的同号实特征值 | Node（节点） |
+| $`Q_j\gt 0`$ | 两个不同的同号实特征值 | Node（结点） |
 | $`Q_j\lt 0`$ | 一对实部非零的共轭复特征值 | Focus（焦点） |
-| $`Q_j=0`$ | 重复的实特征值 $`T_j/2\ne0`$ | 重复特征值节点 |
+| $`Q_j=0`$ | 重复的实特征值 $`T_j/2\ne0`$ | 重复特征值结点 |
 
 在本模型，$`J_{12}=-ds/(eX_j)\ne0`$。因此 $`Q_j=0`$ 时 $`J_j`$ 不可能是纯数量矩阵 $`(T_j/2)I`$，只有一个独立特征方向；线性系统包含形如 $`t e^{(T_j/2)t}`$ 的项，但指数的符号仍决定衰减或增长。
 
 **重复特征值不等于非双曲。** 只要其共同实部不为零，线性化仍然可以判断稳定性；真正需要转到 P8 的，是零实部方向。
 
-### 线性化究竟保证了什么？
+#### 线性化究竟保证了什么？
 
 令 $`\xi=(u,v)^{\mathsf T}`$。原系统在平衡点附近有
 
@@ -220,8 +246,14 @@ P5–P6 已经回答共存平衡点有几个、怎样随参数产生或消失。
 
 </details>
 
+### 7.4 · 用一个原参数算例核对分类
+
+| Literature We Reviewed · 我们调研的文献 | Application to Our Model · 我们的模型与计算 |
+| --- | --- |
+| [Group 2, *Report_Group2_v9*](../references/report-v9/Report_Group2_v9.pdf)<br><br>§4.2.1 的参数族让根数分析和稳定性分析共用同一模型。本页取两个折点之间的一个截面。 | 取 m=73/6，算出三个根及各自 T、D。低密度外侧点为排斥型、高密度外侧点为吸引型，直接说明“外侧”不足以判断稳定。 |
+
 <details>
-<summary><strong>7.4 · 一个可以复算的三平衡点例子：外侧点并非都稳定</strong></summary>
+<summary><strong>具体数学说明：7.4 · 一个可以复算的三平衡点例子：外侧点并非都稳定</strong></summary>
 
 采用 P6 的同一参数族，在两个折点之间取 $`m=73/6`$：
 
@@ -265,10 +297,16 @@ python root-slopes.py
 
 </details>
 
-<details>
-<summary><strong>7.5 · 迹的生态含义、与 P8 的边界，以及答辩中的常见区分</strong></summary>
+### 7.5 · 明确判别范围
 
-### 正行列式时，什么时候不用再算就知道迹为负？
+| Literature We Reviewed · 我们调研的文献 | Application to Our Model · 我们的模型与计算 |
+| --- | --- |
+| [A. Megretski (2003), *Local Behavior at Equilibria*, MIT Lecture 8](https://ocw.mit.edu/courses/6-243j-dynamics-of-nonlinear-systems-fall-2003/resources/lec8_6243_2003/)<br><br>Theorem 8.1 同时说明一阶方法的边界：零实部且没有正实部特征值时，需要进一步分析。 | 说明 X≥xp 时迹为何一定为负；把局部吸引、全局收敛与持续生存区分开，并列明进入 P8 的两种临界情况。 |
+
+<details>
+<summary><strong>具体数学说明：7.5 · 迹的生态含义、与 P8 的边界，以及答辩中的常见区分</strong></summary>
+
+#### 正行列式时，什么时候不用再算就知道迹为负？
 
 先限定 $`D_j\gt 0`$。迹为
 
@@ -284,7 +322,7 @@ python root-slopes.py
 
 等号对应零迹。这是**固定参数、指定平衡点的逐点判断**。改变死亡率 $`d`$ 时，$`X_j`$ 和 $`s`$ 通常也跟着改变，不能把右端误认为一个与 $`d`$ 无关的阈值。
 
-### 哪些情况交给 P8？
+#### 哪些情况交给 P8？
 
 **重根对应零行列式。** 若 $`P'(z)=0`$，则
 
@@ -298,7 +336,7 @@ python root-slopes.py
 
 线性系统表现为临界振荡，原非线性系统却可能吸引或排斥附近轨迹。P8 会分析振幅方程的首个非零非线性系数。单独出现纯虚特征值，也不等于已经证明 Hopf 分岔；参数穿越条件属于后续分岔分析。
 
-### QA 中值得说清楚的四句话
+#### QA 中值得说清楚的四句话
 
 - **平衡点的存在与稳定性是两个问题。** P5 求根，P7 检查根附近的扰动。
 - **三次多项式的正斜率只保证正行列式。** 它不能代替迹的判断。
@@ -307,10 +345,12 @@ python root-slopes.py
 
 </details>
 
-## 来源与前后页的连接
+### 来源与前后页的连接
 
-本页对应 `MATH3082_Group_Presentation_v4.pdf` 的 Slide 07，以及 `Report_Group2_v9.pdf` 的 **Theorem 3.3(i)**、式 **(3.13)**（迹、行列式与特征值）、**(3.26)**（共存 Jacobian）和 **(3.27)**（原参数中的迹）。这里的编号按 v9 核对；旧报告版本的编号可能不同。图采用报告 §4.2.1 的参数族，并在本页附上独立复现代码。
+本页对应 `MATH3082_Group_Presentation_v4.pdf` 的 Slide 07，以及 [Report_Group2_v9.pdf](../references/report-v9/Report_Group2_v9.pdf) 的 **Theorem 3.3(i)**、式 **(3.13)**（迹、行列式与特征值）、**(3.26)**（共存 Jacobian）和 **(3.27)**（原参数中的迹）。这里的编号按 v9 核对；旧报告版本的编号可能不同。图采用报告 §4.2.1 的参数族，并在本页附上独立复现代码。
 
 [P6：平衡点怎样通过折叠产生或消失](../Detailed%20Explanation%20for%20Slide%2006/README.md) · [P8：零实部方向需要怎样的非线性分析](../Detailed%20Explanation%20for%20Slide%2008/README.md) · [返回目录](../README.md)
 
 **公式源码：** [完整 LaTeX](equations/source.json) · [SVG 生成脚本](../scripts/render_equations.mjs)。展开笔记中的大公式使用矢量图显示。
+
+**报告源码：** [Report_Group2_v9.tex](../references/report-v9/Report_Group2_v9.tex) · [材料来源与复算说明](../references/README.md)

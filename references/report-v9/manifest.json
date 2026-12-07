@@ -1,0 +1,501 @@
+{
+  "source": "Report_Group2_v9.zip supplied with the project",
+  "archive_sha256": "2aad5b3ca761e80ae6adb97648a55c0869fa7186db855b5254de7c44ddaf8b05",
+  "files": [
+    {
+      "path": "Data_Generation/Figure_04_Recompute_Predator_Release.py",
+      "bytes": 2682,
+      "sha256": "e4a388fbfe4ead7054e11cb93c4a68615909a942c689677b54bd63c426e41646"
+    },
+    {
+      "path": "Data_Generation/Figure_12_Check_Enrichment_Cycle_Returns.py",
+      "bytes": 2348,
+      "sha256": "e8b6d48fb1cd05c4da04bf414861da65633eaecd0e4a2693ca2cc5a78b228453"
+    },
+    {
+      "path": "Data_Generation/Figure_12_Recompute_Enrichment_Cycles.py",
+      "bytes": 9592,
+      "sha256": "ee3ef76e9b4e476b3693711bf2cfcec153f73721592caa719eb7b6adc6a2b67e"
+    },
+    {
+      "path": "Data_Generation/Figure_17_Recompute_Basin_Switching.py",
+      "bytes": 5724,
+      "sha256": "30c7f0959e8185b9cf68f373939d2017fb163c1e9540ea4485a125e101ee9f04"
+    },
+    {
+      "path": "Data_Generation/Figure_17_Recompute_Sampled_Basins.py",
+      "bytes": 4505,
+      "sha256": "2236dd24a3b1e49eb4780a1de6f8ffe09f880508e42b6cd5e929b9d5e21884ce"
+    },
+    {
+      "path": "Data_Generation/Figures_15_16_Recompute_Separatrix_Matches_and_Return_Times.py",
+      "bytes": 7283,
+      "sha256": "79a63e9ec01fb745779d2cecc0f64d9ccb1e169ac670040dfa7ccf8e7bd21395"
+    },
+    {
+      "path": "Figure_Code/Figure_01_Transcritical_Bifurcation_and_Population_Bound.py",
+      "bytes": 3945,
+      "sha256": "9a269cdb03f758aad2b127ba81170dd4f6fd98689db45a8d06d0a816266b830c"
+    },
+    {
+      "path": "Figure_Code/Figure_02_Predator_Invasion_and_Critical_Decay.py",
+      "bytes": 3897,
+      "sha256": "2845fdf2c1f34c9607eb69c2faae61b598aab90f34ab2cb14fa734bea44f021f"
+    },
+    {
+      "path": "Figure_Code/Figure_03_Invasion_Phase_Portraits.py",
+      "bytes": 4582,
+      "sha256": "5c734d2c793b3674ffe8b8afa6e65eb5985a1f97914527d7033fca278be6f3cb"
+    },
+    {
+      "path": "Figure_Code/Figure_04_Prey_Loss_After_Predator_Release.py",
+      "bytes": 2374,
+      "sha256": "b0ffbbfc6661d3dda8a9690c9d5803a12a2f8f2cfa3a60041b8c98c35f18a1c2"
+    },
+    {
+      "path": "Figure_Code/Figure_05_Saddle_Node_Bifurcations.py",
+      "bytes": 4887,
+      "sha256": "80fdd07b04ecb0b8fc2ca767ab1367d7f3321ec5fd1656b488b6432eb8d2dbea"
+    },
+    {
+      "path": "Figure_Code/Figure_06_Slow_Passage_After_a_Fold.py",
+      "bytes": 3811,
+      "sha256": "6055fcc23985aed90be22501f19aace7e88e2b6309b535f7e31537958017a9eb"
+    },
+    {
+      "path": "Figure_Code/Figure_07_Equilibrium_Branches_and_Interference.py",
+      "bytes": 2206,
+      "sha256": "d332b2f68bf4a02c759b83e05b5fb6b3f9f8ae8aecc8180a76f9db8a8993e22c"
+    },
+    {
+      "path": "Figure_Code/Figure_08_Triple_Root_Stability.py",
+      "bytes": 5442,
+      "sha256": "a46a1dc0905440440f0c0ac58373729f3e212d1338fffb8ba48a7d24038eaf08"
+    },
+    {
+      "path": "Figure_Code/Figure_09_Cusp_and_Fold_Curves.py",
+      "bytes": 4962,
+      "sha256": "bb72223fe3b340f652496e0eaeb8f4c49027f4f9f27fc0da10788b8d9bde7a40"
+    },
+    {
+      "path": "Figure_Code/Figure_10_Conversion_and_Mortality_Stability_Map.py",
+      "bytes": 6252,
+      "sha256": "002f8be51686b9b337e084472744849ea507babf04e4c32c75e85b3fa336c698"
+    },
+    {
+      "path": "Figure_Code/Figure_11_Eigenvalues_at_a_Fixed_Equilibrium.py",
+      "bytes": 4912,
+      "sha256": "569b7ecee0a94fac2fb1ec254b2738fd2c7445b9705590b2a13267de8dea5be6"
+    },
+    {
+      "path": "Figure_Code/Figure_12_Hopf_Bifurcations_and_Enrichment.py",
+      "bytes": 4336,
+      "sha256": "b85035de9b4c9bddefe46c408c88835f2f15cf1e1f135e65023d58c24bb458fe"
+    },
+    {
+      "path": "Figure_Code/Figure_13_Bogdanov_Takens_Bifurcation_Curves.py",
+      "bytes": 5369,
+      "sha256": "336b9c7a6cbcae17a06e89f1ff01eb2267676150629c4e1e1bf27d3a79ee45f2"
+    },
+    {
+      "path": "Figure_Code/Figure_14_Double_Zero_Phase_Portraits.py",
+      "bytes": 4309,
+      "sha256": "d2b75ae396baa3ef511d82115969e4e2e7cd61a02fe0ed2b82bfc5d5f93a649b"
+    },
+    {
+      "path": "Figure_Code/Figure_15_Saddle_Separatrix_Matching.py",
+      "bytes": 2928,
+      "sha256": "7438b1b7c3e810bb201a015226b4e170cafbb1cf72a076693b4e215a3c1ff156"
+    },
+    {
+      "path": "Figure_Code/Figure_16_Return_Times_Near_a_Saddle_Loop.py",
+      "bytes": 2701,
+      "sha256": "445f2bd21a25e07e58150041863945c629e578c0474e7ef356567acc7c663f18"
+    },
+    {
+      "path": "Figure_Code/Figure_17_Basin_Switching.py",
+      "bytes": 6411,
+      "sha256": "6c17c4c72e9e921073459365a766b82521f320bc5c0c0bf2fcabdf2e51429148"
+    },
+    {
+      "path": "Figure_Code/Figure_18_Hare_Lynx_Scenarios.py",
+      "bytes": 6513,
+      "sha256": "cf7219ec0d628f5dd9abd433992c085e18eee0b3ed678b4ce229bfc0f76c093a"
+    },
+    {
+      "path": "Figure_Data/Figure_01_Transcritical_Branch_Continuation.csv",
+      "bytes": 5676,
+      "sha256": "dffb901514cf0590acc88a12aefcf62d369bb427d6052740b9f3db78f73dc01b"
+    },
+    {
+      "path": "Figure_Data/Figure_01_Weighted_Density_and_Upper_Bound.csv",
+      "bytes": 41084,
+      "sha256": "65af07ff0be0130b658b99c1d478eda1d8de20be47edce09fedd0d8ad2e01ed4"
+    },
+    {
+      "path": "Figure_Data/Figure_02_Invasion_and_Critical_Decay_Trajectories.csv",
+      "bytes": 119761,
+      "sha256": "5723c7b97cb2d02869dac6bef82316208b6525ec4c6da464f027d4d81d7f78af"
+    },
+    {
+      "path": "Figure_Data/Figure_03_Invasion_Phase_Trajectories.csv",
+      "bytes": 179365,
+      "sha256": "75c519bdf93ad0f137c601d23524fc718744eb95cc188178c87ea8de78352e2d"
+    },
+    {
+      "path": "Figure_Data/Figure_04_Integrated_Prey_Deficit.csv",
+      "bytes": 5304,
+      "sha256": "fe172ae6a9e028c3e2651782448ca17637485b04911f6fd67b5c220e91efd423"
+    },
+    {
+      "path": "Figure_Data/Figure_04_Prey_Deficit_Trajectories.csv",
+      "bytes": 67078,
+      "sha256": "14a38fd130419b09097e1a39923f41391ae97e2dfacea70c150d897e52598363"
+    },
+    {
+      "path": "Figure_Data/Figure_05_Equilibrium_Branches_at_the_Two_Folds.csv",
+      "bytes": 63843,
+      "sha256": "424cae5a6724bc39f06f758013e5767fa3e2e0060973223e200485cb47979c5d"
+    },
+    {
+      "path": "Figure_Data/Figure_05_Root_Separation_at_the_Two_Folds.csv",
+      "bytes": 3975,
+      "sha256": "ef390008a4b744962c69455e5c3d27033135354cf2e26fe31eaad952e707e1ba"
+    },
+    {
+      "path": "Figure_Data/Figure_06_Passage_Times_and_Scaling.csv",
+      "bytes": 912,
+      "sha256": "1fbd51155103b4cc8d6e103a2d507a22b67805b669d60e873965d526e4907e0f"
+    },
+    {
+      "path": "Figure_Data/Figure_06_Slow_Passage_Trajectories.csv",
+      "bytes": 632671,
+      "sha256": "3a6fca9db551fb52020662dd900846ac19c440192bdde00d0c82cf0b517d07d0"
+    },
+    {
+      "path": "Figure_Data/Figure_07_Interference_Branch_Coordinates.csv",
+      "bytes": 139208,
+      "sha256": "19f4d05d47940dbe74eb207ebb32b56e9df708fd915d30d380bb494b15e25897"
+    },
+    {
+      "path": "Figure_Data/Figure_08_Triple_Root_Angular_Return_Reference.json",
+      "bytes": 2179,
+      "sha256": "3e4154edf0b3692644c5cc11317cab73316aaf51eb430a9fa9644171fb711b74"
+    },
+    {
+      "path": "Figure_Data/Figure_08_Triple_Root_Section_Returns.csv",
+      "bytes": 430,
+      "sha256": "809228054d1b17ca480bb9c0a109a566d7fff32482d2144c6123f8ac2ca1b821"
+    },
+    {
+      "path": "Figure_Data/Figure_08_Triple_Root_Trajectories.csv",
+      "bytes": 50001,
+      "sha256": "d67917c41c1ef6af5f07c201eef0af9249e3898abd05f84f5eb243a6dafdaf1f"
+    },
+    {
+      "path": "Figure_Data/Figure_09_Cusp_Fold_Curves.csv",
+      "bytes": 63453,
+      "sha256": "06cc741cc4af5fa39c26c6c32d2ec71067ec7fdbba201986ebd8d930c6e94367"
+    },
+    {
+      "path": "Figure_Data/Figure_09_Cusp_Section_at_m_3.4.csv",
+      "bytes": 42178,
+      "sha256": "c5e400fa4813fd793ce5468f885d080130818bf956b43620b4ad0ad8956e7d78"
+    },
+    {
+      "path": "Figure_Data/Figure_10_Equilibria_at_Points_A_B_C.csv",
+      "bytes": 883,
+      "sha256": "8a96deeb591bd62b0d3530e531f4d807657aa389fda4f4b4b0566179428283fc"
+    },
+    {
+      "path": "Figure_Data/Figure_10_Equilibrium_Stability_Grid.csv",
+      "bytes": 2925915,
+      "sha256": "94d90ab580698b7a7a878e658f705edbd33833b61c6ba1074d7217849c84484b"
+    },
+    {
+      "path": "Figure_Data/Figure_10_Positive_Determinant_Zero_Trace_Curve.csv",
+      "bytes": 163358,
+      "sha256": "8db02b3cd0f415f39e449853d3d34a58958eb5b6f85fdba77fb6648909a4a156"
+    },
+    {
+      "path": "Figure_Data/Figure_11_Fixed_Equilibrium_Eigenvalues.csv",
+      "bytes": 93695,
+      "sha256": "6e407bcc9e93741ab343b6b259d8e34695af5e3a33485f7464b04d894b2fe1b1"
+    },
+    {
+      "path": "Figure_Data/Figure_11_Linear_and_Computed_Focus_Returns.csv",
+      "bytes": 366,
+      "sha256": "b3c6bf382c8a289533c8ee3d80071d497699f29a4db2eb8a4654b51ecb7c3ce4"
+    },
+    {
+      "path": "Figure_Data/Figure_11_Trajectories_on_the_d_Equals_e_Path.csv",
+      "bytes": 86027,
+      "sha256": "acdbe403729e3a8e40448f2697faff0a44d56593b4758846dd3bf509a5eced4d"
+    },
+    {
+      "path": "Figure_Data/Figure_12_Enrichment_Cycle_Characteristics.csv",
+      "bytes": 4625,
+      "sha256": "cb3998a7361a86c8d6b8a53b57457249e5c2f7805719d752be2b22ab515c8086"
+    },
+    {
+      "path": "Figure_Data/Figure_12_Enrichment_Equilibrium_Branch.csv",
+      "bytes": 42924,
+      "sha256": "5de0c31a66e337d8b07a35bcd5fe50f5c00e62cf05a4ee1b11fe268d0063fc73"
+    },
+    {
+      "path": "Figure_Data/Figure_12_Enrichment_Orbit_at_k_2.3.csv",
+      "bytes": 109682,
+      "sha256": "6d9d5793b3c558782362e15243668e83cba4f00c4f85b7bd6d94b6b7adc7e282"
+    },
+    {
+      "path": "Figure_Data/Figure_12_Enrichment_Shooting_Parameters.json",
+      "bytes": 578,
+      "sha256": "2fa2b2ac1b351ca261c94503809f64fc7f3d455aaa8940befde56112d32516cf"
+    },
+    {
+      "path": "Figure_Data/Figure_13_BT_Continuation_Reference.json",
+      "bytes": 65825,
+      "sha256": "71862378ce14073ae9e103d82dfc5d9cab3deba9f141cb59b3d306ce9cbd60f6"
+    },
+    {
+      "path": "Figure_Data/Figure_13_Equilibria_at_Points_A_B_C.csv",
+      "bytes": 751,
+      "sha256": "828789c3e52d5b428605cfad9351dbe051dae1716f67226a15aa2efe89a9bef5"
+    },
+    {
+      "path": "Figure_Data/Figure_13_Fold_and_Hopf_Loci.csv",
+      "bytes": 23152,
+      "sha256": "c3eb1631d77dfd963d959bc84b34e05d22853f99e7a6473b18aa06195bd0e39d"
+    },
+    {
+      "path": "Figure_Data/Figure_14_Double_Zero_Exit_and_Return_Events.json",
+      "bytes": 2359,
+      "sha256": "94357a228b7d619af0d6f9627b9dee4547735cdf49a9c0583f9919b9b0138db8"
+    },
+    {
+      "path": "Figure_Data/Figure_14_Double_Zero_Phase_Trajectories.csv",
+      "bytes": 458163,
+      "sha256": "4ea1bf32a170bd439335b935d1acc9f804a0de91a55e1fc161b14e91670f347f"
+    },
+    {
+      "path": "Figure_Data/Figure_15_Saddle_Separatrix_Trajectories.csv",
+      "bytes": 71080,
+      "sha256": "6b962541589debebd64fa7c55e71581fda9070c1b6f3e70bb9ad104b5afa547d"
+    },
+    {
+      "path": "Figure_Data/Figure_15_Separatrix_Section_Gaps.csv",
+      "bytes": 832,
+      "sha256": "f44f4043866431753f62f35e7550f75459a265e8785bd65ae5f84d554f406001"
+    },
+    {
+      "path": "Figure_Data/Figure_15_Separatrix_Section_Matches.csv",
+      "bytes": 635,
+      "sha256": "de6079f55cdbd58a0c2873db5fd8f5af9cb366fa0b2f47293a51aa0709031bca"
+    },
+    {
+      "path": "Figure_Data/Figure_16_Near_Loop_Trajectories.csv",
+      "bytes": 317651,
+      "sha256": "b79ca2ef4de801c41874b7f9be4776816b8f5354ad392c0e30fd6a57c2e19bc2"
+    },
+    {
+      "path": "Figure_Data/Figure_16_Return_and_Saddle_Residence_Times.csv",
+      "bytes": 3740,
+      "sha256": "4cb304cf3a7c9f360b60f3bda50dcc0e6f2a404bcc1b6a68b2390d3efd33f603"
+    },
+    {
+      "path": "Figure_Data/Figure_17_Basin_Boundary_Section_Crossings.csv",
+      "bytes": 1868,
+      "sha256": "daac58c87771affa7679aefd0b4e846b89e060efa802bb6e3e57c0d92113683a"
+    },
+    {
+      "path": "Figure_Data/Figure_17_Basin_Switching_Trajectories.csv",
+      "bytes": 475833,
+      "sha256": "3246da9089acecdb20a11a488b4198421aca6e9be3d2d5a9bdba3d024cb671fb"
+    },
+    {
+      "path": "Figure_Data/Figure_17_Numerical_Switching_Threshold.json",
+      "bytes": 1311,
+      "sha256": "c44c09c40696181a3e91f42d7c70e4ef096b0a4917d362433dc06a3a587a7cf1"
+    },
+    {
+      "path": "Figure_Data/Figure_17_Saddle_Manifold_at_k_1.csv",
+      "bytes": 280098,
+      "sha256": "3ffe6cbefa8e3987396de0dcad6fe83a011157ba337bb7c65ee0f7d5d88ccfa1"
+    },
+    {
+      "path": "Figure_Data/Figure_17_Sampled_Basins_at_k_1.csv",
+      "bytes": 1023342,
+      "sha256": "5fc3e56e62904d667becfb87875b27e6df281afa9890ff5f7bd6832c6d655917"
+    },
+    {
+      "path": "Figure_Data/Figure_18_Hare_Lynx_Equilibria_and_Peak_Intervals.json",
+      "bytes": 2676,
+      "sha256": "3f4fba53f3bfcbc700cddfb227cdc9e5cc6a62e172d0867e41aa5e287b484724"
+    },
+    {
+      "path": "Figure_Data/Figure_18_Simulated_Early_Hare_and_Lynx_Densities.csv",
+      "bytes": 42962,
+      "sha256": "750ccb6c4581a09dede50fed7ad11412499357945ec2f1d2f7716c2e949f900d"
+    },
+    {
+      "path": "Figure_Data/Figure_18_Simulated_Late_Hare_Lynx_Orbit.csv",
+      "bytes": 23603,
+      "sha256": "e598fa699dce09a692e118e11a723106402c977bfed5b6fcdbfbda04045de134"
+    },
+    {
+      "path": "Figure_Data/Figure_18_Tanner_Growth_Rates_via_Haque_Table_6.csv",
+      "bytes": 170,
+      "sha256": "8b66b8066cf20e04ff267caf4661f38b71d1295845924007b858f3e40e161d53"
+    },
+    {
+      "path": "Figures/Figure_01_Transcritical_Bifurcation_and_Population_Bound.pdf",
+      "bytes": 23036,
+      "sha256": "934d9582c163a51b2ff1020c590065279fa2e47c16b4ebdf3643c6e7e308ff77"
+    },
+    {
+      "path": "Figures/Figure_02_Predator_Invasion_and_Critical_Decay.pdf",
+      "bytes": 20551,
+      "sha256": "743f66145c3c71b1bb140912e381f1376ba3de99fabf86afaccd542ffcc9be98"
+    },
+    {
+      "path": "Figures/Figure_03_Invasion_Phase_Portraits.pdf",
+      "bytes": 20678,
+      "sha256": "f730ff49947504ade78cd54b57d4fcda6c364524cb520aabf62179635004743a"
+    },
+    {
+      "path": "Figures/Figure_04_Prey_Loss_After_Predator_Release.pdf",
+      "bytes": 19901,
+      "sha256": "f66590843c10870bc887c61562187d91c725df93ea445eea2b4c6d2a9874324c"
+    },
+    {
+      "path": "Figures/Figure_05_Saddle_Node_Bifurcations.pdf",
+      "bytes": 22039,
+      "sha256": "0310bf76eb86b70dcf4d9de74ba4f839bf67ec1b2b80aa9fc8bc7a22d2748b45"
+    },
+    {
+      "path": "Figures/Figure_06_Slow_Passage_After_a_Fold.pdf",
+      "bytes": 22543,
+      "sha256": "bbca12824c344362a1cafcbd31867f39f15ed0759b2475a63f91d2705257edd8"
+    },
+    {
+      "path": "Figures/Figure_07_Equilibrium_Branches_and_Interference.pdf",
+      "bytes": 19681,
+      "sha256": "aaaed3b340716603c3a3b1277d5c389c94557d109c8ea1c9e98db48035900fd8"
+    },
+    {
+      "path": "Figures/Figure_08_Triple_Root_Stability.pdf",
+      "bytes": 20513,
+      "sha256": "6931d2b9c81fd6fd0defd8febc97751073808aecb8fadc23809b8664b101bc19"
+    },
+    {
+      "path": "Figures/Figure_09_Cusp_and_Fold_Curves.pdf",
+      "bytes": 20284,
+      "sha256": "23b1825aa99c371a9510f98e8f0b53cf01a922f13fcc0829b111611685770abd"
+    },
+    {
+      "path": "Figures/Figure_10_Conversion_and_Mortality_Stability_Map.pdf",
+      "bytes": 25310,
+      "sha256": "c7f07bb9440520848b9abf3b655ad611ec77ea283fde5bd76480412bd5945a0d"
+    },
+    {
+      "path": "Figures/Figure_11_Eigenvalues_at_a_Fixed_Equilibrium.pdf",
+      "bytes": 29810,
+      "sha256": "521b67d2a3fb13aac5134657192935b77ea16afc07077e0978d7778655f5a1fd"
+    },
+    {
+      "path": "Figures/Figure_12_Hopf_Bifurcations_and_Enrichment.pdf",
+      "bytes": 21749,
+      "sha256": "6ba38632e466651ce015f4a1e07ac08409d94cb41588c0fac8150ccccb6c7b72"
+    },
+    {
+      "path": "Figures/Figure_13_Bogdanov_Takens_Bifurcation_Curves.pdf",
+      "bytes": 20246,
+      "sha256": "2f23c51acd208f9e8b4c99b6c754a87b3f343ede5efcf0b083a044bd18b0a084"
+    },
+    {
+      "path": "Figures/Figure_14_Double_Zero_Phase_Portraits.pdf",
+      "bytes": 26430,
+      "sha256": "c5f27df3ace5a485174997a60e1259ab50e1cc55deb0d87ceb10b6455565dbe4"
+    },
+    {
+      "path": "Figures/Figure_15_Saddle_Separatrix_Matching.pdf",
+      "bytes": 20032,
+      "sha256": "c963d9ba5f8000c428a88b0f1cd73028c3cc95cab9689723a4172095718bc4d7"
+    },
+    {
+      "path": "Figures/Figure_16_Return_Times_Near_a_Saddle_Loop.pdf",
+      "bytes": 22519,
+      "sha256": "4e67975b4e95714d2966a990a33ab84d286a6898791921d7a82619f6f3f969a9"
+    },
+    {
+      "path": "Figures/Figure_17_Basin_Switching.pdf",
+      "bytes": 27812,
+      "sha256": "cd7ba9fe93554fa90f2b7455a3e955b37c1dc1b16bc2cd3ecda2b32e76ca0e7b"
+    },
+    {
+      "path": "Figures/Figure_18_Hare_Lynx_Scenarios.pdf",
+      "bytes": 18132,
+      "sha256": "3a2c20d038b257e022a4197ffd63e4e31cd457f18ce5c588f5d12da568acd38b"
+    },
+    {
+      "path": "Proof_Checks/Table_07_Verify_U8_Mortality_Bound.py",
+      "bytes": 1809,
+      "sha256": "bbfeb42e00257dff9ec0473eb908f1bb0bc79d380d0c4c52b6403bd5e5b5df1a"
+    },
+    {
+      "path": "Proof_Checks/Theorem_3_6_ii_Unique_Cycle_Bernstein_Coefficients.json",
+      "bytes": 8282,
+      "sha256": "a9fc51f6c62c29fb0738eddc6d3af1fb66f82af1dd8c6e0950d8e7be1c54cf07"
+    },
+    {
+      "path": "Proof_Checks/Theorem_3_6_ii_Verify_Unique_Cycle_Rectangle.py",
+      "bytes": 2448,
+      "sha256": "6763c13568fc2b3b0bc29bacf9a38ec44c9d9b74ecaa2bf7c3b0980ce67184ff"
+    },
+    {
+      "path": "Proof_Checks/Theorem_3_6_iv_Two_Cycle_Level_Bounds.json",
+      "bytes": 10843,
+      "sha256": "ccc8cd2d00618eccd6e44946dcd31e6dfe1d65e48ed734d05c77421c4349de71"
+    },
+    {
+      "path": "Proof_Checks/Theorem_3_6_iv_Verify_Two_Cycle_Levels.py",
+      "bytes": 6838,
+      "sha256": "f3bb26461676e726384d3f732818b37e374159b34cd67e4de9b0c4ccc01d29c5"
+    },
+    {
+      "path": "Report_Group2_v9.pdf",
+      "bytes": 608875,
+      "sha256": "7e44605c8fde92764f575732897c9df008d57c11b6ae73a66eb1926d4c38eb2b"
+    },
+    {
+      "path": "Report_Group2_v9.tex",
+      "bytes": 115214,
+      "sha256": "b33a03d463e5bd9feaeb919a5dc91a182e5e83de540e825acccfb6242cef4377"
+    },
+    {
+      "path": "Shared/Figures_01_to_18_Python_Requirements.txt",
+      "bytes": 260,
+      "sha256": "87425d3a7e6083a8cfbc498e6f212be48aa34b14eb8e1bcaf09f3b655ebbf205"
+    },
+    {
+      "path": "Shared/Section_2_1_Predator_Prey_Model.py",
+      "bytes": 5746,
+      "sha256": "f872f4fb300ceacb986e95a82bdf9b4ecf2f80fa30c9390b5c291c68648ebc77"
+    },
+    {
+      "path": "Tables/Table_01_Model_Parameters_and_Dimensions.csv",
+      "bytes": 390,
+      "sha256": "93f3c337a5b85cc7cc72ae01070aca23c7be5b94bc6253b2d48863735776ecb6"
+    },
+    {
+      "path": "Tables/Table_05_Equilibria_Along_the_Interference_Path.csv",
+      "bytes": 402,
+      "sha256": "cbca9fe9c68a931cc336d7a2bf5e23ed3f325e2e78757e774c0ff1c487d59c0f"
+    },
+    {
+      "path": "Tables/Table_06_Hopf_Crossing_Values.csv",
+      "bytes": 569,
+      "sha256": "eb9bfe4bc2cce8b3a71ffa95ff7c3ecdaf2af167b84bd42a8ea15808363c0aea"
+    }
+  ]
+}

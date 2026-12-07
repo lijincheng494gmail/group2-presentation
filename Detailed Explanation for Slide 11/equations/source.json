@@ -1,0 +1,138 @@
+{
+  "slide": 11,
+  "format": "LaTeX display mathematics; original model variables and time",
+  "equations": [
+    {
+      "file": "math-7fc38b97515d.svg",
+      "latex": "(r,\\alpha,\\beta,e,d)=\\left(1,10,\\frac{12}{85},1,\\frac{17}{12}\\right),"
+    },
+    {
+      "file": "math-40bb7aa5848c.svg",
+      "latex": "(k_B,m_B)=\\left(1,\\frac{17}{5}\\right)=(1,3.4),\\qquad\nE_B=\\left(\\frac15,\\frac{144}{425}\\right)."
+    },
+    {
+      "file": "math-f941a3e5418b.svg",
+      "latex": "f(x;k)=(1-x/k)(1+10x),\\qquad g(x;k)=xf(x;k),"
+    },
+    {
+      "file": "math-6088b3e4101f.svg",
+      "latex": "P(X;k,m)=mX-\\frac15-g(X;k)\n=\\frac{10}{k}X^3-\\left(10-\\frac1k\\right)X^2+(m-1)X-\\frac15."
+    },
+    {
+      "file": "math-21d6c057c534.svg",
+      "latex": "P(X)=10\\left(X-\\frac15\\right)^2\\left(X-\\frac12\\right)."
+    },
+    {
+      "file": "math-3e5bb824a2d8.svg",
+      "latex": "Y=\\frac{mX}{d}-\\beta"
+    },
+    {
+      "file": "math-9023ef621161.svg",
+      "latex": "E_B=\\left(\\frac15,\\frac{144}{425}\\right),\\qquad\nE_H=\\left(\\frac12,\\frac{18}{17}\\right)."
+    },
+    {
+      "file": "math-f158abcfa8b8.svg",
+      "latex": "D=0,\\qquad T=\\frac{d}{X}\\left(s+\\frac{\\beta}{e}-X\\right),\\qquad\ns=\\frac{d\\beta}{em}."
+    },
+    {
+      "file": "math-006bbbfa7fc6.svg",
+      "latex": "J_B=\\begin{pmatrix}1&-5/12\\\\12/5&-1\\end{pmatrix},\\qquad\nJ_B\\ne0,\\qquad J_B^2=0."
+    },
+    {
+      "file": "math-625fe715d9f9.svg",
+      "latex": "z=\\frac{\\beta(d+m)}{em},\\qquad w=\\frac{\\beta m}{d},\\qquad\n g(z;k)=\\frac{\\beta m}{e},\\qquad g_x(z;k)=m."
+    },
+    {
+      "file": "math-270af48d595c.svg",
+      "latex": "u=x-z,\\qquad v=F(x,y),\\qquad \\dot u=v"
+    },
+    {
+      "file": "math-1590100c5494.svg",
+      "latex": "Q=g(x;k)-v,\\qquad L=mx-Q,\\qquad y=\\frac{\\beta Q}{L}."
+    },
+    {
+      "file": "math-fc3c1b83b80c.svg",
+      "latex": "H(x,v;k,m)=\\dot v\n=\\left(g_x-\\frac Qx\\right)v\n-\\frac{LQ(L-d\\beta)}{\\beta mx}."
+    },
+    {
+      "file": "math-fd1d7bcc6f9f.svg",
+      "latex": "a_{20}=\\frac12H_{xx}=3,\\qquad\nb_{11}=H_{xv}=-\\frac{13}{12},\\qquad\nc_{02}=\\frac12H_{vv}=\\frac{25}{12}."
+    },
+    {
+      "file": "math-598a672d4b77.svg",
+      "latex": "\\dot u=v,\\qquad\n\\dot v=3u^2-\\frac{13}{12}uv+\\frac{25}{12}v^2\n+O\\!\\left(\\|(u,v)\\|^3\\right)."
+    },
+    {
+      "file": "math-ab3ece1e1434.svg",
+      "latex": "u=U+\\frac{c_{02}}2U^2,\\qquad\nv=(1+c_{02}U)V"
+    },
+    {
+      "file": "math-9ff65a001da5.svg",
+      "latex": "\\frac{d}{dt}\\left(v-cu^{3/2}\\right)\n=\\left(3-\\frac32c^2\\right)u^2+O(u^{5/2})."
+    },
+    {
+      "file": "math-c9da021064fe.svg",
+      "latex": "h_0(k,m)=H(z,0;k,m),\\quad\nh_x(k,m)=H_x(z,0;k,m),\\quad\nh_v(k,m)=H_v(z,0;k,m)."
+    },
+    {
+      "file": "math-89cf9d4e3601.svg",
+      "latex": "\\mu_1=h_0,\\qquad\n\\mu_2=h_v-\\frac{b_{11}}{2a_{20}}(h_x-c_{02}h_0)."
+    },
+    {
+      "file": "math-503f6d76e4c8.svg",
+      "latex": "D_{(k,m)}(\\mu_1,\\mu_2)\n=\\begin{pmatrix}\n3/25&-1/5\\\\179/90&-1799/1224\n\\end{pmatrix},\n\\qquad \\det=\\frac{271}{1224}\\ne0."
+    },
+    {
+      "file": "math-9711c20f527c.svg",
+      "latex": "\\det D_{(x,y,k,m)}(F,G,\\operatorname{tr}J,\\det J)\n=\\frac{271}{204}\\ne0."
+    },
+    {
+      "file": "math-9307058a1502.svg",
+      "latex": "P_X=0,\\qquad P_k=-\\frac3{25},\\qquad P_m=\\frac15,\n\\qquad P_{XX}=-6."
+    },
+    {
+      "file": "math-6e78e6f379b9.svg",
+      "latex": "P_k+P_m\\frac{dm}{dk}=0,\\qquad\n\\frac{dm}{dk}=\\frac35."
+    },
+    {
+      "file": "math-af11d7155a59.svg",
+      "latex": "\\left.\\frac{dX}{dk}\\right|_{\\rm fold}=-\\frac16,\n\\qquad\n\\left.\\frac{dX}{dk}\\right|_{T=0}=\\frac{189}{221}."
+    },
+    {
+      "file": "math-9c0ce887085f.svg",
+      "latex": "\\left.\\frac{dD}{dk}\\right|_B=-\\frac{1355}{221}<0."
+    },
+    {
+      "file": "math-4ef35dbc079c.svg",
+      "latex": "m_{\\rm fold}\\approx3.3875737801,\\qquad\nm_{\\rm Hopf}\\approx3.3950592743."
+    },
+    {
+      "file": "math-2a79134096aa.svg",
+      "latex": "(X_H,Y_H)\\approx(0.1821658922,0.2953863541),"
+    },
+    {
+      "file": "math-7b40930130e8.svg",
+      "latex": "D_H\\approx0.1335804760,\\qquad\n\\widehat T'(m_H)\\approx1.1338424147,\\qquad\nc_H\\approx-16.0287496384."
+    },
+    {
+      "file": "math-5bd6d834abbf.svg",
+      "latex": "E_H=\\left(\\frac12,\\frac{18}{17}\\right)."
+    },
+    {
+      "file": "math-6d89077513cc.svg",
+      "latex": "T_H=-\\frac74,\\qquad D_H=\\frac98,\\qquad\nT_H^2-4D_H=-\\frac{23}{16}<0."
+    },
+    {
+      "file": "math-6a41c09e70ee.svg",
+      "latex": "P_X\\left(\\frac12\\right)=10\\left(\\frac12-\\frac15\\right)^2=\\frac9{10}>0,"
+    },
+    {
+      "file": "math-1de0ef1e577f.svg",
+      "latex": "(r,\\alpha,\\beta,e,d)=\\left(1,10,\\frac{12}{85},1,\\frac{17}{12}\\right)"
+    },
+    {
+      "file": "math-bb8aae47624d.svg",
+      "latex": "P_X\\left(\\frac12\\right)=10\\left(\\frac12-\\frac15\\right)^2=\\frac9{10}>0."
+    }
+  ]
+}

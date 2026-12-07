@@ -1,0 +1,8 @@
+﻿β,Point,X (exact),Y (exact),Local type
+2,E_L = E_2^(1),2 - sqrt(3),30 - 16*sqrt(3),Repelling focus
+2,E_S = E_2^(2),2,30,Saddle
+2,E_H = E_2^(3),2 + sqrt(3),30 + 16*sqrt(3),Attracting node
+4,E_2^(1),1,12,"Unstable double root, T_1=13/4"
+4,E_H = E_2^(2),4,60,Attracting node
+20,E_H = E_2,5,60,Attracting node
+112,E_1,7,0,"Nonhyperbolic, locally asymptotically stable in the feasible quadrant"

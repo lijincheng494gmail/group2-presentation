@@ -1,0 +1,82 @@
+{
+  "slide": 14,
+  "format": "LaTeX display mathematics; original model variables and time",
+  "equations": [
+    {
+      "file": "math-69bb121aa17e.svg",
+      "latex": "(r,\\alpha,m,\\beta,e,d)=\\left(1,4,\\frac{147}{100},1,\\frac{2000}{33},1\\right),\n\\qquad 1\\le k\\le\\frac54,\n\\qquad (x_0,y_0)=\\left(\\frac3{25},4\\right)."
+    },
+    {
+      "file": "math-fbf105fbaf3f.svg",
+      "latex": "P_k(X)=\\frac4kX^3-\\left(4-\\frac1k\\right)X^2\n+\\frac{47}{100}X-\\frac{33}{2000}=0,\n\\qquad Y=\\frac{980}{11}X-1."
+    },
+    {
+      "file": "math-4759d5363c25.svg",
+      "latex": "\\widetilde P_k(X)=kP_k(X)\n=4X^3+(1-4k)X^2+\\frac{47k}{100}X-\\frac{33k}{2000}."
+    },
+    {
+      "file": "math-321f77dc9785.svg",
+      "latex": "\\begin{aligned}\n\\widetilde P_k(s)&=-ksf(s)<0,\\\\\n\\widetilde P_k(3/40)&=\\frac{3(39-20k)}{16000}>0,\\\\\n\\widetilde P_k(1/5)&=\\frac{3(48-55k)}{2000}<0,\\\\\n\\widetilde P_k(k)&=k\\left(\\frac{147k}{100}-\\frac{33}{2000}\\right)>0.\n\\end{aligned}"
+    },
+    {
+      "file": "math-adaf9611f7d0.svg",
+      "latex": "(s,3/40),\\qquad(3/40,1/5),\\qquad(1/5,k)"
+    },
+    {
+      "file": "math-530a91dab3b9.svg",
+      "latex": "T=X\\left(4-\\frac1k-\\frac{8X}{k}\\right)-1+\\frac{s}{X}."
+    },
+    {
+      "file": "math-16b59f1332d8.svg",
+      "latex": "\\boxed{\nXT=-\\left(4-\\frac1k\\right)X^2-\\frac3{50}X-\\frac{1067}{49000}<0.}"
+    },
+    {
+      "file": "math-d1d50ca3f9ad.svg",
+      "latex": "D=d(1-s/X)P_k'(X)"
+    },
+    {
+      "file": "math-bda7e3d86c5a.svg",
+      "latex": "E_L(k):D>0,T<0;\\qquad\nE_S(k):D<0;\\qquad\nE_H(k):D>0,T<0."
+    },
+    {
+      "file": "math-27a99fe15d51.svg",
+      "latex": "1-\\frac{2\\sqrt{\\alpha k}}{1+\\alpha k}\n\\le1-\\frac{\\sqrt5}{3}<\\frac{100}{147}=\\frac dm."
+    },
+    {
+      "file": "math-39abb5cb0204.svg",
+      "latex": "W^s(E_S(k))=\\{z_0\\in\\Omega:\\phi_t^{(k)}(z_0)\\to E_S(k)\\}."
+    },
+    {
+      "file": "math-8728338bb651.svg",
+      "latex": "\\Sigma_4=\\{(x,4):x>0\\}."
+    },
+    {
+      "file": "math-2653d6dc814c.svg",
+      "latex": "W^s(E_S(k))\\cap\\Sigma_4\\ni(\\chi(4,k),4)."
+    },
+    {
+      "file": "math-71fd4310e7f0.svg",
+      "latex": "\\Phi(k)=\\chi(4,k)-\\frac3{25}=0."
+    },
+    {
+      "file": "math-4a3244fe5faf.svg",
+      "latex": "z_\\varepsilon=E_S(k)-\\varepsilon\\frac{v_s}{(v_s)_y}."
+    },
+    {
+      "file": "math-2c48d92122e5.svg",
+      "latex": "\\Phi(k)=\\chi(4,k)-0.12"
+    },
+    {
+      "file": "math-ada32052c771.svg",
+      "latex": "\\begin{aligned}\nk_*^{\\rm DOP853}&\\approx1.084976819222276,\\\\\nk_*^{\\rm Radau}&\\approx1.084976819222624.\n\\end{aligned}"
+    },
+    {
+      "file": "math-77363236f17c.svg",
+      "latex": "E_L(1.08)\\approx(0.051185887873,3.560197283249),\n\\qquad\nE_H(1.09)\\approx(0.654926112339,57.347962735626)."
+    },
+    {
+      "file": "math-2315541fdcc0.svg",
+      "latex": "D=d(1-s/X)P_k'(X),"
+    }
+  ]
+}

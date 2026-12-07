@@ -6,9 +6,17 @@
 
 > Nonhyperbolic Equilibria and the Nonlinear Terms
 
-**本页回答：P7 遇到零实部特征值后，怎样继续判断局部动力学？** 我们采用 [Kuznetsov (1998)](https://doi.org/10.1007/b98848) 的中心流形与正规形框架，再代入本模型计算。文献提供方法；下面的具体系数和稳定性结论来自我们的模型与报告。
+本页固定临界参数，补上零实部方向的非线性判断；小周期轨道随参数产生的过程见 P9。
 
-### 01 · 为什么需要这一步？
+## 01 — Mathematical Questions（数学问题）
+
+- 出现零实部特征值后，线性化还留下了什么没有回答？
+- 二重根、三重根和纯虚特征值分别需要检查哪一种非线性项？
+- 文献中的中心流形和正规形，怎样变成本模型可复算的系数及稳定性判断？
+
+## 02 — Main Results（核心结果）
+
+### 为什么需要这一步？
 
 零实部特征值使线性项无法判定相应临界方向的吸引或排斥。需要补充的情形是：
 
@@ -19,7 +27,7 @@
 
 如果另一个特征值已经为正，**不稳定性本身已可由线性化判断**；非线性分析进一步说明临界方向的行为。
 
-### 02 · 本模型得到什么结论？
+### 本模型得到什么结论？
 
 **重根（Repeated root）。** 设共存猎物坐标为 $`z`$，且 $`s=d\beta/(em)`$。
 
@@ -33,26 +41,20 @@
 
 $`c_H\lt 0`$：小振幅衰减；$`c_H\gt 0`$：小振幅增长；$`c_H=0`$：继续检查更高阶项。这里 $`\rho`$ 是局部振荡幅度，不是种群密度。
 
-### 03 · 文献的方法怎样落到我们这里？
+## 03 — Literature & Mathematical Analysis（文献与数学分析）
 
-| 文献中的步骤 | 我们在模型中计算的对象 |
+每一步把调研文献与本模型的操作放在同一行。下方的具体数学说明保留中间推导与适用条件；文献提供方法，本模型的结论由对应计算和所链接的小组报告支撑。
+
+### 8.1 · 重根处的中心流形
+
+| Literature We Reviewed · 我们调研的文献 | Application to Our Model · 我们的模型与计算 |
 | --- | --- |
-| 找到临界方向 | 由 P7 的 $`T,D`$ 确认零或纯虚特征值 |
-| 中心流形或正规形 | 重根时约化临界方程；纯虚情形保留二维系统作正规形 |
-| 查看首个有效非线性项 | 重根的二次／三次项，或振幅系数 $`c_H`$ |
-
-**P8 判断固定临界参数下的局部行为；P9 再研究参数穿过临界值时，是否产生小周期轨道。**
-
----
-
-## 可展开数学笔记
-
-按需要展开。8.1–8.3 解释方法如何使用；8.4–8.5 保留实际计算，包括双零情形。所有时间导数均相对于原模型的时间 $`t`$。
+| [Kuznetsov (1998), Chapter 5: *Bifurcations of Equilibria and Periodic Orbits in n-Dimensional Dynamical Systems*](https://doi.org/10.1007/978-0-387-22710-8_5)<br><br>§§5.1、5.4：确定中心方向，展开不变性方程，并计算首个有效非线性系数。 | 当 T≠0，用 u=x−z、w=F(x,y) 得到中心方程 u̇=[dθpℓ/T]uℓ+高阶项。二次项单侧排斥；三次项由 T 的符号决定。 |
 
 <details>
-<summary><strong>8.1 从 P7 的公式到重根处的中心流形方程</strong></summary>
+<summary><strong>具体数学说明：8.1 从 P7 的公式到重根处的中心流形方程</strong></summary>
 
-### 先明确原模型与符号
+#### 先明确原模型与符号
 
 ![\begin{aligned} \dot x&=F(x,y)=xf(x)-\frac{mxy}{\beta+y},\\ \dot y&=G(x,y)=y\left(\frac{emx}{\beta+y}-d\right),\\ f(x)&=r(1-x/k)(1+\alpha x). \end{aligned}](equations/math-22cf12f0d3ca.svg)
 
@@ -74,7 +76,7 @@ $`c_H\lt 0`$：小振幅衰减；$`c_H\gt 0`$：小振幅增长；$`c_H=0`$：�
 
 特征方程成为 $`\lambda(\lambda-T)=0`$。**以下一维约化要求 $`T\ne0`$**：一个方向有零特征值，另一个方向仍然由非零特征值控制。对应 Kuznetsov 第 5 章的中心流形框架。
 
-### 为什么选取新的局部坐标？
+#### 为什么选取新的局部坐标？
 
 定义
 
@@ -102,7 +104,7 @@ $`c_H\lt 0`$：小振幅衰减；$`c_H\gt 0`$：小振幅增长；$`c_H=0`$：�
 
 所以 $`\Phi_w(0,0)=T`$。
 
-### 在中心流形上配对系数
+#### 在中心流形上配对系数
 
 若重数为 $`\ell=2`$ 或 $`3`$，写成
 
@@ -120,7 +122,7 @@ $`c_H\lt 0`$：小振幅衰减；$`c_H\gt 0`$：小振幅增长；$`c_H=0`$：�
 
 ![\boxed{\dot u=\frac{d\theta p_\ell}{T}u^\ell+O(u^{\ell+1}).}](equations/math-15dee30ffe95.svg)
 
-### 首项怎样决定稳定性？
+#### 首项怎样决定稳定性？
 
 **二重根：** $`p_2=P''(z)/2\ne0`$。约化式首项是 $`a_2u^2`$。当 $`a_2\gt 0`$，足够小的非零 $`u`$ 都向增大的方向移动，一侧靠近零，另一侧离开零；$`a_2\lt 0`$ 时左右相反。只要有一侧离开，就不是 Lyapunov 稳定平衡点。
 
@@ -136,8 +138,14 @@ $`c_H\lt 0`$：小振幅衰减；$`c_H\gt 0`$：小振幅增长；$`c_H=0`$：�
 
 </details>
 
+### 8.2 · 纯虚特征值下的振幅
+
+| Literature We Reviewed · 我们调研的文献 | Application to Our Model · 我们的模型与计算 |
+| --- | --- |
+| [Kuznetsov (1998), Chapter 3: *One-Parameter Bifurcations of Equilibria*](https://doi.org/10.1007/978-0-387-22710-8_3)<br><br>§§3.4–3.5：Hopf 正规形把绕转与振幅变化分开；临界点的非线性稳定性和穿越参数的分岔条件需要分别检查。 | 固定临界参数研究 ρ̇=cHρ³+更高阶项；再加入移动平衡分支的总迹导数，说明非退化 Hopf 所需的额外条件。 |
+
 <details>
-<summary><strong>8.2 纯虚特征值为什么还不能说明“稳定振荡”？</strong></summary>
+<summary><strong>具体数学说明：8.2 纯虚特征值为什么还不能说明“稳定振荡”？</strong></summary>
 
 当 $`T=0,D\gt 0`$，特征值为 $`\pm i\omega`$，其中 $`\omega=\sqrt D\gt 0`$。线性系统中的小扰动绕平衡点转动，没有线性增长或衰减。
 
@@ -159,7 +167,7 @@ $`c_H\lt 0`$：小振幅衰减；$`c_H\gt 0`$：小振幅增长；$`c_H=0`$：�
 
 这个模型是二维系统。出现一对纯虚特征值时，中心空间已经是整个二维平面；这里使用**二维正规形**，并非将状态空间降成一维。振幅方程只提取径向变化。
 
-### 怎样接到 P9？
+#### 怎样接到 P9？
 
 P8 先固定临界参数。若进一步改变参数 $`\lambda`$，需要沿移动平衡点计算
 
@@ -179,10 +187,16 @@ P8 先固定临界参数。若进一步改变参数 $`\lambda`$，需要沿移�
 
 </details>
 
-<details>
-<summary><strong>8.3 对照 Kuznetsov：从原方程到非线性系数</strong></summary>
+### 8.3 · 把文献公式映射为可计算步骤
 
-### 文献与本模型的对应
+| Literature We Reviewed · 我们调研的文献 | Application to Our Model · 我们的模型与计算 |
+| --- | --- |
+| [Kuznetsov (1998), Chapter 5: *Bifurcations of Equilibria and Periodic Orbits in n-Dimensional Dynamical Systems*](https://doi.org/10.1007/978-0-387-22710-8_5)<br><br>§5.4.2 的多线性形式公式由一、二、三阶导数及特征向量构成。使用前必须统一内积、特征向量及振幅约定。 | 定义 A、B、C，解 q、p、h11、h20，再求 G21。保持原始时间，使用报告的 cH=Re(G21)/2，并解释它与第一 Lyapunov 系数的关系。 |
+
+<details>
+<summary><strong>具体数学说明：8.3 对照 Kuznetsov：从原方程到非线性系数</strong></summary>
+
+#### 文献与本模型的对应
 
 我们引用的是 **Y. A. Kuznetsov, *Elements of Applied Bifurcation Theory*, 2nd edition, Springer, 1998**。书中的符号是一般系统的符号，不会直接出现本模型的 $`r,k,\alpha,m,\beta,e,d`$。
 
@@ -195,7 +209,7 @@ P8 先固定临界参数。若进一步改变参数 $`\lambda`$，需要沿移�
 
 章节与页码按 **1998 年第二版**；[Springer 的官方目录](https://link.springer.com/content/pdf/bfm:978-0-387-22710-8/1) 可用于核对。双零三重根的具体回归映射计算见报告自己的证明与 8.5，不能只凭引用中心流形定理就跳过。
 
-### 步骤一：平移到临界平衡点
+#### 步骤一：平移到临界平衡点
 
 设 $`E=(X,Y)`$ 为满足 $`T=0,D\gt 0`$ 的共存点，$`\xi=(x-X,y-Y)^{\mathsf T}`$。将原向量场记为 $`\mathcal F=(F,G)^{\mathsf T}`$，并在 $`E`$ 展开：
 
@@ -209,7 +223,7 @@ P8 先固定临界参数。若进一步改变参数 $`\lambda`$，需要沿移�
 
 注意：因子 $`1/2`$ 和 $`1/6`$ 已经写在 Taylor 展开外面，不要再次放进导数张量。
 
-### 步骤二：固定特征向量的归一化
+#### 步骤二：固定特征向量的归一化
 
 取 $`\omega=\sqrt D`$，解
 
@@ -217,7 +231,7 @@ P8 先固定临界参数。若进一步改变参数 $`\lambda`$，需要沿移�
 
 报告还固定 $`q_1=1`$。由于本模型共存点处 $`A_{12}\ne0`$，临界特征向量的第一分量不会为零，可以这样选择。复内积约定为 $`\langle p,v\rangle=\bar p^{\mathsf T}v`$。
 
-### 步骤三：计算二阶修正，再计算三阶系数
+#### 步骤三：计算二阶修正，再计算三阶系数
 
 定义
 
@@ -229,7 +243,7 @@ P8 先固定临界参数。若进一步改变参数 $`\lambda`$，需要沿移�
 
 这把书中式 (5.62) 的三个张量项分开，便于检查每一步。
 
-### 步骤四：保持原时间与同一振幅约定
+#### 步骤四：保持原时间与同一振幅约定
 
 本页使用
 
@@ -245,8 +259,14 @@ Kuznetsov 式 (5.62) 中的第一 Lyapunov 系数满足
 
 </details>
 
+### 8.4 · 完整代入一个临界算例
+
+| Literature We Reviewed · 我们调研的文献 | Application to Our Model · 我们的模型与计算 |
+| --- | --- |
+| [Group 2, *Report_Group2_v9*](../references/report-v9/Report_Group2_v9.pdf)<br><br>Theorem 3.5(i) 给出 P9 同一个 Hopf 点。将一般公式代入原参数，才能得到本模型的具体数值系数。 | 在 (X,Y)=(1/5,6/25) 列出特征向量、二三阶导数及中间向量，精确算出 cH=−1525/168；附 SymPy 复算。 |
+
 <details>
-<summary><strong>8.4 完整算例：如何算出负的振幅系数</strong></summary>
+<summary><strong>具体数学说明：8.4 完整算例：如何算出负的振幅系数</strong></summary>
 
 取报告 v9 的 Theorem 3.5(i) 参数：
 
@@ -256,7 +276,7 @@ Kuznetsov 式 (5.62) 中的第一 Lyapunov 系数满足
 
 ![A=\begin{pmatrix}1&-1\\12/5&-1\end{pmatrix}, \qquad T=0, \qquad D=\frac75, \qquad \omega=\frac{\sqrt{35}}5.](equations/math-28c392ccb5dc.svg)
 
-### 1. 特征向量
+#### 1. 特征向量
 
 满足 8.3 约定的一个选择是
 
@@ -264,7 +284,7 @@ Kuznetsov 式 (5.62) 中的第一 Lyapunov 系数满足
 
 可以直接验证 $`Aq=i\omega q`$、$`A^{\mathsf T}p=-i\omega p`$ 和 $`\bar p^{\mathsf T}q=1`$。
 
-### 2. 二、三阶导数
+#### 2. 二、三阶导数
 
 以下导数均在 $`E`$ 计算。分成两个小表，避免把七个导数挤在同一行。
 
@@ -284,7 +304,7 @@ Kuznetsov 式 (5.62) 中的第一 Lyapunov 系数满足
 
 张量的其他分量用同样方法从表中组装。
 
-### 3. 二阶修正
+#### 3. 二阶修正
 
 代入矩阵与张量，得到
 
@@ -292,7 +312,7 @@ Kuznetsov 式 (5.62) 中的第一 Lyapunov 系数满足
 
 ![h_{20}=\frac1{21} \begin{pmatrix}110+8i\sqrt{35}\\103-29i\sqrt{35}\end{pmatrix}.](equations/math-821f7a8f166b.svg)
 
-### 4. 三阶系数与结论
+#### 4. 三阶系数与结论
 
 将上面两向量放入 8.3 的三个张量项：
 
@@ -304,7 +324,7 @@ Kuznetsov 式 (5.62) 中的第一 Lyapunov 系数满足
 
 虽然线性特征值为纯虚数，非线性振幅仍然衰减。因此**固定在这一临界参数时，平衡点是局部渐近稳定的弱焦点**。关于穿过临界参数后的周期轨道，另外需要 P9 的横截性检查。
 
-### 复算
+#### 复算
 
 [verify_nonlinear_terms.py](verify_nonlinear_terms.py) 从原始 $`F,G`$ 自动求导，使用精确有理数与根式，验证特征向量、$`h_{11}`$、$`h_{20}`$、$`G_{21}`$ 和 $`c_H`$。装有 SymPy 的 Python 环境中，在本目录运行：
 
@@ -316,12 +336,18 @@ python verify_nonlinear_terms.py
 
 </details>
 
+### 8.5 · 单独处理两个特征值都为零
+
+| Literature We Reviewed · 我们调研的文献 | Application to Our Model · 我们的模型与计算 |
+| --- | --- |
+| [Group 2, *Report_Group2_v9*](../references/report-v9/Report_Group2_v9.pdf)<br><br>Theorem 3.3(ii) 的证明给出本模型的向外扇区和幂零焦点回归论证。这一步需使用实际高阶展开，不能由中心流形名称直接推出。 | 二重根构造向外楔形证明不稳定；三重根验证带散度恒等式，再证明每一圈回归收缩，补上 z=s+β/e 的等号情形。 |
+
 <details>
-<summary><strong>8.5 进阶：两个特征值都为零时，怎样补全证明</strong></summary>
+<summary><strong>具体数学说明：8.5 两个特征值都为零时，怎样补全证明</strong></summary>
 
 本节处理 $`D=T=0`$。因为 $`F_y(E)\ne0`$，Jacobian 是非零的幂零矩阵；两个特征值都为零并不意味着整个 Jacobian 是零矩阵。8.1 中除以 $`T`$ 的公式在这里不能使用。
 
-### A. 二重根：构造向外的扇区
+#### A. 二重根：构造向外的扇区
 
 继续使用 $`u=x-z,w=F(x,y)`$，有
 
@@ -341,7 +367,7 @@ python verify_nonlinear_terms.py
 
 这证明双零二重平衡点也不稳定。结合 8.1，便覆盖“每个二重共存平衡点都不稳定”的全部情况。
 
-### B. 三重根：先写出真正需要的非线性项
+#### B. 三重根：先写出真正需要的非线性项
 
 令
 
@@ -369,7 +395,7 @@ python verify_nonlinear_terms.py
 
 加权次数只是组织 Taylor 项的方法；没有作时间无量纲化。
 
-### C. 一个可检验的辅助恒等式
+#### C. 一个可检验的辅助恒等式
 
 因为 $`B^2/A=1/(1-\zeta)^2\lt 9/4\lt 8`$，下面的四次加权形式严格正定：
 
@@ -391,7 +417,7 @@ python verify_nonlinear_terms.py
 
 **这里没有声称 $`\dot V\lt 0`$。** 使用的是带散度的恒等式，它用来判断一整圈后的回归量。
 
-### D. 从恒等式到回归收缩
+#### D. 从恒等式到回归收缩
 
 写
 
@@ -429,7 +455,7 @@ python verify_nonlinear_terms.py
 
 </details>
 
-## 参考文献与报告对应位置
+### 参考文献与报告对应位置
 
 1. **Kuznetsov, Y. A. (1998).** *Elements of Applied Bifurcation Theory*, 2nd ed., Springer. [官方书目与 DOI](https://doi.org/10.1007/b98848) · [第 3 章](https://doi.org/10.1007/978-0-387-22710-8_3) · [第 5 章](https://doi.org/10.1007/978-0-387-22710-8_5)。本页对照 §§3.4–3.5、5.1.1、5.4 和式 (5.62)。
 2. **Group 2, Report_Group2_v9.** §3.2.3，Theorem 3.3(i)、(ii)、(v)；式 (3.13)、(3.14)、(3.28)、(3.32)、(3.33)；具体 Hopf 算例见 Theorem 3.5(i)。版本号很重要：旧版报告的定理编号不同。
@@ -438,3 +464,5 @@ python verify_nonlinear_terms.py
 [回到 Slide 07](../Detailed%20Explanation%20for%20Slide%2007/) · [继续到 Slide 09](../Detailed%20Explanation%20for%20Slide%2009/)
 
 **公式源码：** [完整 LaTeX](equations/source.json) · [SVG 生成脚本](../scripts/render_equations.mjs)。展开笔记中的大公式使用矢量图显示。
+
+**报告源码：** [Report_Group2_v9.tex](../references/report-v9/Report_Group2_v9.tex) · [材料来源与复算说明](../references/README.md)

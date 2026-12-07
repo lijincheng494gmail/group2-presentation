@@ -1,4 +1,4 @@
-[Back to contents](../README.md) · [中文](README.md) · **English**
+[Back to contents](../README_EN.md) · [中文](README.md) · **English**
 
 [Previous：Slide 03](../Detailed%20Explanation%20for%20Slide%2003/README_EN.md) · [Next：Slide 05](../Detailed%20Explanation%20for%20Slide%2005/README_EN.md)
 
@@ -6,15 +6,21 @@
 
 > A transcritical bifurcation at the invasion threshold
 
-We vary only the consumption rate $`m`$ while keeping all other original model parameters fixed. For the illustrated parameter family, as $`m`$ passes the threshold $`m_c=2`$, the two equilibrium branches meet at $`(k,0)`$ and exchange local stability.
+Fix the other six original parameters and vary consumption m to study the intersection of the prey-only and secondary equilibrium branches near the invasion threshold.
+
+## 01 — Mathematical Questions
+
+- Where is the invasion threshold when consumption m varies?
+- How do the equilibrium branches intersect, and which side has positive predator density?
+- Why does the intersection exchange stability and give a transcritical bifurcation?
+
+## 02 — Main Results
 
 ![Transcritical bifurcation: prey-only and coexistence branches exchange stability](figures/transcritical-branches.svg)
 
 *Figure 4.1: Equilibria computed from the original model with the parameter family in report v9, Section 4.1.1. The horizontal axis is the parameter $`m`$ and the vertical axis is the equilibrium predator density $`Y`$, not time. Solid segments are sinks and dashed segments are saddles. The shaded part $`Y\lt 0`$ is an infeasible mathematical continuation.*
 
----
-
-### 01 · Invasion Threshold
+### Invasion Threshold
 
 The prey-only equilibrium is $`E_1=(k,0)`$. The rare-predator invasion growth rate near that state is
 
@@ -30,7 +36,7 @@ Equivalently,
 
 Since $`ek/\beta\gt 0`$, the invasion growth rate is negative for $`m\lt m_c`$ and positive for $`m\gt m_c`$. This is also an eigenvalue of the Jacobian at $`E_1`$, explaining why the prey-only equilibrium loses local stability.
 
-### 02 · Equilibrium Branches
+### Equilibrium Branches
 
 **Prey-only branch:** $`E_1=(k,0)`$ exists for every $`m\gt 0`$ and has $`Y=0`$.
 
@@ -48,7 +54,7 @@ Because $`f(k)=0`$, at $`m=m_c`$:
 
 Hence the branches meet at $`(X,Y)=(k,0)`$. Implicit differentiation further shows $`X'(m_c)\lt 0`$ and $`Y'(m_c)\gt 0`$, so the other branch crosses from $`Y\lt 0`$ to $`Y\gt 0`$ as $`m`$ increases through the threshold.
 
-### 03 · Exchange of Stability
+### Exchange of Stability
 
 At the prey-only equilibrium, the eigenvalues are
 
@@ -67,14 +73,18 @@ Near the threshold, $`T\lt 0`$, $`P_X\gt 0`$ and $`\beta+Y\gt 0`$, so $`D`$ has 
 
 **Conclusion:** the two local branches intersect at $`m=m_c`$ and exchange stability. This is a **transcritical bifurcation**. The stability classifications apply near the threshold; the equilibrium at $`m=m_c`$ itself is nonhyperbolic.
 
-**Next: Slide 05.** This proves a local crossing near the invasion threshold. To count all feasible coexistence equilibria, we study the entire cubic.
+## 03 — Literature & Mathematical Analysis
 
----
+Each step pairs the work we reviewed with its application to our equations. The calculation beneath that step includes the intermediate reasoning and all assumptions. General references provide methods; the model-specific conclusions are established by the calculations and the linked group report.
 
-## Detailed Mathematical Explanations
+### 4.1 · Locate the critical parameter
+
+| Literature We Reviewed | Application to Our Model |
+| --- | --- |
+| [M. Haque (2011), *A detailed study of the Beddington–DeAngelis predator–prey model*](https://doi.org/10.1016/j.mbs.2011.07.003)<br><br>Section 3.2.2 connects boundary invasion with transcritical bifurcation. Locate the eigenvalue crossing before examining branches and nonlinear terms. | Evaluate J at E₁ and solve λinv=0 for mc=dβ/(ek). The derivative ek/β>0 gives a transverse eigenvalue crossing. |
 
 <details>
-<summary><strong>4.1 Invasion threshold, Jacobian and transversality</strong></summary>
+<summary><strong>Mathematical Details: 4.1 Invasion threshold, Jacobian and transversality</strong></summary>
 
 The original model is
 
@@ -104,8 +114,14 @@ This is a nonzero-slope eigenvalue crossing (transversality). The crossing alone
 
 </details>
 
+### 4.2 · Find the crossing branch
+
+| Literature We Reviewed | Application to Our Model |
+| --- | --- |
+| [G. Teschl (2012), *Ordinary Differential Equations and Dynamical Systems*](https://www.mat.univie.ac.at/~gerald/ftp/book-ode/ode.pdf)<br><br>Section 6.5 discusses parameter-dependent equilibria and the implicit-function principle; the derivative with respect to the solved variable must be nonzero. | Eliminate using P(X;m)=0. At (k,mc), PX=mc+r(1+αk)>0; implicit differentiation gives X′<0 and Y′>0, determining the feasible side. |
+
 <details>
-<summary><strong>4.2 Equilibrium elimination, implicit function theorem and branch direction</strong></summary>
+<summary><strong>Mathematical Details: 4.2 Equilibrium elimination, implicit function theorem and branch direction</strong></summary>
 
 Use $`(X,Y)`$ for equilibrium coordinates, reserving $`(x(t),y(t))`$ for trajectories. For the algebraic branch with nonzero predator coordinate, $`\dot y=0`$ gives
 
@@ -149,8 +165,14 @@ Negative predator density is an algebraic continuation outside the ecologically 
 
 </details>
 
+### 4.3 · Verify the exchange of stability
+
+| Literature We Reviewed | Application to Our Model |
+| --- | --- |
+| [A. Megretski (2003), *Local Behavior at Equilibria*, MIT Lecture 8](https://ocw.mit.edu/courses/6-243j-dynamics-of-nonlinear-systems-fall-2003/resources/lec8_6243_2003/)<br><br>Theorem 8.1 relates negative-real-part spectra to local exponential stability and a positive real part to instability. Check both branches. | The predator eigenvalue of E₁ changes sign. On the other branch, T<0 and PX>0 nearby, so the sign of D follows Y, giving the sink/saddle exchange. |
+
 <details>
-<summary><strong>4.3 Coexistence Jacobian, trace–determinant test and stability exchange</strong></summary>
+<summary><strong>Mathematical Details: 4.3 Coexistence Jacobian, trace–determinant test and stability exchange</strong></summary>
 
 Along the nonzero-predator equilibrium branch $`(X,Y)`$,
 
@@ -191,8 +213,14 @@ Hence the nonzero-predator branch changes from a saddle to a sink while the prey
 
 </details>
 
+### 4.4 · Check the nonlinear terms on a centre manifold
+
+| Literature We Reviewed | Application to Our Model |
+| --- | --- |
+| [A. Megretski (2003), *Local Behavior at Equilibria*, MIT Lecture 8](https://ocw.mit.edu/courses/6-243j-dynamics-of-nonlinear-systems-fall-2003/resources/lec8_6243_2003/)<br><br>Theorem 8.3 reduces the critical dynamics to a centre manifold when the transverse direction is strictly contracting. | Translate u=x−k, v=y, μ=m−mc. In original time, compute v̇=bμv−cv²+higher terms with b,c>0; b/c agrees with the implicit branch slope. |
+
 <details>
-<summary><strong>4.4 Diagram reading and center-manifold normal form</strong></summary>
+<summary><strong>Mathematical Details: 4.4 Diagram reading and center-manifold normal form</strong></summary>
 
 **Reading the diagram.** The horizontal axis is the parameter $`m`$ and the vertical axis is the equilibrium predator coordinate $`Y`$, **not** the time-dependent trajectory $`y(t)`$. The horizontal branch $`Y=0`$ is $`E_1`$; the other branch has local slope $`Y'(m_c)\gt 0`$. Solid segments are sinks, dashed segments are saddles, and $`Y\lt 0`$ is an ecologically infeasible mathematical continuation. The slide's $`m=1.9`$ and $`m=2.1`$ lie on opposite sides of the threshold. The fixed parameters are given below and the curve is computed from the equilibrium polynomial.
 
@@ -246,10 +274,12 @@ At $`\mu=0`$ and sufficiently small $`v\gt 0`$, the leading nonlinear term is $`
 
 ---
 
-**Source correspondence:** *Report_Group2_v9*, Theorem 3.2(iii), its centre-manifold proof, and Section 4.1.1 (Figure 1). The graph uses the original model parameters. [Reproduce Figure 4.1](figures/transcritical-branches.py) with Python, NumPy and Matplotlib; the script writes an SVG beside itself.
+**Source correspondence:** [*Report_Group2_v9*](../references/report-v9/Report_Group2_v9.pdf), Theorem 3.2(iii), its centre-manifold proof, and Section 4.1.1 (Figure 1). The graph uses the original model parameters. [Reproduce Figure 4.1](figures/transcritical-branches.py) with Python, NumPy and Matplotlib; the script writes an SVG beside itself.
 
 ---
 
 [Previous：Slide 03](../Detailed%20Explanation%20for%20Slide%2003/README_EN.md) · [Next：Slide 05](../Detailed%20Explanation%20for%20Slide%2005/README_EN.md)
 
 **Equation source:** [complete LaTeX](equations/source.json) · [SVG renderer](../scripts/render_equations.mjs). The vector formulas remain readable inside expanded notes.
+
+**Report source:** [Report_Group2_v9.tex](../references/report-v9/Report_Group2_v9.tex) · [Source materials and reproduction](../references/README.md)

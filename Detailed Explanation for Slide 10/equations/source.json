@@ -1,0 +1,102 @@
+{
+  "slide": 10,
+  "format": "LaTeX display mathematics; original model variables and time",
+  "equations": [
+    {
+      "file": "math-763dbc6e710c.svg",
+      "latex": "(m_c,\\beta_c)=\\left(\\frac{37}{10},\\frac{27}{200}\\right)=(3.7,0.135),\n\\qquad (X_c,Y_c)=\\left(\\frac3{10},\\frac{21}{50}\\right)=(0.30,0.42)."
+    },
+    {
+      "file": "math-7348daf136ef.svg",
+      "latex": "Y=\\frac{mX}{2}-\\beta,\\qquad\nP(X;m,\\beta)=10X^3-9X^2+(m-1)X-2\\beta=0."
+    },
+    {
+      "file": "math-2b22fd291675.svg",
+      "latex": "P=0,\\qquad P_X=30X^2-18X+m-1=0,\\qquad\nP_{XX}=60X-18=0."
+    },
+    {
+      "file": "math-4b3860e1437d.svg",
+      "latex": "X_c=\\frac3{10},\\qquad\nm_c=1+18X_c-30X_c^2=\\frac{37}{10},"
+    },
+    {
+      "file": "math-388af34ece72.svg",
+      "latex": "\\beta_c=\\frac{10X_c^3-9X_c^2+(m_c-1)X_c}{2}\n=\\frac{27}{200},\n\\qquad Y_c=\\frac{m_cX_c}{2}-\\beta_c=\\frac{21}{50}."
+    },
+    {
+      "file": "math-f309cc70c630.svg",
+      "latex": "s_c=\\frac{2\\beta_c}{m_c}=\\frac{27}{370}<\\frac3{10}<1,\n\\qquad Y_c>0."
+    },
+    {
+      "file": "math-cfe7fea08920.svg",
+      "latex": "P(X;m_c,\\beta_c)=10\\left(X-\\frac3{10}\\right)^3,\n\\qquad P_{XXX}=60\\ne0."
+    },
+    {
+      "file": "math-7c6e1e55d788.svg",
+      "latex": "u=X-\\frac3{10},\\qquad v=m-\\frac{37}{10},\\qquad\nb=\\beta-\\frac{27}{200}."
+    },
+    {
+      "file": "math-0bea5e5a9865.svg",
+      "latex": "P=10u^3+vu+\\left(\\frac{3v}{10}-2b\\right)."
+    },
+    {
+      "file": "math-650ce19fba8a.svg",
+      "latex": "\\frac{\\partial(a_1,a_0)}{\\partial(v,b)}\n=\\begin{pmatrix}1&0\\\\3/10&-2\\end{pmatrix},\n\\qquad \\det=-2\\ne0."
+    },
+    {
+      "file": "math-94373ca3c810.svg",
+      "latex": "\\Delta=-40v^3-2700a_0^2."
+    },
+    {
+      "file": "math-02de7241895d.svg",
+      "latex": "a_0^2< -\\frac{2}{135}v^3"
+    },
+    {
+      "file": "math-47106af6ffc7.svg",
+      "latex": "m(z)=1+18z-30z^2."
+    },
+    {
+      "file": "math-989e4927ec26.svg",
+      "latex": "\\beta(z)=\\frac{z^2(9-20z)}2."
+    },
+    {
+      "file": "math-6748d6a4a375.svg",
+      "latex": "m'(z)=18-60z,\\qquad \\beta'(z)=9z-30z^2,"
+    },
+    {
+      "file": "math-e50f3a6b3abd.svg",
+      "latex": "v=-30u^2,\\qquad a_0=20u^3,"
+    },
+    {
+      "file": "math-4e94892ac469.svg",
+      "latex": "\\begin{aligned}\n\\beta=0.08:&\\quad P=10(X-0.4)^2(X-0.1),\\\\\n\\beta=0.10:&\\quad P=10(X-0.2)^2(X-0.5).\n\\end{aligned}"
+    },
+    {
+      "file": "math-330259c63927.svg",
+      "latex": "J_c=\\begin{pmatrix}9/10&-18/37\\\\14/5&-56/37\\end{pmatrix}."
+    },
+    {
+      "file": "math-45dac6970647.svg",
+      "latex": "T_c=\\frac9{10}-\\frac{56}{37}=-\\frac{227}{370}<0."
+    },
+    {
+      "file": "math-87dc6ab51d41.svg",
+      "latex": "\\dot w=-q(x)P(x),\\qquad q(X_c)=d\\theta,\n\\qquad \\theta=1-\\frac{s_c}{X_c}=\\frac{28}{37}."
+    },
+    {
+      "file": "math-81e129cbdafd.svg",
+      "latex": "0=T_ca_3u^3-d\\theta\\,10u^3,\n\\qquad a_3=\\frac{d\\theta\\,10}{T_c}=-\\frac{5600}{227}."
+    },
+    {
+      "file": "math-473461c1c351.svg",
+      "latex": "\\dot u=-\\frac{5600}{227}u^3+O(u^4)."
+    },
+    {
+      "file": "math-cd30c1adf7b6.svg",
+      "latex": "a_0^2< -\\frac{2}{135}v^3."
+    },
+    {
+      "file": "math-ffc7a9850fc0.svg",
+      "latex": "m'(z)=18-60z,\\qquad \\beta'(z)=9z-30z^2"
+    }
+  ]
+}

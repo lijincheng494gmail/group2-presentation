@@ -1,0 +1,138 @@
+{
+  "slide": 9,
+  "format": "LaTeX display mathematics; original model variables and time",
+  "equations": [
+    {
+      "file": "math-59d0708fbae6.svg",
+      "latex": "m_H=\\frac{24}{5}=4.8,\\qquad E_H=\\left(\\frac15,\\frac6{25}\\right)."
+    },
+    {
+      "file": "math-a3314e24cbe1.svg",
+      "latex": "\\widehat T(m_H)=0,\\quad \\widehat D(m_H)=\\frac75>0,\\quad\n\\widehat T'(m_H)=\\frac{61}{168}>0,\\quad c_H=-\\frac{1525}{168}<0."
+    },
+    {
+      "file": "math-9cdad4ba1a19.svg",
+      "latex": "F(x,y)=x(1-x)(1+10x)-\\frac{mxy}{6/25+y},\\qquad\nG(x,y)=\\frac{mxy}{6/25+y}-2y."
+    },
+    {
+      "file": "math-4c41afeaa784.svg",
+      "latex": "Y=\\frac{mX}{2}-\\frac6{25}."
+    },
+    {
+      "file": "math-2fedaff92476.svg",
+      "latex": "P(X;m)=10X^3-9X^2+(m-1)X-\\frac{12}{25}=0."
+    },
+    {
+      "file": "math-69050e6b4c49.svg",
+      "latex": "P_X=30\\left(X-\\frac3{10}\\right)^2+m-\\frac{37}{10}."
+    },
+    {
+      "file": "math-a9b9839a2a56.svg",
+      "latex": "A=J(E_H)=\\begin{pmatrix}1&-1\\\\12/5&-1\\end{pmatrix}."
+    },
+    {
+      "file": "math-ba0d4228d61e.svg",
+      "latex": "T=0,\\quad D=\\frac75,\\quad\n\\lambda^2+\\frac75=0,\\quad\n\\lambda_{\\pm}=\\pm i\\omega,\\qquad \\omega=\\sqrt{\\frac75}."
+    },
+    {
+      "file": "math-10372cf8a3da.svg",
+      "latex": "T_{\\rm br}(X,m)=X(9-20X)-2+\\frac{24}{25mX}."
+    },
+    {
+      "file": "math-0df14584abcd.svg",
+      "latex": "\\widehat T'(m)=\\partial_mT_{\\rm br}\n+\\partial_XT_{\\rm br}\\,X'(m)."
+    },
+    {
+      "file": "math-4dc6a17e5782.svg",
+      "latex": "X'=-\\frac{P_m}{P_X},\\qquad\nX'(m_H)=-\\frac{1/5}{7/5}=-\\frac17."
+    },
+    {
+      "file": "math-a8b80ef09cf6.svg",
+      "latex": "\\partial_mT_{\\rm br}=-\\frac{24}{25m^2X}=-\\frac5{24},\n\\qquad\n\\partial_XT_{\\rm br}=9-40X-\\frac{24}{25mX^2}=-4."
+    },
+    {
+      "file": "math-6c2e281ff085.svg",
+      "latex": "\\widehat T'(m_H)=-\\frac5{24}+(-4)\\left(-\\frac17\\right)\n=\\frac{61}{168}>0."
+    },
+    {
+      "file": "math-2008ac58d02e.svg",
+      "latex": "m=f(X)+\\frac{12}{25X},\\qquad\nm\\widehat T=\\mathcal S_m(X)\n=\\left(Xf(X)+\\frac{12}{25}\\right)f'(X)-2f(X)."
+    },
+    {
+      "file": "math-807e376d54ea.svg",
+      "latex": "25\\mathcal S_m(X)=(5X-1)\n\\left(1000X^3-1150X^2+175X-58\\right)."
+    },
+    {
+      "file": "math-af41eba69a99.svg",
+      "latex": "\\dot\\xi=A\\xi+\\frac12\\mathcal B(\\xi,\\xi)\n+\\frac16\\mathcal C(\\xi,\\xi,\\xi)+O(\\|\\xi\\|^4)."
+    },
+    {
+      "file": "math-d222e6fe03b9.svg",
+      "latex": "\\mathcal B_j(a,b)=\\sum_{h,l=1}^2\n\\partial_h\\partial_l\\mathcal F_j(E_H)a_hb_l."
+    },
+    {
+      "file": "math-9da084f95230.svg",
+      "latex": "\\begin{aligned}\nF_{xx}&=6,&F_{xy}&=-5,&F_{yy}&=25/6,\\\\\nG_{xy}&=5,&G_{yy}&=-25/6,&G_{xx}&=0.\n\\end{aligned}"
+    },
+    {
+      "file": "math-945a8c81ef3a.svg",
+      "latex": "\\begin{aligned}\nF_{xxx}&=-60,&F_{xyy}&=125/6,&F_{yyy}&=-625/24,\\\\\nG_{xyy}&=-125/6,&G_{yyy}&=625/24.\n\\end{aligned}"
+    },
+    {
+      "file": "math-e73618d6fc1e.svg",
+      "latex": "q=\\begin{pmatrix}1\\\\1-i\\omega\\end{pmatrix},\\qquad\np=\\begin{pmatrix}\\frac12+\\frac{i}{2\\omega}\\\\-\\frac{i}{2\\omega}\\end{pmatrix}."
+    },
+    {
+      "file": "math-3bcb1c102e27.svg",
+      "latex": "\\begin{aligned}\nh_{11}&=-A^{-1}\\mathcal B(q,\\bar q)\n=\\begin{pmatrix}30/7\\\\72/7\\end{pmatrix},\\\\\nh_{20}&=(2i\\omega I-A)^{-1}\\mathcal B(q,q)\n=\\frac1{21}\\begin{pmatrix}110+8i\\sqrt{35}\\\\103-29i\\sqrt{35}\\end{pmatrix}.\n\\end{aligned}"
+    },
+    {
+      "file": "math-729bd7bc99fc.svg",
+      "latex": "\\begin{aligned}\nG_{21}&=\\left\\langle p,\n\\mathcal C(q,q,\\bar q)+2\\mathcal B(q,h_{11})\n+\\mathcal B(\\bar q,h_{20})\\right\\rangle,\\\\\n\\langle p,z\\rangle&=\\bar p^{\\,T}z,\\\\\nG_{21}&=-\\frac{1525}{84}-\\frac{1513\\sqrt{35}}{588}i.\n\\end{aligned}"
+    },
+    {
+      "file": "math-a2d002adf627.svg",
+      "latex": "\\boxed{c_H=\\frac12\\operatorname{Re}G_{21}=-\\frac{1525}{168}.}"
+    },
+    {
+      "file": "math-aeda97e73f2c.svg",
+      "latex": "\\dot\\rho=\\rho\\left\\{\n\\frac{61}{336}\\Delta m-\\frac{1525}{168}\\rho^2\n+O\\!\\left((\\Delta m)^2+|\\Delta m|\\rho^2+\\rho^4\\right)\n\\right\\}."
+    },
+    {
+      "file": "math-cbe8cb49eb65.svg",
+      "latex": "\\rho_*^2=\\frac{\\Delta m}{50}+o(|\\Delta m|)."
+    },
+    {
+      "file": "math-f80c97684dc2.svg",
+      "latex": "2c_H\\rho_*^2<0,"
+    },
+    {
+      "file": "math-76012a22de77.svg",
+      "latex": "T_{\\rm per}\\longrightarrow\\frac{2\\pi}{\\omega}\n=2\\pi\\sqrt{\\frac57}."
+    },
+    {
+      "file": "math-f400ffedb230.svg",
+      "latex": "K_{\\rm eq}(X)=\\frac{8X^2(2X+1)}{16X^2-10X+3},\\qquad Y=6X-1."
+    },
+    {
+      "file": "math-057c2f2e437c.svg",
+      "latex": "T_{\\rm br}(X,K_{\\rm eq}(X))\n=-\\frac{(2X-1)(32X^2-18X-5)}{6X(2X+1)}."
+    },
+    {
+      "file": "math-ae4a94ec5465.svg",
+      "latex": "k_1=2,\\qquad k_2=\\frac{367+23\\sqrt{241}}{288}\\approx2.51408."
+    },
+    {
+      "file": "math-3ad058f19372.svg",
+      "latex": "\\bigl(D(k_1),\\widehat T'(k_1),c_H(k_1)\\bigr)\n=\\left(\\frac89,\\frac12,-\\frac{22}{9}\\right),"
+    },
+    {
+      "file": "math-a3c80d229f58.svg",
+      "latex": "\\begin{aligned}\nD(k_2)&=\\frac{-2657+183\\sqrt{241}}{450}>0,\\\\\n\\widehat T'(k_2)&=\\frac{-489712+31328\\sqrt{241}}{1975}<0,\\\\\nc_H(k_2)&=\\frac{-2092524+134156\\sqrt{241}}{17775}<0.\n\\end{aligned}"
+    },
+    {
+      "file": "math-2bdadfcb900d.svg",
+      "latex": "2c_H\\rho_*^2<0."
+    }
+  ]
+}

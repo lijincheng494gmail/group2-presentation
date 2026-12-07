@@ -1,0 +1,8 @@
+﻿Parameter,Biological meaning,Dimension
+r,Per capita prey growth at zero density,T^-1
+k,Predator-free prey carrying capacity,X
+α,Strength of the multiplicative Allee effect,X^-1
+m,Maximum rate of prey removal per prey,T^-1
+β,Predator density at half-maximal prey removal per prey,Y
+e,Conversion of prey consumed into predator production,Y/X
+d,Per capita predator mortality,T^-1

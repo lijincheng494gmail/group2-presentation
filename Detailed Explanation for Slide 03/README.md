@@ -6,11 +6,17 @@
 
 > One threshold for predator invasion and permanence
 
-本页从边界平衡点出发，先计算稀少捕食者的入侵增长率，再区分 **局部入侵判定** 与 **全局灭绝／一致持续生存结论**。以下为 PPT 的直接数学解释；所有原有推导与图表保存在页面下方的四组可展开说明中。
+从边界平衡点和入侵增长率出发，得到捕食者灭绝与两种群一致持续生存的完整条件。
 
----
+## 01 — Mathematical Questions（数学问题）
 
-### 01 · Boundary Equilibria（边界平衡点）
+- 模型在种群灭绝边界上有哪些平衡点，各自表示什么？
+- 少量捕食者进入猎物独存系统后，什么时候能够增长？
+- 这个局部入侵条件，如何进一步给出所有正初始状态的灭绝或持续生存结论？
+
+## 02 — Main Results（核心结果）
+
+### Boundary Equilibria（边界平衡点）
 
 猎物–捕食者模型在非负状态空间有两个边界平衡点：
 
@@ -30,7 +36,7 @@
 
 这说明 $`E_1`$ 在猎物轴上吸引所有正的猎物初值；其在完整二维系统中的稳定性还取决于捕食者方向。
 
-### 02 · Predator Invasion Threshold（捕食者入侵阈值）
+### Predator Invasion Threshold（捕食者入侵阈值）
 
 对 $`y\gt 0`$，捕食者的人均净增长率为
 
@@ -50,7 +56,7 @@
 
 **关键区别：** 入侵增长率描述 $`E_1`$ 附近的**局部**行为；要推出从所有可行正初值出发的长期结论，还需要全局证明。
 
-### 03 · Extinction vs Permanence（灭绝与持续生存）
+### Extinction vs Permanence（灭绝与持续生存）
 
 **Extinction（灭绝）。** 若 $`emk\le d\beta`$，对任意 $`x_0\gt 0`$、$`y_0\ge0`$，都有
 
@@ -76,22 +82,22 @@
 
 对于 $`emk\gt d\beta`$，先用加权总量 $`W=ex+y`$ 建立统一最终上界，再通过低密度恢复与边界排斥性构造统一正下界。**$`\lambda_{\mathrm{inv}}\gt 0`$ 本身不能代替整个持续生存证明。**
 
-**接到 Slide 04：** 这个阈值划分了两类长期结果。接下来改变 $`m`$，看平衡点分支怎样在阈值处相交并交换稳定性。
+## 03 — Literature & Mathematical Analysis（文献与数学分析）
 
----
+每一步把调研文献与本模型的操作放在同一行。下方的具体数学说明保留中间推导与适用条件；文献提供方法，本模型的结论由对应计算和所链接的小组报告支撑。
 
-## Detailed Mathematical Explanations（具体数学说明）
+### 3.1 · 边界平衡点与轴上动力学
 
-下面保留原版 **3.1–3.4 的全部数学内容**，包括基础概念、完整推导、显式上下界、原有公式 SVG、数值示例和报告对应位置。默认折叠，按 QA 的追问深度打开。
+| Literature We Reviewed · 我们调研的文献 | Application to Our Model · 我们的模型与计算 |
+| --- | --- |
+| [M. Haque (2011), *A detailed study of the Beddington–DeAngelis predator–prey model*](https://doi.org/10.1016/j.mbs.2011.07.003)<br><br>§§3.1.1、3.2.1 先求边界平衡点，再代入 Jacobian。本文提供同类种群模型的分析顺序。 | 令 x=0 或 y=0，求得 E₀=(0,0)、E₁=(k,0)。在 E₀ 代入得特征值 r、−d；在 y=0 上用增长率符号证明 x(t)→k。 |
 
 <details>
-<summary><strong>3.1 边界平衡点（Boundary Equilibria）</strong> · 点击查看完整推导、SVG 公式与数值图</summary>
-
-## 3.1 边界平衡点（Boundary Equilibria）
+<summary><strong>具体数学说明：3.1 边界平衡点（Boundary Equilibria）</strong></summary>
 
 > E₀ = (0,0) is a saddle. In the absence of predators, a positive prey population approaches E₁ = (k,0).
 
-### 3.1.1 边界平衡点的求解（Boundary Equilibria）
+#### 3.1.1 边界平衡点的求解（Boundary Equilibria）
 
 对于本模型，
 
@@ -149,7 +155,7 @@
 
 </details>
 
-### 3.1.2 原点 E₀ 的鞍点性质（Saddle Point）
+#### 3.1.2 原点 E₀ 的鞍点性质（Saddle Point）
 
 **Slide 03 的结论：E₀ = (0,0) 是一个鞍点。**
 
@@ -283,7 +289,7 @@
 
 </details>
 
-### 3.1.3 猎物独存状态的收敛性（Prey-only Dynamics）
+#### 3.1.3 猎物独存状态的收敛性（Prey-only Dynamics）
 
 **Slide 03 的结论：无捕食者时，任意正初始猎物种群趋于 E₁ = (k,0)。**
 
@@ -356,7 +362,7 @@
 
 </details>
 
-### 3.1.4 边界稳定性与完整系统稳定性（Boundary and Full-system Stability）
+#### 3.1.4 边界稳定性与完整系统稳定性（Boundary and Full-system Stability）
 
 对于任意正的猎物初始密度和零捕食者初始密度，已有：
 
@@ -368,7 +374,7 @@
 
 然而，沿不变边界的稳定性不能直接推出完整二维系统的稳定性。后者还取决于系统对捕食者方向扰动的响应。
 
-### 3.1 数学结论总结
+#### 3.1 数学结论总结
 
 | Slide 03 中的结论 | 数学依据 |
 | --- | --- |
@@ -379,16 +385,20 @@
 
 </details>
 
-<details>
-<summary><strong>3.2 捕食者入侵阈值（Predator Invasion Threshold）</strong> · 点击查看完整推导、SVG 公式与数值图</summary>
+### 3.2 · 稀少捕食者的入侵阈值
 
-## 3.2 捕食者入侵阈值（Predator Invasion Threshold）
+| Literature We Reviewed · 我们调研的文献 | Application to Our Model · 我们的模型与计算 |
+| --- | --- |
+| [M. Haque (2011), *A detailed study of the Beddington–DeAngelis predator–prey model*](https://doi.org/10.1016/j.mbs.2011.07.003)<br><br>§3.2.2 在猎物独存平衡点考察捕食者方向的特征值。该论文的摄食分母与本模型不同，阈值需由本方程重新计算。 | 把 (x,y)→(k,0⁺) 代入人均净增长率，得到 λinv=emk/β−d，再与 J(E₁) 的特征值核对；等号留给非线性判断。 |
+
+<details>
+<summary><strong>具体数学说明：3.2 捕食者入侵阈值（Predator Invasion Threshold）</strong></summary>
 
 **Slide 03 的数学结论：** Net growth per rare predator at E₁.
 
 稀少捕食者在猎物独存平衡点 E₁ = (k,0) 附近的人均净增长率趋于 emk/β − d。该量的符号决定捕食者在边界平衡点附近的入侵能力。
 
-### 3.2.1 捕食者人均净增长率（Net Per-capita Growth Rate）
+#### 3.2.1 捕食者人均净增长率（Net Per-capita Growth Rate）
 
 对于本模型，捕食者的总净增长率由捕食带来的增长减去自然死亡构成。提取公因子 y，再对严格正的捕食者密度除以 y，定义人均净增长函数 g(x,y)：
 
@@ -422,7 +432,7 @@
 
 </details>
 
-### 3.2.2 入侵增长率的推导（Derivation of the Invasion Growth Rate）
+#### 3.2.2 入侵增长率的推导（Derivation of the Invasion Growth Rate）
 
 由 Section 3.1，猎物轴上的任意正初始状态趋于 E₁ = (k,0)。在该平衡点附近引入少量捕食者，考察 x → k、y → 0⁺ 时的人均净增长率。
 
@@ -447,7 +457,7 @@
 
 </details>
 
-### 3.2.3 入侵阈值的数学判定（Mathematical Classification）
+#### 3.2.3 入侵阈值的数学判定（Mathematical Classification）
 
 由于 β 为正，λ_inv 的符号完全由 emk − dβ 决定。
 
@@ -486,7 +496,7 @@ r 与 α 没有直接出现在 λ_inv 中，因为边界状态下猎物已处于
 
 </details>
 
-### 3.2.4 入侵增长率与 Jacobian 的关系（Connection with the Jacobian）
+#### 3.2.4 入侵增长率与 Jacobian 的关系（Connection with the Jacobian）
 
 根据 Section 3.1，本模型的 Jacobian 为：
 
@@ -523,7 +533,7 @@ r 与 α 没有直接出现在 λ_inv 中，因为边界状态下猎物已处于
 
 </details>
 
-### 3.2.5 数值示例（Numerical Illustration）
+#### 3.2.5 数值示例（Numerical Illustration）
 
 固定 e = 0.4、m = 2、k = 10、β = 4，改变 d：
 
@@ -543,7 +553,7 @@ r 与 α 没有直接出现在 λ_inv 中，因为边界状态下猎物已处于
 
 以上数值来自局部线性化方程的解析解，而不是完整非线性系统的长期积分。
 
-### 3.2.6 局部入侵与全局长期行为（Local Invasion and Global Dynamics）
+#### 3.2.6 局部入侵与全局长期行为（Local Invasion and Global Dynamics）
 
 | 数学性质 | 研究范围 |
 | --- | --- |
@@ -554,18 +564,22 @@ r 与 α 没有直接出现在 λ_inv 中，因为边界状态下猎物已处于
 
 当 emk = dβ 时，λ_inv = 0。此时一阶线性化不足以确定非线性系统的长期行为。灭绝与持续生存是全局结论，需要各自的数学证明。
 
-### 3.2 数学结论总结
+#### 3.2 数学结论总结
 
 ![入侵增长率等于 E₁ 的第二个特征值](equations/eq-038.svg)
 
-报告对应位置：Report Group 2 v9，Theorem 3.2(i)–(ii)，原始 LaTeX 第 260–288 行。Slide 03 引用的相关入侵分析：M. Haque (2011), *A detailed study of the Beddington–DeAngelis predator–prey model*, Mathematical Biosciences 234, 1–16. [DOI](https://doi.org/10.1016/j.mbs.2011.07.003)。
+报告对应位置：Report Group 2 v9，Theorem 3.2(i)–(ii)，[原始 LaTeX](../references/report-v9/Report_Group2_v9.tex) 中的 `thm:boundary-dynamics`。Slide 03 引用的相关入侵分析：M. Haque (2011), *A detailed study of the Beddington–DeAngelis predator–prey model*, Mathematical Biosciences 234, 1–16. [DOI](https://doi.org/10.1016/j.mbs.2011.07.003)。
 
 </details>
 
-<details>
-<summary><strong>3.3 全局灭绝证明（Extinction）</strong> · 点击查看完整推导、SVG 公式与数值图</summary>
+### 3.3 · 从局部阈值到全局灭绝
 
-## 3.3 灭绝（Extinction）
+| Literature We Reviewed · 我们调研的文献 | Application to Our Model · 我们的模型与计算 |
+| --- | --- |
+| [G. Teschl (2012), *Ordinary Differential Equations and Dynamical Systems*](https://www.mat.univie.ac.at/~gerald/ftp/book-ode/ode.pdf)<br><br>§6.6，Theorems 6.14–6.15：构造 Lyapunov 函数，检查沿轨迹的变化及紧致不变集合，再确定极限集。 | 取 V=x−k−k ln(x/k)+y/e。逐项求导后，在 emk≤dβ 时，导数只在 E₁ 为零；紧致下水平集给出所有 x₀>0、y₀≥0 的收敛。 |
+
+<details>
+<summary><strong>具体数学说明：3.3 全局灭绝证明（Extinction）</strong></summary>
 
 **Slide 03 的数学结论：**
 
@@ -575,7 +589,7 @@ r 与 α 没有直接出现在 λ_inv 中，因为边界状态下猎物已处于
 
 ![灭绝条件下收敛至 E₁](equations/eq-042.svg)
 
-### 3.3.1 灭绝的数学含义（Mathematical Meaning of Extinction）
+#### 3.3.1 灭绝的数学含义（Mathematical Meaning of Extinction）
 
 捕食者灭绝表示 y(t) → 0，而猎物恢复到环境容量表示 x(t) → k。需要证明的是所有上述可行初始状态的收敛，而不是仅证明 E₁ 附近的局部稳定性。
 
@@ -596,7 +610,7 @@ r 与 α 没有直接出现在 λ_inv 中，因为边界状态下猎物已处于
 
 </details>
 
-### 3.3.2 Lyapunov 函数的构造（Lyapunov Function）
+#### 3.3.2 Lyapunov 函数的构造（Lyapunov Function）
 
 Report v9 针对目标平衡点 E₁ = (k,0)，在定义域 x > 0、y ≥ 0 上构造以下 Lyapunov 函数：
 
@@ -632,7 +646,7 @@ V(z) = z²/2 非负，只在平衡点取零；其导数在其余状态严格为�
 
 </details>
 
-### 3.3.3 Lyapunov 函数沿轨迹的导数（Derivative along Trajectories）
+#### 3.3.3 Lyapunov 函数沿轨迹的导数（Derivative along Trajectories）
 
 根据多元函数链式法则，V 对时间的导数为两个偏导数分别乘以对应的状态变化率。Vₓ = 1 − k/x，Vᵧ = 1/e。
 
@@ -663,7 +677,7 @@ V(z) = z²/2 非负，只在平衡点取零；其导数在其余状态严格为�
 
 ![Lyapunov 导数的核心恒等式](equations/eq-052.svg)
 
-### 3.3.4 灭绝条件下的严格下降性质（Strict Decrease under the Extinction Condition）
+#### 3.3.4 灭绝条件下的严格下降性质（Strict Decrease under the Extinction Condition）
 
 由 emk ≤ dβ 可知 emk − dβ − dy ≤ −dy。由于 y/[e(β+y)] ≥ 0，乘以上述非负因子保持不等式方向。
 
@@ -675,7 +689,7 @@ V(z) = z²/2 非负，只在平衡点取零；其导数在其余状态严格为�
 
 *使用完整非线性 ODE 的 RK4 数值轨迹计算 V，固定初始状态 (14,4)，其余参数同 3.3.1，比较 d=2.5 与 d=2。*
 
-### 3.3.5 全局收敛性的证明（Proof of Global Convergence）
+#### 3.3.5 全局收敛性的证明（Proof of Global Convergence）
 
 对任意初始状态 (x₀,y₀)，取 C=V(x₀,y₀)。由正性及 V 的非增性，未来轨迹留在初始下水平集（Sublevel Set）内。严格正的 x 由乘法型方程保证；y=0 不变、正的 y 在有限时间内保持正性。
 
@@ -711,7 +725,7 @@ E₁ 本身是不变集，因此上述结论证明全局吸引性。V 在 E₁ �
 
 </details>
 
-### 3.3.6 临界条件下的灭绝（Extinction at the Critical Threshold）
+#### 3.3.6 临界条件下的灭绝（Extinction at the Critical Threshold）
 
 当 emk=dβ 时，λ_inv=0，E₁ 有一个负特征值及一个零特征值，属于非双曲平衡点。一阶线性化本身无法判断其稳定性。但是在此条件下，核心恒等式中的 emk−dβ 恰好为零，因此式 3.3.4 的导数上界成为精确等式。
 
@@ -746,7 +760,7 @@ E₁ 本身是不变集，因此上述结论证明全局吸引性。V 在 E₁ �
 
 </details>
 
-### 3.3.7 灭绝平衡点的吸引域（Basin of Attraction）
+#### 3.3.7 灭绝平衡点的吸引域（Basin of Attraction）
 
 当 emk≤dβ 时，所有初始存在猎物的可行状态趋于 E₁；在捕食者轴 x=0 上，纯死亡方程使 y(t)→0。
 
@@ -761,20 +775,24 @@ E₁ 本身是不变集，因此上述结论证明全局吸引性。V 在 E₁ �
 
 因此，E₁ 的吸引域为 (0,∞) × [0,∞)，E₀ 的吸引域为 {0} × [0,∞)，均相对于非负状态空间。
 
-### 3.3 数学结论总结
+#### 3.3 数学结论总结
 
 ![灭绝证明的数学逻辑](figures/s33-proof-summary-zh.svg)
 
 ![灭绝与猎物恢复结论](equations/eq-042.svg)
 
-报告对应位置：Report Group 2 v9，Theorem 3.2(ii)，Basin and persistence，原始 LaTeX 第 290–298 行。这里的函数构造动机、额外中间步骤、图像和数值示例为补充数学说明；未展开该定理第 (iv) 部分的临界衰减速率证明。
+报告对应位置：Report Group 2 v9，Theorem 3.2(ii)，Basin and persistence，[原始 LaTeX](../references/report-v9/Report_Group2_v9.tex) 的 `fnd:extinctionV` 及其后证明。这里的函数构造动机、额外中间步骤、图像和数值示例为补充数学说明。
 
 </details>
 
-<details>
-<summary><strong>3.4 一致持续生存证明（Permanence）</strong> · 点击查看完整推导、SVG 公式与数值图</summary>
+### 3.4 · 从有界性到一致持续生存
 
-## 3.4 持续生存性（Permanence）
+| Literature We Reviewed · 我们调研的文献 | Application to Our Model · 我们的模型与计算 |
+| --- | --- |
+| [M. Haque (2011), *A detailed study of the Beddington–DeAngelis predator–prey model*](https://doi.org/10.1016/j.mbs.2011.07.003)<br><br>§3.1.2 讨论有界性与持续生存，并采用平均 Lyapunov 方法。我们的报告采用可逐步估计的低密度恢复证明。 | 用 W=ex+y 控制统一最终上界；先构造猎物正下界，再控制捕食者恢复前的最长损失时间，得到不依赖初值的 εx、εy。 |
+
+<details>
+<summary><strong>具体数学说明：3.4 一致持续生存证明（Permanence）</strong></summary>
 
 **Slide 03 的数学结论：**
 
@@ -786,7 +804,7 @@ E₁ 本身是不变集，因此上述结论证明全局吸引性。V 在 E₁ �
 
 所有界限在选择模型参数之后统一固定，再针对每一个严格正的初始状态选择充分大的时间。这称为一致持续生存性（Uniform Permanence）。
 
-### 3.4.1 持续生存性的数学含义（Mathematical Meaning of Permanence）
+#### 3.4.1 持续生存性的数学含义（Mathematical Meaning of Permanence）
 
 持续生存性意味着两个种群不仅在有限时间内保持正值，而且在长期演化过程中远离灭绝边界与无穷远。
 
@@ -817,7 +835,7 @@ E₁ 本身是不变集，因此上述结论证明全局吸引性。V 在 E₁ �
 
 </details>
 
-### 3.4.2 入侵条件与临界猎物密度（Invasion Condition and Critical Prey Density）
+#### 3.4.2 入侵条件与临界猎物密度（Invasion Condition and Critical Prey Density）
 
 根据 Report v9，定义临界捕食强度 m_c 与临界猎物密度 s。三个入侵条件完全等价：
 
@@ -840,7 +858,7 @@ s 的数学意义是：当捕食者密度趋于零，猎物密度为 s 时，捕
 
 a、b 是证明中的辅助常数，不是新平衡点或分岔点。
 
-### 3.4.3 正性与统一上界（Positivity and Uniform Upper Bounds）
+#### 3.4.3 正性与统一上界（Positivity and Uniform Upper Bounds）
 
 **Step 1 — 正性（Positivity）。** 原方程的两个右端分别含有因子 x 与 y。对于严格正初始状态，在最大存在区间内，利用对数导数得到如下积分表达式：
 
@@ -875,7 +893,7 @@ a、b 是证明中的辅助常数，不是新平衡点或分岔点。
 
 有限时间的上界排除了有限时间发散。结合非负象限的不变性和向量场的光滑性，可将解延拓至所有 t≥0。至此已经证明正性、全局存在性以及统一最终有界性，但尚需证明两个严格正的下界。
 
-### 3.4.4 猎物的统一正下界（Uniform Positive Lower Bound for Prey）
+#### 3.4.4 猎物的统一正下界（Uniform Positive Lower Bound for Prey）
 
 **Step 1 — 猎物过少时捕食者衰减。** 固定 a=s/2。当 0<x≤a 时，利用 β+y≥β，并代入 s=dβ/(em)，得捕食者人均净增长率不超过 −d/2。
 
@@ -916,7 +934,7 @@ Excursion Argument 将轨迹按照进入与离开低密度集合的时间划分�
 
 </details>
 
-### 3.4.5 捕食者的统一正下界（Uniform Positive Lower Bound for Predators）
+#### 3.4.5 捕食者的统一正下界（Uniform Positive Lower Bound for Predators）
 
 已经建立长期猎物下界 x(t)≥ε_x。为了建立捕食者的下界，需要证明：当捕食者数量很少时，猎物能够在统一有界的时间内充分恢复，从而使捕食者重新获得增长能力。
 
@@ -970,7 +988,7 @@ Excursion Argument 将轨迹按照进入与离开低密度集合的时间划分�
 
 </details>
 
-### 3.4.6 一致持续生存性的完整证明（Proof of Uniform Permanence）
+#### 3.4.6 一致持续生存性的完整证明（Proof of Uniform Permanence）
 
 由 3.4.3 得到 M_x=M_W/e、M_y=M_W；由 3.4.4 得到 ε_x=a exp(−C_x)>0；由 3.4.5 得到 ε_y=η exp(−dT_b)>0。所有四个界限均由参数及固定辅助常数决定，不依赖初始状态。选取足够晚的时间 T(x₀,y₀)，使各项估计同时成立：
 
@@ -995,7 +1013,7 @@ Excursion Argument 将轨迹按照进入与离开低密度集合的时间划分�
 
 </details>
 
-### 3.4.7 数值示例（Numerical Illustration）
+#### 3.4.7 数值示例（Numerical Illustration）
 
 固定模型参数 r=1、k=10、α=0.4、m=2、β=4、e=0.4、d=1.5。
 
@@ -1050,7 +1068,7 @@ Excursion Argument 将轨迹按照进入与离开低密度集合的时间划分�
 
 </details>
 
-### 3.4.8 持续生存条件下的边界行为（Boundary Dynamics under Permanence）
+#### 3.4.8 持续生存条件下的边界行为（Boundary Dynamics under Permanence）
 
 一致持续生存性只针对严格正初始状态。两条坐标轴均为不变边界，初始不存在的种群不会自行产生。当 emk>dβ 时，非负状态空间的长期行为如下：
 
@@ -1067,7 +1085,7 @@ Excursion Argument 将轨迹按照进入与离开低密度集合的时间划分�
 
 ![两种入侵条件下 E₁ 的吸引域](equations/eq-078.svg)
 
-### 3.4 数学结论总结
+#### 3.4 数学结论总结
 
 ![一致持续生存性的完整证明结构](figures/s34-proof-summary-zh.svg)
 
@@ -1075,12 +1093,19 @@ Excursion Argument 将轨迹按照进入与离开低密度集合的时间划分�
 
 ![一致持续生存的充要阈值](equations/eq-079.svg)
 
-报告对应位置：Report Group 2 v9，Theorem 3.2(ii)，Basin and persistence，原始 LaTeX 第 288–290 行。上述显式常数、低密度区间估计的中间推导和数值示例是对报告原有证明路线的补充展开。
+报告对应位置：Report Group 2 v9，Theorem 3.2(ii)，Basin and persistence，[原始 LaTeX](../references/report-v9/Report_Group2_v9.tex) 的 `thm:boundary-dynamics` 证明。上述显式常数、低密度区间估计的中间推导和数值示例是对报告原有证明路线的补充展开。
 
 </details>
+
+### 报告与可复算来源
+
+边界结论与两个全局证明对应 [Group 2, *Report_Group2_v9*](../references/report-v9/Report_Group2_v9.pdf) 中的 Proposition 3.1 与 Theorem 3.2(i)–(ii)。
+
 
 ---
 
 [上一页：Slide 02](../Detailed%20Explanation%20for%20Slide%2002/README.md) · [下一页：Slide 04](../Detailed%20Explanation%20for%20Slide%2004/README.md)
 
 **公式源码：** [完整 LaTeX](equations/source.json) · [SVG 生成脚本](../scripts/render_equations.mjs)。展开笔记中的大公式使用矢量图显示。
+
+**报告源码：** [Report_Group2_v9.tex](../references/report-v9/Report_Group2_v9.tex) · [材料来源与复算说明](../references/README.md)

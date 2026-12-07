@@ -1,0 +1,63 @@
+{
+  "method": "Fourth-order Runge–Kutta integration in the angular coordinate, with elapsed time measured in the original model units.",
+  "quantity": "Return radius and prey speed at the next crossing in the same direction. Section 3.2 gives the local stability proof for the triple root.",
+  "cases": [
+    {
+      "coarse": {
+        "initial_radius": 0.01,
+        "steps": 4096,
+        "return_radius": 0.009474894363870993,
+        "radius_ratio": 0.9474894363870994,
+        "velocity_ratio": 0.8977362320651432,
+        "original_time_one_turn": 990.6033719214917
+      },
+      "fine": {
+        "initial_radius": 0.01,
+        "steps": 8192,
+        "return_radius": 0.009474894363871025,
+        "radius_ratio": 0.9474894363871025,
+        "velocity_ratio": 0.8977362320651491,
+        "original_time_one_turn": 990.603371921415
+      },
+      "radius_ratio_refinement_difference": 3.1086244689504383e-15
+    },
+    {
+      "coarse": {
+        "initial_radius": 0.005,
+        "steps": 4096,
+        "return_radius": 0.004865287684190475,
+        "radius_ratio": 0.973057536838095,
+        "velocity_ratio": 0.9468409699974207,
+        "original_time_one_turn": 1953.2181469650388
+      },
+      "fine": {
+        "initial_radius": 0.005,
+        "steps": 8192,
+        "return_radius": 0.004865287684190532,
+        "radius_ratio": 0.9730575368381064,
+        "velocity_ratio": 0.9468409699974427,
+        "original_time_one_turn": 1953.2181469648976
+      },
+      "radius_ratio_refinement_difference": 1.1324274851176597e-14
+    },
+    {
+      "coarse": {
+        "initial_radius": 0.0025,
+        "steps": 4096,
+        "return_radius": 0.002465868913007988,
+        "radius_ratio": 0.9863475652031952,
+        "velocity_ratio": 0.9728815193822714,
+        "original_time_one_turn": 3879.114857921235
+      },
+      "fine": {
+        "initial_radius": 0.0025,
+        "steps": 8192,
+        "return_radius": 0.0024658689130079865,
+        "radius_ratio": 0.9863475652031946,
+        "velocity_ratio": 0.9728815193822701,
+        "original_time_one_turn": 3879.1148579209744
+      },
+      "radius_ratio_refinement_difference": 6.661338147750939e-16
+    }
+  ]
+}

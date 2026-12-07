@@ -1,4 +1,4 @@
-[Back to contents](../README.md) · [中文](README.md) · **English**
+[Back to contents](../README_EN.md) · [中文](README.md) · **English**
 
 [Previous：Slide 02](../Detailed%20Explanation%20for%20Slide%2002/README_EN.md) · [Next：Slide 04](../Detailed%20Explanation%20for%20Slide%2004/README_EN.md)
 
@@ -6,11 +6,17 @@
 
 > One threshold for predator invasion and permanence
 
-This page starts with the boundary equilibria, calculates the invasion growth rate of a rare predator, and distinguishes a **local invasion criterion** from the **global extinction and uniform permanence results**. The main text explains the slide directly. The original complete derivations, equations, and figures remain in four expandable sections below.
+Start from boundary equilibria and the invasion rate, then establish the full conditions for predator extinction and uniform permanence.
 
----
+## 01 — Mathematical Questions
 
-### 01 · Boundary Equilibria
+- Which equilibria lie on the extinction boundary, and what do they represent?
+- When can a rare predator increase in a prey-only population?
+- How do we obtain extinction or uniform permanence for every positive initial state from this local question?
+
+## 02 — Main Results
+
+### Boundary Equilibria
 
 The predator–prey system has two boundary equilibria in the nonnegative state space:
 
@@ -30,7 +36,7 @@ For every $`x(0)\gt 0`$, the derivative is positive on $`0\lt x\lt k`$ and negat
 
 This is convergence along the prey axis. Stability in the full two-dimensional system also depends on the predator direction.
 
-### 02 · Predator Invasion Threshold
+### Predator Invasion Threshold
 
 For $`y\gt 0`$, the net per-capita growth rate of predators is
 
@@ -50,7 +56,7 @@ Since $`\beta\gt 0`$, the sign depends on $`emk-d\beta`$:
 
 **Important distinction:** the invasion eigenvalue is a **local** statement at $`E_1`$. Global conclusions from all feasible positive starting states require additional proofs.
 
-### 03 · Extinction vs Permanence
+### Extinction vs Permanence
 
 **Extinction.** If $`emk\le d\beta`$, every initial state with $`x_0\gt 0`$ and $`y_0\ge0`$ satisfies
 
@@ -76,22 +82,22 @@ When $`emk\le d\beta`$, $`\dot V\lt 0`$ except at $`E_1`$. **The extinction resu
 
 For $`emk\gt d\beta`$, a weighted total $`W=ex+y`$ first gives a common ultimate upper bound. Low-density recovery estimates and boundary repulsion then provide positive lower bounds independent of the initial state. **A positive invasion eigenvalue alone is not a full permanence proof.**
 
-**Next: Slide 04.** The threshold separates two long-term outcomes. We now vary $`m`$ and ask how equilibrium branches meet and exchange stability there.
+## 03 — Literature & Mathematical Analysis
 
----
+Each step pairs the work we reviewed with its application to our equations. The calculation beneath that step includes the intermediate reasoning and all assumptions. General references provide methods; the model-specific conclusions are established by the calculations and the linked group report.
 
-## Detailed Mathematical Explanations
+### 3.1 · Boundary equilibria and axial dynamics
 
-The four sections below retain the **entire original derivations**, including foundational explanations, explicit upper and lower bounds, all equation SVGs, numerical illustrations, and report correspondence. They are collapsed by default for quick Q&A lookup.
+| Literature We Reviewed | Application to Our Model |
+| --- | --- |
+| [M. Haque (2011), *A detailed study of the Beddington–DeAngelis predator–prey model*](https://doi.org/10.1016/j.mbs.2011.07.003)<br><br>Sections 3.1.1 and 3.2.1 first locate boundary equilibria and then evaluate the Jacobian: a workflow for related population models. | Set x=0 or y=0 to obtain E₀=(0,0) and E₁=(k,0). At E₀ the eigenvalues are r and −d; on y=0, the growth-rate signs give x(t)→k. |
 
 <details>
-<summary><strong>3.1 Boundary Equilibria</strong> · Open the complete derivation, SVG equations and numerical figures</summary>
-
-## 3.1 Boundary Equilibria
+<summary><strong>Mathematical Details: 3.1 Boundary Equilibria</strong></summary>
 
 > E₀ = (0,0) is a saddle. In the absence of predators, a positive prey population approaches E₁ = (k,0).
 
-### 3.1.1 Derivation of the Boundary Equilibria
+#### 3.1.1 Derivation of the Boundary Equilibria
 
 For our model,
 
@@ -149,7 +155,7 @@ Boundary equilibria lie on the boundary of the state space; strictly positive co
 
 </details>
 
-### 3.1.2 Saddle Property of the Origin E₀
+#### 3.1.2 Saddle Property of the Origin E₀
 
 **Result on Slide 03: E₀ = (0,0) is a saddle.**
 
@@ -283,7 +289,7 @@ For complex eigenvalues, the real part determines the exponential envelope. Eige
 
 </details>
 
-### 3.1.3 Convergence of the Prey-only State
+#### 3.1.3 Convergence of the Prey-only State
 
 **Result on Slide 03: in the absence of predators, every positive initial prey population approaches E₁ = (k,0).**
 
@@ -356,7 +362,7 @@ This completes the proof.
 
 </details>
 
-### 3.1.4 Boundary Stability and Full-system Stability
+#### 3.1.4 Boundary Stability and Full-system Stability
 
 For every positive initial prey density with zero initial predator density,
 
@@ -368,7 +374,7 @@ This establishes global asymptotic stability of E₁ relative to the positive pr
 
 However, stability along an invariant boundary does not imply stability in the full two-dimensional system. The latter also depends on the response to perturbations in predator density.
 
-### Summary of Section 3.1
+#### Summary of Section 3.1
 
 | Result on Slide 03 | Mathematical basis |
 | --- | --- |
@@ -379,16 +385,20 @@ However, stability along an invariant boundary does not imply stability in the f
 
 </details>
 
-<details>
-<summary><strong>3.2 Predator Invasion Threshold</strong> · Open the complete derivation, SVG equations and numerical figures</summary>
+### 3.2 · The rare-predator invasion threshold
 
-## 3.2 Predator Invasion Threshold
+| Literature We Reviewed | Application to Our Model |
+| --- | --- |
+| [M. Haque (2011), *A detailed study of the Beddington–DeAngelis predator–prey model*](https://doi.org/10.1016/j.mbs.2011.07.003)<br><br>Section 3.2.2 examines the predator-direction eigenvalue at the prey-only equilibrium. Its functional response differs from ours, so the threshold must be recalculated. | Evaluate the per-capita net growth rate as (x,y)→(k,0⁺), giving λinv=emk/β−d, and match it to the spectrum of J(E₁). Equality needs a nonlinear argument. |
+
+<details>
+<summary><strong>Mathematical Details: 3.2 Predator Invasion Threshold</strong></summary>
 
 **Result on Slide 03:** Net growth per rare predator at E₁.
 
 The net per-capita growth rate of rare predators near the prey-only equilibrium E₁ = (k,0) approaches emk/β − d. Its sign determines the local invasion ability of the predator.
 
-### 3.2.1 Net Per-capita Growth Rate
+#### 3.2.1 Net Per-capita Growth Rate
 
 In our model, total net predator growth is feeding gain minus natural mortality. Factor out y and divide by the strictly positive predator density to define the net per-capita growth function g(x,y):
 
@@ -422,7 +432,7 @@ Even when predator density is very low and total growth approaches zero, per-cap
 
 </details>
 
-### 3.2.2 Derivation of the Invasion Growth Rate
+#### 3.2.2 Derivation of the Invasion Growth Rate
 
 By Section 3.1, every positive initial state on the prey axis approaches E₁ = (k,0). Introduce a small predator population near this equilibrium and examine per-capita growth as x → k and y → 0⁺.
 
@@ -447,7 +457,7 @@ For a positive invasion growth rate, total growth is zero at y = 0 but its initi
 
 </details>
 
-### 3.2.3 Mathematical Classification
+#### 3.2.3 Mathematical Classification
 
 Since β is positive, the sign of λ_inv is determined entirely by emk − dβ.
 
@@ -486,7 +496,7 @@ Neither r nor α appears directly in λ_inv because the boundary prey population
 
 </details>
 
-### 3.2.4 Connection with the Jacobian
+#### 3.2.4 Connection with the Jacobian
 
 From Section 3.1, the Jacobian of our model is:
 
@@ -523,7 +533,7 @@ This establishes the direct mathematical connection between λ_inv and rare-pred
 
 </details>
 
-### 3.2.5 Numerical Illustration
+#### 3.2.5 Numerical Illustration
 
 Fix e = 0.4, m = 2, k = 10 and β = 4 while varying d:
 
@@ -543,7 +553,7 @@ Compare three parameter scenarios using the local linearised solution y(t)/y₀ 
 
 These values come from the analytical solution of the local linearisation, not long-time integration of the nonlinear system.
 
-### 3.2.6 Local Invasion and Global Dynamics
+#### 3.2.6 Local Invasion and Global Dynamics
 
 | Mathematical property | Scope |
 | --- | --- |
@@ -554,18 +564,22 @@ These values come from the analytical solution of the local linearisation, not l
 
 When emk = dβ, λ_inv = 0. First-order linearisation alone does not determine the nonlinear long-term behaviour. Extinction and permanence are global results that require their own mathematical proofs.
 
-### Summary of Section 3.2
+#### Summary of Section 3.2
 
 ![The invasion growth rate equals the second eigenvalue at E₁](equations/eq-038.svg)
 
-Report correspondence: Report Group 2 v9, Theorem 3.2(i)–(ii), original LaTeX lines 260–288. Related invasion analysis cited on Slide 03: M. Haque (2011), *A detailed study of the Beddington–DeAngelis predator–prey model*, Mathematical Biosciences 234, 1–16. [DOI](https://doi.org/10.1016/j.mbs.2011.07.003).
+Report correspondence: Report Group 2 v9, Theorem 3.2(i)–(ii), [original LaTeX](../references/report-v9/Report_Group2_v9.tex), label `thm:boundary-dynamics`. Related invasion analysis cited on Slide 03: M. Haque (2011), *A detailed study of the Beddington–DeAngelis predator–prey model*, Mathematical Biosciences 234, 1–16. [DOI](https://doi.org/10.1016/j.mbs.2011.07.003).
 
 </details>
 
-<details>
-<summary><strong>3.3 Global Extinction Proof</strong> · Open the complete derivation, SVG equations and numerical figures</summary>
+### 3.3 · From the local threshold to global extinction
 
-## 3.3 Extinction
+| Literature We Reviewed | Application to Our Model |
+| --- | --- |
+| [G. Teschl (2012), *Ordinary Differential Equations and Dynamical Systems*](https://www.mat.univie.ac.at/~gerald/ftp/book-ode/ode.pdf)<br><br>Section 6.6, Theorems 6.14–6.15: use a Lyapunov function, its change along trajectories and compact invariant sets to identify the limit set. | Take V=x−k−k ln(x/k)+y/e. For emk≤dβ its derivative vanishes only at E₁; compact sublevels give convergence for every x₀>0, y₀≥0. |
+
+<details>
+<summary><strong>Mathematical Details: 3.3 Global Extinction Proof</strong></summary>
 
 **Result on Slide 03:**
 
@@ -575,7 +589,7 @@ Assume all model parameters are positive. When emk ≤ dβ, every initial state 
 
 ![Convergence to E₁ under the extinction condition](equations/eq-042.svg)
 
-### 3.3.1 Mathematical Meaning of Extinction
+#### 3.3.1 Mathematical Meaning of Extinction
 
 Predator extinction means y(t) → 0, while prey recovery means x(t) → k. The result concerns convergence from all stated feasible initial conditions, not merely local stability near E₁.
 
@@ -596,7 +610,7 @@ Strict positivity and asymptotic extinction are therefore compatible.
 
 </details>
 
-### 3.3.2 Construction of the Lyapunov Function
+#### 3.3.2 Construction of the Lyapunov Function
 
 Report v9 constructs the following Lyapunov function for the target equilibrium E₁ = (k,0), on the domain x > 0 and y ≥ 0:
 
@@ -632,7 +646,7 @@ Since H''(x)>0, H is strictly convex; its unique stationary point is x=k, and H(
 
 </details>
 
-### 3.3.3 Derivative along Trajectories
+#### 3.3.3 Derivative along Trajectories
 
 By the multivariable chain rule, the time derivative of V is the sum of its partial derivatives multiplied by the corresponding state derivatives. Vₓ = 1 − k/x and Vᵧ = 1/e.
 
@@ -663,7 +677,7 @@ Combining the two parts gives the central identity in the report:
 
 ![Central identity for the Lyapunov derivative](equations/eq-052.svg)
 
-### 3.3.4 Strict Decrease under the Extinction Condition
+#### 3.3.4 Strict Decrease under the Extinction Condition
 
 The extinction condition emk ≤ dβ implies emk − dβ − dy ≤ −dy. Multiplication by the nonnegative factor y/[e(β+y)] preserves the inequality.
 
@@ -675,7 +689,7 @@ The first term −(r/k)(x−k)²(1+αx) is nonpositive and vanishes only at x=k.
 
 *V is evaluated along RK4 trajectories of the full nonlinear ODE. Initial state (14,4); remaining parameters as in 3.3.1; compare d=2.5 and d=2.*
 
-### 3.3.5 Proof of Global Convergence
+#### 3.3.5 Proof of Global Convergence
 
 For any initial state (x₀,y₀), set C=V(x₀,y₀). Positivity and non-increase of V keep the forward orbit inside the initial sublevel set. The multiplicative ODE preserves positive x; y=0 is invariant and positive y remains positive at finite times.
 
@@ -711,7 +725,7 @@ If an orbit remains in a compact forward-invariant set and the derivative of V i
 
 </details>
 
-### 3.3.6 Extinction at the Critical Threshold
+#### 3.3.6 Extinction at the Critical Threshold
 
 At emk=dβ, λ_inv=0. E₁ has one negative and one zero eigenvalue and is nonhyperbolic. First-order linearisation alone cannot determine its stability. However, emk−dβ is exactly zero in the central Lyapunov identity, so the derivative upper bound in Section 3.3.4 is attained as an equality.
 
@@ -746,7 +760,7 @@ The negative quadratic term drives positive states toward zero; the positive qua
 
 </details>
 
-### 3.3.7 Basin of Attraction
+#### 3.3.7 Basin of Attraction
 
 When emk≤dβ, every feasible state with prey initially present approaches E₁. On the predator axis x=0, the mortality-only equation gives y(t)→0.
 
@@ -761,20 +775,24 @@ When emk≤dβ, every feasible state with prey initially present approaches E₁
 
 Thus the basin of E₁ is (0,∞) × [0,∞), and the basin of E₀ is {0} × [0,∞), relative to the nonnegative state space.
 
-### Summary of Section 3.3
+#### Summary of Section 3.3
 
 ![Mathematical structure of the extinction proof](figures/s33-proof-summary.svg)
 
 ![Extinction and prey recovery result](equations/eq-042.svg)
 
-Report correspondence: Report Group 2 v9, Theorem 3.2(ii), Basin and persistence, original LaTeX lines 290–298. The motivation, intermediate algebra, plots and numerical examples are supplementary mathematical explanations. The critical decay-rate proof in part (iv) is not included.
+Report correspondence: Report Group 2 v9, Theorem 3.2(ii), Basin and persistence, [original LaTeX](../references/report-v9/Report_Group2_v9.tex), label `fnd:extinctionV` and the subsequent proof. The motivation, intermediate algebra, plots and numerical examples are supplementary mathematical explanations.
 
 </details>
 
-<details>
-<summary><strong>3.4 Uniform Permanence Proof</strong> · Open the complete derivation, SVG equations and numerical figures</summary>
+### 3.4 · From boundedness to uniform permanence
 
-## 3.4 Permanence
+| Literature We Reviewed | Application to Our Model |
+| --- | --- |
+| [M. Haque (2011), *A detailed study of the Beddington–DeAngelis predator–prey model*](https://doi.org/10.1016/j.mbs.2011.07.003)<br><br>Section 3.1.2 studies boundedness and permanence using an average Lyapunov method. Our report instead uses explicit low-density recovery estimates. | Use W=ex+y for uniform ultimate upper bounds, obtain a positive prey lower bound, then bound predator losses before recovery to construct εx and εy independent of initial conditions. |
+
+<details>
+<summary><strong>Mathematical Details: 3.4 Uniform Permanence Proof</strong></summary>
 
 **Result on Slide 03:**
 
@@ -786,7 +804,7 @@ When emk > dβ, every strictly positive initial state eventually satisfies posit
 
 All bounds are fixed once the model parameters are specified; a sufficiently large time is then chosen for each strictly positive initial state. This property is called uniform permanence.
 
-### 3.4.1 Mathematical Meaning of Permanence
+#### 3.4.1 Mathematical Meaning of Permanence
 
 Permanence means that both populations remain positive at finite times and eventually stay away from the extinction boundary and infinity.
 
@@ -817,7 +835,7 @@ The third function oscillates indefinitely but always satisfies 1≤z₃(t)≤3.
 
 </details>
 
-### 3.4.2 Invasion Condition and Critical Prey Density
+#### 3.4.2 Invasion Condition and Critical Prey Density
 
 Following Report v9, define the critical consumption parameter m_c and the critical prey density s. The following three invasion conditions are equivalent:
 
@@ -840,7 +858,7 @@ Under s<k, choose the auxiliary prey densities a=s/2 and b=(s+k)/2 for the prey-
 
 The values a and b are auxiliary constants in the proof, not new equilibria or bifurcation points.
 
-### 3.4.3 Positivity and Uniform Upper Bounds
+#### 3.4.3 Positivity and Uniform Upper Bounds
 
 **Step 1 — Positivity.** The original right-hand sides contain factors x and y, respectively. For strictly positive initial states, integration of the logarithmic derivatives on the maximal existence interval yields:
 
@@ -875,7 +893,7 @@ Equivalently, compare with the scalar linear ODE U̇=C_W−dU, U(0)=W(0). The we
 
 The finite-time bound excludes finite-time blow-up. Together with invariance of the quadrant and smoothness of the vector field, it allows continuation to all t≥0. This establishes positivity, global existence and uniform ultimate boundedness; strictly positive lower bounds remain to be proved.
 
-### 3.4.4 Uniform Positive Lower Bound for Prey
+#### 3.4.4 Uniform Positive Lower Bound for Prey
 
 **Step 1 — Predator decline at low prey density.** Fix a=s/2. When 0<x≤a, use β+y≥β and s=dβ/(em) to show that the net per-capita predator growth rate is at most −d/2.
 
@@ -916,7 +934,7 @@ Each sufficiently late entry has the same prey density a and the same predator u
 
 </details>
 
-### 3.4.5 Uniform Positive Lower Bound for Predators
+#### 3.4.5 Uniform Positive Lower Bound for Predators
 
 The long-term prey lower bound x(t)≥ε_x has been established. To bound predators below, show that a low predator density allows prey to recover within a common bounded time, restoring positive predator growth.
 
@@ -970,7 +988,7 @@ The key is that d and T are finite constants independent of the initial state, m
 
 </details>
 
-### 3.4.6 Proof of Uniform Permanence
+#### 3.4.6 Proof of Uniform Permanence
 
 Section 3.4.3 gives M_x=M_W/e and M_y=M_W; Section 3.4.4 gives ε_x=a exp(−C_x)>0; Section 3.4.5 gives ε_y=η exp(−dT_b)>0. All four bounds depend only on parameters and fixed auxiliary constants, not on the initial state. Choose a sufficiently late time T(x₀,y₀) so that every estimate holds simultaneously:
 
@@ -995,7 +1013,7 @@ Permanence allows indefinite oscillation. Common positive lower limits and finit
 
 </details>
 
-### 3.4.7 Numerical Illustration
+#### 3.4.7 Numerical Illustration
 
 Fix r=1, k=10, α=0.4, m=2, β=4, e=0.4 and d=1.5.
 
@@ -1050,7 +1068,7 @@ Thus ε_y≈1.93×10⁻¹² does not mean that actual trajectories reach this va
 
 </details>
 
-### 3.4.8 Boundary Dynamics under Permanence
+#### 3.4.8 Boundary Dynamics under Permanence
 
 Uniform permanence applies only to strictly positive initial states. Both coordinate axes are invariant, so an initially absent population does not appear spontaneously. When emk>dβ, the long-term behaviour in the nonnegative state space is as follows:
 
@@ -1067,7 +1085,7 @@ Interior trajectories have common positive lower bounds and cannot converge to E
 
 ![Basin of E₁ in the two invasion regimes](equations/eq-078.svg)
 
-### Summary of Section 3.4
+#### Summary of Section 3.4
 
 ![Complete proof structure for uniform permanence](figures/s34-proof-summary.svg)
 
@@ -1075,12 +1093,19 @@ For this model with positive parameters, uniform permanence from every strictly 
 
 ![Necessary and sufficient threshold for uniform permanence](equations/eq-079.svg)
 
-Report correspondence: Report Group 2 v9, Theorem 3.2(ii), Basin and persistence, original LaTeX lines 288–290. The explicit constants, intermediate excursion estimates and numerical examples expand the proof route used in the report.
+Report correspondence: Report Group 2 v9, Theorem 3.2(ii), Basin and persistence, the proof of `thm:boundary-dynamics` in the [original LaTeX](../references/report-v9/Report_Group2_v9.tex). The explicit constants, intermediate excursion estimates and numerical examples expand the proof route used in the report.
 
 </details>
+
+### Report and reproducible sources
+
+The boundary result and both global proofs correspond to Proposition 3.1 and Theorem 3.2(i)–(ii) in [Group 2, *Report_Group2_v9*](../references/report-v9/Report_Group2_v9.pdf).
+
 
 ---
 
 [Previous：Slide 02](../Detailed%20Explanation%20for%20Slide%2002/README_EN.md) · [Next：Slide 04](../Detailed%20Explanation%20for%20Slide%2004/README_EN.md)
 
 **Equation source:** [complete LaTeX](equations/source.json) · [SVG renderer](../scripts/render_equations.mjs). The vector formulas remain readable inside expanded notes.
+
+**Report source:** [Report_Group2_v9.tex](../references/report-v9/Report_Group2_v9.tex) · [Source materials and reproduction](../references/README.md)

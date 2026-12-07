@@ -1,0 +1,1228 @@
+% Compile with Tectonic or XeLaTeX.
+\documentclass[12pt,a4paper]{article}
+\usepackage[left=23.5mm,right=23.5mm,top=23mm,bottom=24mm,headheight=16pt]{geometry}
+\usepackage{graphicx}
+\usepackage{amsmath,amssymb,amsthm,booktabs,array,xcolor,longtable}
+\usepackage[unicode,bookmarksnumbered=true,colorlinks=true,linkcolor=black,citecolor=black]{hyperref}
+\hypersetup{
+  pdftitle={Equilibria, oscillations and basin switching in a predator–prey model with weak Allee growth},
+  pdfauthor={Zhe YUAN, Chengwei HU, Enqi FANG, Jincheng LI, Yufei PENG, Zihao WANG},
+  pdfsubject={Predator invasion, enrichment, periodic coexistence and basins of attraction},
+  pdflang={en-GB},
+  bookmarksdepth=4
+}
+\setlength{\parindent}{1em}
+\setlength{\parskip}{3pt}
+\setlength{\emergencystretch}{2em}
+\setlength{\tabcolsep}{5pt}
+\renewcommand{\arraystretch}{1.15}
+\raggedbottom
+\pagestyle{plain}
+\numberwithin{equation}{section}
+\renewcommand{\qedsymbol}{}
+\newtheorem{proposition}{Proposition}[section]
+\newtheorem{theorem}[proposition]{Theorem}
+\newtheorem{lemma}[proposition]{Lemma}
+\newtheorem{remark}[proposition]{Remark}
+\makeatletter
+\newenvironment{inplacefigure}{%
+  \par\medskip\noindent\begin{minipage}{\linewidth}%
+  \def\@captype{figure}\centering
+}{\end{minipage}\par\medskip}
+\newenvironment{inplacetable}{%
+  \par\medskip\noindent\begin{minipage}{\linewidth}%
+  \def\@captype{table}\centering
+}{\end{minipage}\par\medskip}
+\makeatother
+\newcolumntype{L}[1]{>{\raggedright\arraybackslash}p{#1}}
+\DeclareFontShape{OT1}{cmss}{m}{n}{<-> cmss12}{}
+% Use consistent optical shapes for Latin text in XeTeX.
+\DeclareFontShape{TU}{lmr}{m}{n}{<->"[lmroman12-regular]:mapping=tex-text;"}{}
+\DeclareFontShape{TU}{lmr}{bx}{n}{<->"[lmroman12-bold]:mapping=tex-text;"}{}
+\DeclareFontShape{TU}{lmr}{m}{it}{<->"[lmroman12-italic]:mapping=tex-text;"}{}
+\DeclareFontShape{TU}{lmr}{bx}{it}{<->"[lmroman12-bold]:mapping=tex-text;"}{}
+\urlstyle{same}
+\renewcommand{\ttdefault}{\rmdefault}
+\setcounter{tocdepth}{2}
+\makeatletter
+\newcounter{subtopic}[subsubsection]
+\renewcommand{\thesubtopic}{\thesubsubsection.\arabic{subtopic}}
+\providecommand*{\theHsubtopic}{\theHsubsubsection.\arabic{subtopic}}
+\providecommand*{\toclevel@subtopic}{4}
+\newcommand{\subtopic}[1]{%
+  \par\addvspace{2.2ex plus .5ex minus .3ex}%
+  \refstepcounter{subtopic}%
+  \def\@currentlabelname{#1}%
+  \addcontentsline{toc}{subtopic}{\protect\numberline{\thesubtopic}#1}%
+  {\noindent\normalfont\normalsize\bfseries\thesubtopic\quad #1\par}\nobreak\smallskip\@afterheading}
+\newcommand*{\l@subtopic}{\@dottedtocline{4}{7.0em}{4.5em}}
+\makeatother
+% Result parts are linked to their parent theorem in text and in PDF destinations.
+\makeatletter
+\newcommand{\resultroom}{%
+  \par
+  \ifdim\dimexpr\pagegoal-\pagetotal\relax<7\baselineskip
+    \newpage
+  \fi}
+\newcounter{resultpart}
+\renewcommand{\theresultpart}{\theproposition(\roman{resultpart})}
+\providecommand*{\theHresultpart}{}
+\renewcommand*{\theHresultpart}{\theHproposition.\arabic{resultpart}}
+\newenvironment{resultparts}{\begin{list}{\normalfont\bfseries(\roman{resultpart})}{%
+  \usecounter{resultpart}\setlength{\leftmargin}{2.9em}\setlength{\labelwidth}{2.4em}%
+  \setlength{\labelsep}{.5em}\setlength{\itemsep}{.45em}\setlength{\parsep}{.2em}%
+  \@beginparpenalty=10000\relax\setlength{\topsep}{.4em}}}{\end{list}}
+\newcommand{\proofpart}[1]{\par\smallskip\noindent\textbf{#1}\enspace\ignorespaces}
+\makeatother
+
+\renewenvironment{abstract}{\par\noindent{\large\bfseries\abstractname}\par\smallskip\noindent\ignorespaces}{\par}
+% Keep figures in vector form. Each panel links to an enlarged view of its
+% rectangle on this page. The PDF special is supported by both XeTeX engines.
+\newsavebox{\plotbox}
+\newcounter{plotpanel}
+\newdimen\panelwidth
+\newdimen\panelheight
+\newcommand{\panelview}[2]{%
+  \stepcounter{plotpanel}\edef\panelid{plotview\arabic{plotpanel}}%
+  \rlap{\kern#1\panelwidth\raise#2\panelheight\hbox{%
+    \special{pdf:obj @\panelid L @xpos}\special{pdf:obj @\panelid B @ypos}%
+    \special{pdf:ann width \the\panelwidth\space height \the\panelheight\space depth 0pt
+      << /Subtype /Link /H /N /Border [0 0 0]
+         /Dest [ @thispage /FitR @\panelid L @\panelid B @\panelid R @\panelid T ] >>}%
+    \kern\panelwidth\raise\panelheight\hbox{%
+      \special{pdf:obj @\panelid R @xpos}\special{pdf:obj @\panelid T @ypos}}}}}
+\newcommand{\reportfigure}[3]{%
+  \sbox{\plotbox}{\includegraphics[width=\linewidth]{#3}}%
+  \panelwidth=\dimexpr\wd\plotbox/#1\relax
+  \panelheight=\dimexpr\ht\plotbox/#2\relax
+  \makebox[\linewidth][c]{%
+    \panelview{0}{0}\panelview{1}{0}%
+    \ifnum#1=3 \panelview{2}{0}\fi
+    \ifnum#2=2 \panelview{0}{1}\panelview{1}{1}\fi
+    \usebox{\plotbox}}}
+
+\begin{document}
+\begin{center}
+{\Large\bfseries Equilibria, oscillations and basin switching\\[3pt]in a predator--prey model with weak Allee growth\par}
+\medskip
+Zhe~YUAN \qquad Chengwei~HU \qquad Enqi~FANG\\[3pt]
+Jincheng~LI \qquad Yufei~PENG \qquad Zihao~WANG
+\end{center}
+\bigskip
+\begin{abstract}
+\normalsize
+We study a predator--prey model in which prey exhibit a weak Allee effect and predator crowding reduces intake per predator. We determine when predators can invade and how prey carrying capacity and initial densities influence long-term coexistence.
+
+Both species persist uniformly from every strictly positive initial state if and only if a rare predator has positive net growth at prey carrying capacity. Predators die out below this threshold. At equality, predator density and the shortfall of prey density below carrying capacity both decay as the reciprocal of time. Above the threshold, a cubic in prey density determines at most three distinct coexistence equilibria. When there are three simple roots, the middle equilibrium is a saddle and the two outer equilibria can both attract. Two is the sharp upper bound on the number of locally asymptotically stable equilibria.
+
+The same cubic determines the positions of the equilibria and the sign of the Jacobian determinant at each simple root. The trace then distinguishes attraction from repulsion at a simple point of positive determinant whenever the trace is nonzero. At a double root, an ordinary saddle-node and a regular Bogdanov--Takens bifurcation require distinct conditions.
+
+Enrichment can change coexistence in two ways. In one family the unique coexistence equilibrium loses and then recovers local stability at successive Hopf bifurcations. Between them every nonstationary positive trajectory has a periodic orbit as its limit set. A different family exhibits bistability, with both a low- and a high-density coexistence equilibrium attracting nearby trajectories. As carrying capacity increases, their basin boundary moves past a fixed initial state and changes the equilibrium reached. Numerical continuation and phase portraits illustrate both mechanisms. Two model scenarios with the same selected snowshoe hare and lynx growth rates yield steady coexistence in one case and sustained oscillations in the other.
+\end{abstract}
+\clearpage
+\begingroup
+\setlength{\parskip}{0pt}
+\pdfbookmark[1]{Contents}{reportcontents}
+\tableofcontents
+\endgroup
+\clearpage
+
+\section{Introduction}\label{sec:intro}
+Whether a predator can invade is determined by its growth rate when rare. Once both species persist, a different question arises: do their densities approach an equilibrium, or do they oscillate? We study these transitions in a model in which prey growth has a weak Allee effect and predators interfere with feeding. Both the number of coexistence equilibria and their response to enrichment depend on the shape of the prey growth curve.
+
+With logistic prey growth, the per capita rate $r(1-x/k)$ decreases with density. Under a weak Allee effect, prey can still recover from arbitrarily low positive density in the absence of predators, but their per capita growth rate initially rises with density. We take $f(x)=r(1-x/k)(1+\alpha x)$ with $\alpha k>1$. This rate equals $r>0$ at zero, reaches its maximum at $x_p=(k-1/\alpha)/2$, and vanishes at carrying capacity $k$. A{\phantomsection\label{ai:strong-allee}} strong Allee law, for example one proportional to $(1-x/k)(x/A-1)$ with $0<A<k$, has negative per capita growth for $0<x<A$. The additional prey-only equilibrium at $A$ is then an extinction threshold on the predator-free axis. Guin et al.\ discuss the distinction between weak and strong Allee effects in a model with predator interference \cite[Eqs.~(3)--(6)]{guin}.
+
+Handling time limits prey intake per predator in a Holling type II response \cite{holling}. In a ratio-dependent response, intake depends on prey density relative to predator density \cite{haque2009}. Predator density enters the feeding denominator additively in the Beddington--DeAngelis model and through a factor multiplying the prey-handling term in the Crowley--Martin model studied by Guin et al. Here the two densities are $x$ (prey) and $y$ (predators). Per-predator intake is $mx/(\beta+y)$ and total predation is $mxy/(\beta+y)$. At fixed predator density, intake per predator grows linearly with prey density. At fixed prey density it falls as predators become more numerous, even as total removal rises towards $mx$. At $y=\beta$, total removal reaches half this limiting rate. Thus $\beta$ determines both the scale of crowding and the intake $mx/\beta$ available to a rare predator.
+
+One interpretation is a foraging arena in which prey move between vulnerable and protected states. If the vulnerable pool adjusts rapidly, the fraction accessible to each predator can fall as predator density rises \cite{arena}. The feeding law in \eqref{eq:model} also admits direct interference among predators as an explanation for the same decline. In the spatially homogeneous model of Guin et al., setting the prey-handling factor to one and the negative root of the growth law to $-1/\alpha$ recovers our growth and feeding functions after matching coefficients. Results that require strictly positive prey-handling coefficients need separate justification in this limit. Khan et al.\ study a discrete-time foraging-arena model in which the time step is a bifurcation parameter \cite{khan}. Here consumption and carrying capacity can change the stability of the continuous population dynamics.
+
+In Haque's Beddington--DeAngelis system, prey grow logistically and both densities enter the feeding denominator \cite[Eqs.~(2.1)--(2.2), Secs.~3--4]{haque}. In Haque's general system~(2.1), the coexistence equation is cubic in predator density, and numerical examples exhibit a stable equilibrium alongside a stable periodic orbit. In system~(2.2), the coexistence equation is quadratic and has a unique positive solution when predators can invade. In our model, weak Allee growth yields a cubic in prey density. Each feasible root determines one predator density. With three simple roots, a saddle lies between the two outer equilibria in prey density. Both outer equilibria may attract at the same parameter values.
+
+Both species persist uniformly from every strictly positive initial state exactly when $emk/\beta>d$. At equality the linear invasion rate vanishes, but predator density still decays as a positive constant times $1/t$ from every strictly positive initial state. Above{\phantomsection\label{ai:above-threshold}} threshold there are one, two or three distinct coexistence equilibria. Each repeated root corresponds to one position. Across the feasible quadrant, at most two equilibria can be locally asymptotically stable at the same parameters, and examples attain the bound.
+
+A unique coexistence equilibrium that attracts nearby trajectories can still coexist with a periodic orbit. Cantrell and Cosner used a weighted logarithmic Lyapunov function for logistic prey growth and Beddington--DeAngelis feeding \cite[Lemma~3.3]{cantrell}. The weights cancel the mixed terms in the derivative along solutions. With weak Allee growth, the remaining prey term can change sign because $f$ increases at low prey densities. If the equilibrium prey density satisfies $X\ge k-1/\alpha$, the cancellation still gives a decreasing function throughout the interior. Other sufficient conditions exclude periodic orbits where this particular function can increase along a trajectory.
+
+Increasing consumption or carrying capacity can destabilise a feasible coexistence equilibrium through a Hopf bifurcation. At one critical equilibrium the two parameter directions give different crossing speeds but the same frequency and cubic coefficient in the original time variable. In a second family, enrichment first destabilises and then restabilises the unique equilibrium. Between the two crossings, permanence and planar limit-set theory imply that every nonstationary positive trajectory has a periodic orbit as its limit set. We prove uniqueness under separate sufficient conditions and exhibit another parameter family in which a stable equilibrium coexists with at least two isolated cycles.
+
+In the bistable family of Figure~\ref{rest:switch-figure}, the two outer equilibria continue to attract, yet the same initial populations approach the low equilibrium at one fixed carrying capacity and the high equilibrium at another. The separating curve is the stable manifold of the intervening saddle.
+
+
+Section~\ref{sec:model} introduces the model and states the permanence criterion. Section~\ref{sec:equilibria} classifies the equilibria and studies their stability and bifurcations. Section~\ref{sec:numerical} follows these branches and their trajectories, from predator invasion to periodic behaviour and basin switching. Its final example uses published hare and lynx growth rates to compare two long-term outcomes. Section~\ref{sec:discussion} discusses the ecological implications and the scope of the global results.
+
+\section{Model formulation and preliminary results}\label{sec:model}
+\subsection{Model and assumptions}\label{sec:assumptions}
+
+Let $x(t)$ and $y(t)$ denote prey and predator densities in a closed, spatially homogeneous system. Prey consumption contributes to predator production without delay, and predators experience a constant per capita mortality rate. With prey growth $f(x)=r(1-x/k)(1+\alpha x)$, the equations in the original time $t$ are
+
+\begin{equation}\label{eq:model}
+\dot x=F(x,y)=xf(x)-\frac{mxy}{\beta+y},\qquad \dot y=G(x,y)=\frac{emxy}{\beta+y}-dy.
+\end{equation}
+
+For the weak Allee model we assume $r,k,\alpha,m,\beta,e,d>0$ and $\alpha k>1$. The latter inequality gives weak Allee growth: $f(0)=r>0$ and $f'(0)=r(\alpha-1/k)>0$. Write $z_0=(x_0,y_0)=(x(0),y(0))$ for an initial state in $\overline\Omega=[0,\infty)^2$. A strictly positive initial state lies in $\Omega=(0,\infty)^2$. Per-predator intake is $mx/(\beta+y)$, and the predation loss per unit prey density is $my/(\beta+y)$. At $y=\beta$, prey experience half their maximum per capita loss. As $y$ tends to zero, intake per predator is linear in prey density with slope $m/\beta$. Predator crowding enters the model solely through the feeding response.
+
+\begin{inplacetable}
+\caption{Parameters of the original model.}\label{tab:units}
+\medskip
+\begin{tabular}{@{}lll@{}}
+\toprule
+Parameter & Biological meaning & Dimension\\
+\midrule
+$r$ & Per capita prey growth at zero density & $\mathrm T^{-1}$\\
+$k$ & Predator-free prey carrying capacity & $\mathrm X$\\
+$\alpha$ & Strength of the multiplicative Allee effect & $\mathrm X^{-1}$\\
+$m$ & Maximum rate of prey removal per prey & $\mathrm T^{-1}$\\
+$\beta$ & Predator density at half-maximal prey removal per prey & $\mathrm Y$\\
+$e$ & Conversion of prey consumed into predator production & $\mathrm Y/\mathrm X$\\
+$d$ & Per capita predator mortality & $\mathrm T^{-1}$\\
+\bottomrule
+\end{tabular}
+\end{inplacetable}
+
+Here $\mathrm X,\mathrm Y,\mathrm T$ are the units of prey density, predator density and time. The combinations $x/k$, $\alpha x$ and $y/(\beta+y)$ are dimensionless. Both $xf(x)$ and $mxy/(\beta+y)$ have units of prey density per unit time. Multiplication of the predation term by $e$ gives predator density per unit time. All periods use the original time unit, and frequencies are expressed in its reciprocal.
+
+A rare predator can invade the prey-only population $(k,0)$ when its per capita growth rate $emk/\beta-d$ is positive. Let $s$ denote the prey density at which a rare predator has zero net growth, and let $m_c$ denote the consumption rate at which this occurs at prey carrying capacity. Then
+
+\begin{equation}\label{eq:thresholds}
+ s=\frac{d\beta}{em},\qquad
+ emk>d\beta\quad\Longleftrightarrow\quad k>s
+ \quad\Longleftrightarrow\quad m>m_c:=\frac{d\beta}{ek}.
+\end{equation}
+
+\subsection{Positivity, boundedness and permanence}\label{sec:positivity}
+Every nonnegative initial state gives a unique, bounded solution in $\overline\Omega$ for all $t\ge0$. Each coordinate axis is invariant, and strictly positive initial densities remain positive. The system is permanent if and only if $emk>d\beta$. For every strictly positive initial state, both densities then eventually stay between positive lower and upper bounds that depend only on the parameters. At or below the threshold, every strictly positive trajectory tends to $(k,0)$ (Theorem~\ref{fnd:extinction}).
+
+\section{Mathematical analysis}\label{sec:equilibria}
+
+\subsection{Equilibria and their existence}\label{sec:roots}\label{sec:root-feasibility}\label{sec:root-count}
+
+We write $E_0=(x_0,y_0)$ for the origin, $E_1=(x_1,y_1)$ for the predator-free equilibrium and, when unique, $E_2=(x_2,y_2)$ for the coexistence equilibrium, where $x_0=y_0=0$, $x_1=k$, $y_1=0$ and $y_2=emx_2/d-\beta$. The first two always exist. Coexistence occurs exactly when $emk>d\beta$, with one point for each distinct positive root $X=x_2$ of the cubic
+\begin{equation}\label{eq:interior-pair}
+ P(X)=\vartheta_1X^3+3\vartheta_2X^2+3\vartheta_3X+\vartheta_4=0,
+\end{equation}
+where the coefficients are
+\begin{equation}\label{eq:prey-cubic-coefficients}
+ \vartheta_1=\frac{r\alpha}{k},\qquad
+ \vartheta_2=-\frac{r}{3}\!\left(\alpha-\frac1k\right),\qquad
+ \vartheta_3=\frac{m-r}{3},\qquad
+ \vartheta_4=-\frac{d\beta}{e}.
+\end{equation}
+
+At coexistence, $y_2>0$ requires $X>s=d\beta/(em)$, and $f(X)=m(1-s/X)>0$ gives $X<k$. Conversely, for $s<k$, $P(X)=m(X-s)-Xf(X)$ is negative on $0<X\le s$ and positive on $X\ge k$. Thus a root exists and every positive root lies in $(s,k)$. The distinct roots $X_1<\cdots<X_n$ give $E_2^{(j)}=(X_j,Y_j)$, where $Y_j=emX_j/d-\beta$. A repeated root gives a single point.
+
+Since $\alpha k>1$, the coefficient signs are $(+,-,\operatorname{sgn}(m-r),-)$. For $m\le r$ there is one sign change, ignoring the zero coefficient when $m=r$. Descartes' rule of signs therefore gives one positive root, which is simple. For $m>r$ there are three sign changes, allowing one or three positive roots counted with multiplicity. In this case $P(-X)<0$ for $X\ge0$, so every real root is positive. The cubic discriminant
+\begin{equation}\label{eq:coexistence-discriminant}
+ \Delta_P=27\bigl(3\vartheta_2^2\vartheta_3^2-4\vartheta_1\vartheta_3^3
+ -4\vartheta_2^3\vartheta_4-\vartheta_1^2\vartheta_4^2
+ +6\vartheta_1\vartheta_2\vartheta_3\vartheta_4\bigr)
+\end{equation}
+then distinguishes the configurations in Table~\ref{tab:count}.
+
+\begin{inplacetable}
+\caption{Number of distinct coexistence equilibria when $emk>d\beta$. For $emk\le d\beta$ there are none.}\label{tab:count}
+\medskip\begin{tabular}{@{}c@{\qquad}L{.55\linewidth}l@{}}
+\toprule
+Number & Parameter condition & Positive roots\\
+\midrule
+1 & $m\le r$ or $\Delta_P<0$ & One simple\\
+  & $\Delta_P=0$ and $\vartheta_2^2=\vartheta_1\vartheta_3$ & One triple\\[2pt]
+2 & $m>r$, $\Delta_P=0$ and $\vartheta_2^2\ne\vartheta_1\vartheta_3$ & One double, one simple\\[2pt]
+3 & $m>r$ and $\Delta_P>0$ & Three simple\\
+\bottomrule\end{tabular}
+\end{inplacetable}
+
+Applying Cardano's formula to \eqref{eq:interior-pair} and ordering its distinct roots in $(s,k)$ gives the prey coordinates $X_j$, each paired with the predator density
+\begin{equation}\label{eq:interior-index}
+ Y_j=Y_G(X_j)=Y_F(X_j),\qquad Y_G(x)=emx/d-\beta,\qquad
+ Y_F(x)=\frac{\beta f(x)}{m-f(x)}.
+\end{equation}
+
+\subsection{Stability and bifurcation analysis}\label{sec:behaviour}
+
+In the original density and time variables, the Jacobian is
+\nopagebreak[4]
+\begin{equation}\label{eq:field-jacobian}
+J(x,y)=
+\begin{pmatrix}
+ f(x)+xf'(x)-\dfrac{my}{\beta+y} & -\dfrac{m\beta x}{(\beta+y)^2}\\[5pt]
+ \dfrac{emy}{\beta+y} & \dfrac{em\beta x}{(\beta+y)^2}-d
+\end{pmatrix}.
+\end{equation}
+
+\subsubsection{Behaviour around the trivial equilibrium \texorpdfstring{$E_0$}{E0}}\label{sec:boundary-spectrum}
+
+\begin{proposition}[The extinction saddle]\label{prop:origin}
+The origin $E_0=(0,0)$ is a hyperbolic saddle whose stable set in $\overline\Omega$ is the predator axis, so simultaneous extinction is impossible for $x_0>0$.
+\end{proposition}
+\begin{proof}
+$J(E_0)=\operatorname{diag}(r,-d)$ and both axes are invariant.
+\end{proof}
+
+\subsubsection{Behaviour around the predator-free equilibrium \texorpdfstring{$E_1$}{E1}}\label{sec:boundary}\label{sec:invasion-crossing}\label{sec:extinction-rate}
+
+At the prey-only equilibrium $E_1=(k,0)$, the per capita growth rate of a rare predator is $emk/\beta-d$. Its sign determines invasion, with threshold $m_c=d\beta/(ek)$.
+
+\resultroom
+\begin{theorem}[Invasion, extinction and exchange of stability at the prey-only equilibrium]\label{thm:boundary-dynamics}
+\addcontentsline{toc}{subtopic}{Theorem~\theproposition{} Invasion, extinction and critical decay}
+
+In parts (i) and (ii), local stability and basins are relative to the feasible quadrant $\overline\Omega$.
+\begin{resultparts}
+\item\label{prop:boundary-spectrum}\textbf{Local stability.} $E_1$ is a hyperbolic sink for $m<m_c$ and a hyperbolic saddle for $m>m_c$. At $m=m_c$ it is locally asymptotically stable relative to $\overline\Omega$, with one zero and one negative eigenvalue.
+\item\label{fnd:extinction}\textbf{Basin and persistence.} For $m\le m_c$, predators die out and prey approach $k$ from every state with $x_0>0$ and $y_0\ge0$. These states form the entire basin of $E_1$. For $m>m_c$ both species persist uniformly from every strictly positive state, and the basin of $E_1$ consists only of the positive prey axis. On the predator axis all trajectories tend to $E_0$ for any $m$.
+\item\label{prop:invasion-crossing}\textbf{Transcritical bifurcation.} $E_1$ undergoes a nondegenerate transcritical bifurcation at $m=m_c$ when consumption varies and $(r,k,\alpha,\beta,e,d)$ are fixed. In the smooth extension $y>-\beta$, the second branch crosses the persistent boundary branch transversely and exchanges stability with it. Sufficiently close to $m_c$, the second equilibrium is a saddle with negative predator density for $m<m_c$ and a feasible coexistence sink for $m>m_c$.
+\item\label{mig:critical}\textbf{Critical decay in original time.} At $m=m_c$, every solution with $x_0,y_0>0$ satisfies $y(t)\sim C_y/t$ and $k-x(t)\sim C_x/t$ as $t\to\infty$. In particular, prey density is eventually below $k$. Writing $a_0=r(1+\alpha k)$, the three limits as $t\to\infty$ are
+\begin{equation}\label{mig:limits}
+ty\to C_y=\frac{\beta a_0}{d(a_0+m)},\quad \frac{x-k}{y}\to-\frac{mk}{\beta a_0},\quad t(k-x)\to C_x=\frac{mk}{d(a_0+m)}.
+\end{equation}
+
+\end{resultparts}\end{theorem}
+
+\begin{proof}
+
+\proofpart{(i)--(ii)} The axial and invasion eigenvalues are the diagonal entries in
+
+\begin{equation}\label{eq:bjac}
+J(E_1)=\begin{pmatrix}-a_0&-mk/\beta\\0&emk/\beta-d\end{pmatrix}.
+\end{equation}
+
+The invasion eigenvalue equals $(ek/\beta)(m-m_c)$. To bound predator density, set $W=ex+y$. The feeding terms cancel in $\dot W+dW=ex[f(x)+d]\le C_W$, where $C_W=\max_{u\ge0}eu[f(u)+d]$. Hence $W(t)\le C_W/d+[W(0)-C_W/d]e^{-dt}$, the upper bound in Figure~\ref{fig:boundary-exchange}(b).
+
+For $m>m_c$ choose $b=(s+k)/2$. While $x\le s/2$, $y$ decays at least exponentially at rate $d/2$. The eventual upper bound on $y$ therefore bounds the cumulative per capita prey loss uniformly on all sufficiently late excursions below $s/2$. Since $f>0$ on $[0,s/2]$, prey leave this interval and thereafter have a uniform positive lower bound. For sufficiently small $\eta>0$, while $y\le\eta$ prey grow at a uniformly positive per capita rate up to $b$, and predators grow at a uniformly positive rate for $x\ge b$. Thus prey reach $b$ within a bounded recovery time if needed and stay above it until $y$ recovers, and $\dot y/y\ge-d$ then bounds later predator minima away from zero. For $m\le m_c$ use $V=x-k-k\log(x/k)+y/e$ on $x>0,\ y\ge0$. It is nonnegative, vanishes only at $E_1$ and satisfies
+
+\begin{equation}\label{fnd:extinctionV}
+\dot V=-\frac r k(x-k)^2(1+\alpha x)
++\frac{y(emk-d\beta-dy)}{e(\beta+y)}
+\leq-\frac r k(x-k)^2(1+\alpha x)-\frac{dy^2}{e(\beta+y)}.
+\end{equation}
+
+Its sublevels are compact in the stated domain, and $\dot V<0$ away from $E_1$, including when $m=m_c$. LaSalle's invariance principle gives convergence, and small invariant sublevels give stability. States on $x=0$ converge to $E_0$.
+
+\proofpart{(iii)} Put $u=x-k$, $v=y$ and $\nu=m-m_c$. In the extended system $\dot\nu=0$, choose a centre manifold containing the boundary equilibria $u=v=0$. Its tangent at criticality follows from the first row of \eqref{eq:bjac}, so that $u=-m_ckv/(\beta a_0)+O(v^2+|\nu v|)$. Substitution in $\dot v=v[em(k+u)/(\beta+v)-d]$ gives, in original time,
+\begin{equation}\label{eq:boundarycm}
+\dot v=A_m\nu v-B_c v^2+O\!\left(|v|(|\nu|+|v|)^2\right),\quad 
+A_m=\frac{ek}{\beta}>0,\qquad
+B_c=\frac{d}{\beta}\left(1+\frac{m_c}{a_0}\right)>0 .
+\end{equation}
+On the centre manifold at $\nu=0$, sufficiently small $v>0$ decreases towards zero. Together{\phantomsection\label{ai:contraction}} with the contracting transverse direction $-a_0$, centre-manifold reduction gives local asymptotic stability on the feasible side \cite{centre}. On the second branch, division by $v$ and the implicit function theorem give $v=(A_m/B_c)\nu+O(\nu^2)$. Its centre eigenvalue is $-A_m\nu+O(\nu^2)$, whereas the eigenvalue on the boundary branch is exactly $A_m\nu$. The transverse eigenvalue stays negative. The two nonzero coefficients in \eqref{eq:boundarycm} therefore establish the crossing, its stability exchange and the stated side of feasibility.
+
+\proofpart{(iv)} For a positive solution, part~(ii) gives $x\to k$ and $y\to0$. Set $q=(x-k)/y$. Direct differentiation gives
+\begin{equation}\label{mig:qeq}
+ \dot q=-\left[\frac{rx}{k}(1+\alpha x)+\frac{\dot y}{y}\right]q-\frac{mx}{\beta+y}.
+\end{equation}
+The damping coefficient tends to $a_0>0$ and the forcing to $-mk/\beta$. Subtracting $q_\infty=-mk/(\beta a_0)$ gives an equation $v'=-b(t)v+o(1)$ with $b(t)\ge a_0/2$ eventually. Variation of constants gives $v\to0$. At criticality $(1/y)'=d(1-\beta q/k)/(\beta+y)\to d(1+m/a_0)/\beta=1/C_y$. Integration gives $ty\to C_y$; multiplying by $-q$ gives $t(k-x)\to C_x$. The strict sign of $q_\infty$ gives eventual $x<k$.
+
+\end{proof}
+
+For example, strictly positive trajectories approach $(3,0)$ at the critical parameter vector
+
+\begin{equation}\label{mig:case}
+(r,k,\alpha,m,\beta,e,d)
+ =\left(2,3,\frac23,2,5,\frac53,2\right).
+\end{equation}
+
+Here $\alpha k=2$, $emk=d\beta$ and $r(1+\alpha k)=6$. The original-time limits are
+
+\begin{equation}\label{mig:case-limits}
+t y(t)\longrightarrow\frac{15}{8},\qquad
+\frac{x(t)-3}{y(t)}\longrightarrow-\frac15,\qquad
+t(3-x(t))\longrightarrow\frac38.
+\end{equation}
+
+\subsubsection{Behaviour of coexistence equilibria}\label{sec:coexistence-behaviour}\label{sec:spectra}\label{sec:one-simple}\label{sec:three-simple}\label{sec:simple-stability}\label{sec:multiple-stability}\label{sec:double-simple}\label{sec:repeated}\label{sec:one-triple}\label{sec:ordinary-fold}\label{sec:double-unfolding}\label{sec:bt}\label{sec:bt-candidate}\label{sec:bt-regularity}\label{sec:hopf}\label{sec:hopf-local}\label{sec:hopf-consumption}\label{sec:enrichment-conditions}\label{sec:global}\label{sec:gas}\label{gas:closure}\label{gas:baselines}\label{gas:geometry-sub}\label{gas:floor-sub}\label{gas:green-sub}\label{gas:unique-tests}
+
+At each coexistence equilibrium $E_2^{(j)}=(X_j,Y_j)$, with $Y_j=emX_j/d-\beta$, the determinant has the sign of $P^{\prime}(X_j)$. Each feasible root satisfies $1-s/X_j=f(X_j)/m>0$, where $s=d\beta/(em)$. Write $T_j=\operatorname{tr}J_j$ and $D_j=\det J_j$ for the trace and determinant of $J_j=J(E_2^{(j)})$. Then
+
+\begin{equation}\label{eq:local-spectrum}
+T_j=X_jf'(X_j)-d(1-s/X_j),\quad D_j=d(1-s/X_j)P'(X_j),\quad \lambda_j^\pm=\frac{T_j\pm\sqrt{T_j^2-4D_j}}2.
+\end{equation}
+
+\resultroom
+\begin{theorem}[Stability, global outcomes and local bifurcations of coexistence]\label{thm:coexistence-dynamics}
+\addcontentsline{toc}{subtopic}{Theorem~\theproposition{} Stability, folds, Hopf and BT bifurcations}
+
+The following statements concern the feasible equilibria of Table~\ref{tab:count}. Along a consumption path set $\mu(q)=f(q)+d\beta/(eq)$ and $C_{\rm crit}=\max_{0<q<k}q^2 f'(q)=r(\alpha k-1)^3/(27\alpha^2k)$. For $d\beta/e<C_{\rm crit}$, let $q_-<q_+$ solve $q^2f'(q)=d\beta/e$ and set $m_\pm=\mu(q_\pm)$. At equality the folds coalesce at $m_{\rm tr}=\mu((k-1/\alpha)/3)$, and for $d\beta/e>C_{\rm crit}$ each $m>m_c$ gives a single simple point.
+\begin{resultparts}
+
+\item\label{thm:pointwise-stability}\label{prop:local-simple}\textbf{Simple equilibria.} Among three simple coexistence equilibria the middle point $E_2^{(2)}$ is a saddle ($D_2<0$). Each outer point has $D_j>0$, as does a sole simple equilibrium or the simple equilibrium accompanying a double root. Each is a sink for $T_j<0$ and a source for $T_j>0$. In either case it is a node if $T_j^2>4D_j$, a focus if $T_j^2<4D_j$, and a node with one eigendirection if $T_j^2=4D_j$. When $D_j>0$ and $T_j=0$ the point is an attracting weak focus for $c_H<0$ and a repelling weak focus for $c_H>0$. The original-time cubic coefficient $c_H$ is given in \eqref{hopf:tensor}. If $c_H=0$, stability depends on higher-order terms.
+
+Each such positive-determinant equilibrium is a hyperbolic sink at or to the right of the growth peak $x_p=(k-1/\alpha)/2$. To its left, at $s<X_j<x_p$, the point is a sink or a source according as
+
+\[ d\ \gtrless\ \frac{X_j^2 f^{\prime}(X_j)}{X_j-s}=\frac{rX_j^2(\alpha-1/k-2\alpha X_j/k)}{X_j-d\beta/(em)} \qquad(\text{sink/source}).\]
+
+Equality gives zero trace. Both $X_j$ and $s$ are evaluated at the specified mortality and generally vary with $d$. With three simple roots ($0<d\beta/e<C_{\rm crit}$ and $m_-<m<m_+$), $X_1<q_-<x_p$ and $X_3\ge x_p$ exactly when $m\le f(x_p)+d\beta/(e x_p)$.
+
+\item\label{thm:local-multiple}\label{prop:stable-count}\textbf{Multiple equilibria and the sharp bound.} Every double coexistence point is unstable. When $T_j\ne0$, its centre direction attracts on one side and repels on the other. When{\phantomsection\label{ai:nilpotent}} $T_j=0$ the linearisation is nilpotent and the flow has an outgoing sector. At a lower or upper collision, $z=q_\pm$ is the double prey root and the surviving simple root is $k-1/\alpha-2z$. This occurs when $0<d\beta/e<C_{\rm crit}$ and $m=m_\pm$. The triple point is locally asymptotically stable for $z\ge s+\beta/e$ and repelling for $z<s+\beta/e$. It is the sole equilibrium in the interior when $d\beta/e=C_{\rm crit}$ and $m=m_{\rm tr}$, at $z=(k-1/\alpha)/3$. For either multiplicity the eigenvalues are $0,T_j$, with
+
+\begin{equation}\label{eq:local-repeated-trace}
+ D_j=0,\qquad T_j=\frac{d}{z}\bigl(s+\beta/e-z\bigr).
+\end{equation}
+
+When $z=s+\beta/e$, the triple point is a locally asymptotically stable nilpotent focus. Its parameter unfolding remains open. For any fixed parameters, at most two equilibria in $\overline\Omega$ are locally asymptotically stable. Only the two outer equilibria of a three-simple-root configuration can attain this bound together, as in \eqref{eq:case-a-base}.
+
+\item\label{gas:closure-result}\label{cyc:existence}\label{gas:weighted}\label{gas:lyapunov}\label{gas:geometry}\label{gas:strip}\label{gas:power}\textbf{Global attraction or periodic limits.} Every strictly positive trajectory converges to $E_2$ if $s=d\beta/(em)<k$, $E_2$ is the sole coexistence point and is locally asymptotically stable, and there is no positive periodic orbit. Table~\ref{gas:overview} gives nine sufficient tests for global asymptotic stability in $\Omega=(0,\infty)^2$. U1--U4 and U7 imply uniqueness. For U5, U6, U8 and U9 verify separately that $P$ has exactly one feasible root and that it is simple. U1 and U3 give a hyperbolic sink. For U8 and U9 the strict bound supplies local stability. At equality local asymptotic stability must be established separately, although the non-strict bound already excludes positive cycles for any root count.
+
+Every trajectory from a strictly positive initial state other than $E_2$ has a periodic orbit as its $\omega$-limit set when the sole coexistence point is a simple source, that is, when its unique feasible root $X$ is simple and $Xf^{\prime}(X)-d(1-s/X)>0$. At least one such periodic orbit is isolated.
+
+\item\label{thm:ordinary-fold}\textbf{Ordinary saddle-node.} A feasible double coexistence point of nonzero trace undergoes an ordinary saddle-node when any one original parameter $\lambda$ crosses its critical value $\lambda_f$, with the other six fixed. The two branches involved are distinguished by their continuous prey coordinates near the contact $z$. The simple equilibrium at prey density $X_o=k-1/\alpha-2z$ persists. The nondegeneracy conditions at the contact are
+
+\begin{equation}\label{eq:fold-hyp}
+ P_{xx}\ne0,\qquad P_\lambda\ne0,\qquad T_j\ne0 .
+\end{equation}
+
+Here $T_j$ is evaluated at the collision, $P_{xx}=2(r\alpha/k)(z-X_o)$ and $P_\lambda$ is the fixed-density derivative. Its sign is positive for $\lambda=m,e$ and negative for $\lambda=r,k,\alpha,\beta,d$. Thus every such nonzero-trace double root is crossed transversely by each of the seven one-parameter families. Near the collision two simple equilibria exist on the side $P_\lambda(\lambda-\lambda_f)P_{xx}<0$, with prey coordinates
+
+\begin{equation}\label{eq:fold-side}
+ X_\pm=z\pm\sqrt{-\frac{2P_\lambda(\lambda-\lambda_f)}{P_{xx}}}
+                 +O(|\lambda-\lambda_f|).
+\end{equation}
+
+At a lower fold $X_-$ is a node and $X_+$ a saddle. At an upper fold $X_-$ is a saddle and $X_+$ a node. In either pair the node attracts near contact if the trace at the collision is negative, and repels if that trace is positive. At contact the double equilibrium is unstable. On the other side the pair is absent, while the simple equilibrium through $X_o$ persists on both sides.
+
+On the consumption path, fix $(r,k,\alpha,\beta,e,d)$ with $0<d\beta/e<C_{\rm crit}$ and increase $m$. At $m_-$ the low and saddle branches $E_L,E_S$ appear on the $m>m_-$ side, leaving only $E_H$ for $m_c<m<m_-$. At $m_+$ the saddle and high branches $E_S,E_H$ disappear as $m$ increases, leaving $E_L$ alone for $m>m_+$. These are ordinary saddle-nodes when the trace at the corresponding double root is nonzero.
+
+\item\label{thm:hopf-local}\label{prop:hopf-consumption}\label{prop:hopf-enrichment}\label{prop:hopf-upward}\textbf{Hopf bifurcation and enrichment.} A selected simple coexistence equilibrium $E(\lambda)$ undergoes a nondegenerate Hopf bifurcation at $\lambda_H$ if it is feasible there, its{\phantomsection\label{ai:hopf-trace}} trace is zero and determinant positive, and both its trace crossing speed and its cubic coefficient are nonzero. Here $\lambda=m$ or $k$ varies independently with the six other original parameters fixed. A unique simple equilibrium, either outer branch among three simple points, or the simple companion of a double root can meet these conditions. The branch is followed by its continuous coordinates. In particular $\widehat T(\lambda)=\operatorname{tr}J(E(\lambda))$ and $\widehat D(\lambda)=\det J(E(\lambda))$ are evaluated on the moving equilibrium. At $\lambda_H$ define $\sigma_\lambda=\widehat T^{\prime}(\lambda_H)/2$, $\omega=\sqrt{\widehat D(\lambda_H)}$ and $c_H=\operatorname{Re}G_{21}/2$ using the original time. The normalisation of \eqref{hopf:tensor} takes $q_1=1$ and complex amplitude $\rho=|w|$.
+
+At criticality $E(\lambda_H)$ is a weak focus, attracting for $c_H<0$ and repelling for $c_H>0$. For sufficiently small nonzero $\Delta\lambda=\lambda-\lambda_H$ the equilibrium is a sink for $\sigma_\lambda\Delta\lambda<0$ and a source for $\sigma_\lambda\Delta\lambda>0$. A small positive cycle exists on the side $-\sigma_\lambda\Delta\lambda/c_H>0$. It{\phantomsection\label{ai:hopf-period}} attracts for $c_H<0$, repels for $c_H>0$, and has period tending to $2\pi/\omega$.
+
+Equations~\eqref{hopf:mquartic}--\eqref{hopf:kcurve} identify all feasible simple equilibria with zero trace and positive determinant on the two paths. On the enrichment path, the following conditions guarantee an upward trace crossing. For the trace polynomial $\mathcal S_k$ in \eqref{hopf:kcurve}, assume
+
+\begin{equation}\label{hopf:kC12}
+ \mathrm{(C1)}\quad\mathcal S_k\!\left(s+\frac{\beta}{2e}\right)>0,\qquad
+ \mathrm{(C2)}\quad 4r\alpha\beta>em .
+\end{equation}
+Then there is a feasible root $z\in(s,s+\beta/(2e))$ with an upward crossing at $k_H=K_{\rm eq}(z)$ with $\widehat D(k_H)>0$ and $\widehat T'(k_H)>0$. As $k$ increases, the equilibrium changes from a sink to a source. If, at this same root, $\mathrm{(C3)}\ c_H<0$ as evaluated by \eqref{hopf:tensor}, an attracting small orbit exists for $k$ sufficiently close to and above $k_H$.
+
+\item\label{prop:bt-candidate}\label{thm:bt-regularity}\textbf{Bogdanov--Takens bifurcation.} A feasible double equilibrium $(z,w)$ is a regular Bogdanov--Takens point of the original $(k,m)$ family if it has zero trace and satisfies the two nondegeneracy tests in \eqref{bt:original-tests}. In a neighbourhood of the critical pair $(k_B,m_B)$, ordinary fold, Hopf and saddle-homoclinic curves meet the BT point in their closures. Here $k,m$ vary independently and $(r,\alpha,\beta,e,d)$ are fixed. With $g(x;k)=xf(x;k)$, a feasible point has two zero eigenvalues exactly when
+
+\begin{equation}\label{bt:candidate}
+ z=\frac{\beta(d+m)}{em},\qquad w=\frac{\beta m}{d},\qquad
+ g(z;k)=\frac{\beta m}{e},\qquad g_x(z;k)=m .
+\end{equation}
+
+At a double root $g_2=g_{xx}(z;k_B)=2r[\alpha-(1+3\alpha z)/k_B]\ne0$. The two tests are evaluated at the same critical pair:
+
+\begin{equation}\label{bt:original-tests}
+\beta(d+m)g_2\ne de m,\quad 
+ z(1+\alpha z)(\beta d g_2+em^2)\ne\beta m(d+m)(2+3\alpha z).
+\end{equation}
+
+This local result does not locate a homoclinic connection at a prescribed finite distance from the BT point. If the double-zero conditions hold with $g_2=0$, the root is triple and part (ii) gives its fixed-parameter classification.
+
+\end{resultparts}\end{theorem}
+
+\begin{inplacetable}
+\caption{Local behaviour for the configurations in Table~\ref{tab:count}. A simple point with $D_j>0$ attracts for $T_j<0$ and repels for $T_j>0$. At $T_j=0$ the higher-order test in Theorem~\ref{thm:pointwise-stability} applies.}\label{tab:local-types}\label{tab:multiple}
+\medskip\begin{tabular}{@{}L{.29\linewidth}L{.64\linewidth}@{}}
+\toprule
+Configuration & Local behaviour\\
+\midrule
+One simple point & $D_1>0$. The trace is evaluated at $E_2$.\\
+Three simple points & $D_1,D_3>0$ at the outer points. Each has its own trace. The middle point $E_2^{(2)}$ is a saddle.\\
+Lower double root $q_-$ & $E_2^{(1)}$ at $q_-$ is unstable. $E_2^{(2)}$ at $k-1/\alpha-2q_-$ has $D_2>0$.\\
+Upper double root $q_+$ & $E_2^{(1)}$ at $k-1/\alpha-2q_+$ has $D_1>0$. $E_2^{(2)}$ at $q_+$ is unstable.\\
+One triple root $z=(k-1/\alpha)/3$ & $E_2$ attracts for $z\ge s+\beta/e$ (a nilpotent focus at equality) and repels for $z<s+\beta/e$.\\
+\bottomrule\end{tabular}\end{inplacetable}
+
+In the global stability tests below, $X$ denotes a feasible root and $\Delta_P$ is the cubic discriminant in \eqref{eq:coexistence-discriminant}. For U3 the maximum per capita prey growth rate $M$ and the density at which it is attained are
+\begin{equation}\label{eq:growth}
+ x_p=\frac{k-1/\alpha}{2},\qquad M=f(x_p)=\frac{r(1+\alpha k)^2}{4\alpha k}.
+\end{equation}
+
+\begin{inplacetable}\caption{Global convergence to $E_2$ from every strictly positive initial state. Under $s=d\beta/(em)<k$, any one row suffices, including its root requirement.}\label{gas:overview}
+\medskip\begin{tabular}{@{}lL{.63\linewidth}L{.27\linewidth}@{}}\toprule
+Test & Condition & Root requirement \\\midrule
+U1 & $d\beta/(em)\ge(k-1/\alpha)/2$ & Uniqueness follows. \\[3pt]
+U2 & $d\beta/(em)\ge(k-1/\alpha)(1-r/m)$ & Uniqueness follows. \\[3pt]
+U3 & $m-d\beta/(ek)\le M$ and either $m\le r$ or $\Delta_P<0$ & Uniqueness follows. \\[3pt]
+U4 & $X+D(\xi)\ge k-1/\alpha$ for some $0<\xi<s$, $D(\xi)=\xi[(s-\xi)/(k-\xi)]^{m/d}$. For $m>r$, $0<\xi<\min(s,k-1/\alpha)$ one may use $D_f(\xi)$ from \eqref{gas:floor-strong}. & Use a feasible $X$. Uniqueness follows. \\[3pt]
+U5 & $xf^{\prime}(x)-(d/m)f(x)+\lambda P(x)<0$ on $[0,k]$ for some $\lambda\in\mathbb R$. & Verify uniqueness and simplicity. \\[3pt]
+U6 & $q_0+\max(q_1,0)^2/(4q_2)>0$ using \eqref{gas:u6-coeff}. & Verify uniqueness and simplicity. \\[3pt]
+U7 & $d<2m$, $Xf^{\prime}(X)<d(1-s/X)$ and $(2m-d)k[k+2X-(m-r)/(r\alpha)]\le (m-d)(k-1/\alpha)(k+X+1/\alpha)$ & Use a feasible $X$. Uniqueness follows. \\[3pt]
+U8 & For $\Delta_8$ in \eqref{gas:power-def}, $\Delta_8>0$, or $\Delta_8=0$ with local asymptotic stability. & Verify uniqueness and simplicity. \\[3pt]
+U9 & $d/m\ge 1-2\sqrt{\alpha k}/(1+\alpha k)$. At equality, local asymptotic stability is also required. & Verify uniqueness and simplicity. \\
+\bottomrule\end{tabular}\end{inplacetable}
+
+\emph{U3 and the root test.} The upper bound on per capita prey removal along a positive cycle is
+\begin{equation}\label{gas:geometry-condition}
+ \pi_k=m(1-s/k)=m-d\beta/(ek).
+\end{equation}
+U3 requires $\pi_k\le M$. For U5, U6, U8 and U9, Table~\ref{tab:count} shows that, when $s<k$, there is exactly one feasible root and it is simple if and only if $m\le r$ or $\Delta_P<0$.
+
+\emph{U5--U7 and the trace.} The weighted-divergence tests use $\tau_f(x)$, while stability along a branch uses $T_{\rm br}(x)$. Both equal $T_j$ at $X_j$ and have units of $\mathrm T^{-1}$, whereas $D_j$ has units of $\mathrm T^{-2}$. Away from a root their difference is
+\begin{equation}\label{eq:trace-profiles}
+T_{\rm br}(x)=xf'(x)-d(1-s/x),
+ \tau_f(x)=xf'(x)-\frac{d}{m}f(x),\quad 
+ \tau_f(x)-T_{\rm br}(x)=\frac{dP(x)}{mx}.
+\end{equation}
+
+For U5, the endpoints and interior stationary points of the cubic suffice to test a given $\lambda$. One choice is $\lambda_*=-\tau_f^{\prime}(X)/P^{\prime}(X)$: if $\tau_f(X)<0$ and $b(0),b(k)\le0$ for $b(x)=d/m-2+\lambda_*(x+2X-k+1/\alpha)$, U5 holds.
+
+In U6, $a_f=r\alpha/k$ and $b_f=r(\alpha-1/k)$ are the coefficients of $f(x)=r+b_fx-a_fx^2$. The three coefficients of the quadratic test are
+\begin{equation}\label{gas:u6-coeff}\begin{aligned}
+ q_0&=4(2-d/m)a_f(d/m)r-(1-d/m)^2b_f^2,\\
+ q_1&=4(2m-d)a_fs-4(d/m)r^2/k-2(1-d/m)b_f(m-r),\\
+ q_2&=4rms/k+(m-r)^2>0.
+\end{aligned}\end{equation}
+
+\emph{U8 and U9.} The U8 margin in the original parameters is
+\begin{equation}\label{gas:power-def}
+ \Delta_8=r(\alpha-1/k)-
+ \begin{cases}
+ 0,& d\ge 2(m-r),\\[2pt]
+ \dfrac{em[2(m-r)-d]^2}{4d\beta(2m-d)},&0<d<2(m-r).
+ \end{cases}
+\end{equation}
+The right-hand side of the U9 test is the maximum relative slope of per capita prey growth,
+\begin{equation}\label{gas:strip-rho}
+ R_9=\max_{0<x<k}\frac{xf'(x)}{f(x)}
+    =1-\frac{2\sqrt{\alpha k}}{1+\alpha k}\in(0,1).
+\end{equation}
+
+\begin{proof}
+
+\proofpart{(i)} At a coexistence equilibrium the predator nullcline gives $Y_j=emX_j/d-\beta$, and the prey equation gives $f(X_j)=m(1-s/X_j)$. Substitution in \eqref{eq:field-jacobian} yields
+\begin{equation}\label{eq:local-J}
+ J_j=J(E_2^{(j)})=
+ \begin{pmatrix}
+ X_jf'(X_j)&-ds/(eX_j)\\
+ em(1-s/X_j)&-d(1-s/X_j)
+ \end{pmatrix}.
+\end{equation}
+Using $P^{\prime}(X_j)=ms/X_j-X_j f^{\prime}(X_j)$ gives \eqref{eq:local-spectrum}. At $X=X_j$, the trace in the original parameters is
+\begin{equation}\label{eq:trace-original}
+ T_j=rX\!\left(\alpha-\frac1k-\frac{2\alpha X}{k}\right)
+       -d\!\left(1-\frac{d\beta}{emX}\right).
+\end{equation}
+Since $d(1-s/X_j)>0$, $D_j$ has the sign of $P'(X_j)$. Since $P(s)<0<P(k)$, a sole simple crossing, including a simple root alongside a double root, has positive derivative. At three simple roots the signs are $+,-,+$. The characteristic polynomial determines the local type when the trace is nonzero. At zero trace the original-time radial equation is $\dot\rho=c_H\rho^3+o(\rho^3)$ by the Hopf normal form \eqref{hopf:radius}. Its leading sign gives the two weak-focus cases independently of any choice of parameter path.
+
+For a positive determinant the sign of $T_j=Xf'(X)-d(X-s)/X$ gives the comparison, including the strictly negative trace for $X\ge x_p$. At three simple roots the high coordinate lies on the strictly decreasing interval $(q_+,k)$ of $\mu$. Since $q_+<x_p<k$, comparison of $m=\mu(X_3)$ with $\mu(x_p)$ gives the asserted high-branch condition.
+
+The node/focus distinction follows from the characteristic polynomial and $(J_j)_{12}\ne0$ at positive coordinates.
+
+\proofpart{(ii)} At any repeated feasible root $P'(z)=0$ implies $z^2f'(z)=d\beta/e$, giving the stated trace. In local coordinates $u=x-z$, $w=F(x,y)$ the original-time velocity is $\dot u=w$. Write $P(z+u)=p_\ell u^\ell+O(u^{\ell+1})$ and $\theta=1-s/z$. When $T_j\ne0$, the centre equation is
+
+\begin{equation}\label{eq:local-centre}
+ \dot u=\frac{d\theta p_\ell}{T_j}u^\ell+O(u^{\ell+1}).
+\end{equation}
+
+For a double root the leading term is quadratic and repels on one side. For a triple root $p_3=a_f>0$, so the centre and transverse directions both attract when $T_j<0$ and both repel when $T_j>0$. Indeed $F_y<0$ makes $(u,w)$ local coordinates. On $w=0$ differentiation gives $\dot w=-q_{\rm loc}(x)P(x)$, where $q_{\rm loc}(x)=emxY_F(x)/(\beta+Y_F(x))^2$ and $q_{\rm loc}(z)=d\theta$. The coefficient of $w$ at the origin is $T_j$. Comparing terms on the centre graph $w=h(u)$ in $h'h=\dot w$ gives \eqref{eq:local-centre}. At a double root of zero trace the leading equations are $\dot u=w$, $\dot w=b_2 u^2+O(|u|^3+|uw|+w^2)$, $b_2=-d\theta P''(z)/2\ne0$. Reflecting both coordinates makes $b_2>0$. On $w=cu^{3/2}$ the derivative of $w-cu^{3/2}$ has leading term $(b_2-3c^2/2)u^2$; two positive slopes bracketing $\sqrt{2b_2/3}$ therefore trap an outgoing wedge.
+
+At a zero-trace triple root set $\zeta=s/z$. Comparing coefficients of $P=a_f(x-z)^3$ gives $0<\zeta<1/3$, $\beta/e=z(1-\zeta)$ and $d=m\zeta/(1-\zeta)$. Assigning weights $1,2$ to $u,w$, the leading equation is $\dot w=-Au^3+Buw$ with $A=m^2\zeta^2/z^2$, $B=-m\zeta/[z(1-\zeta)]$. Since $B^2<8A$, the form $Q=w^2-Bu^2w/2+Au^4/2$ is positive away from the origin. For the transformed field $\mathcal X=(w,\dot w)$, choose the coefficients of $V=Q+p u^5+q u^3w$ to cancel the mixed weight-six terms. Direct expansion gives
+\[
+ \mathcal XV-(\operatorname{div}\mathcal X)V
+ =\Lambda u^2Q+O_{\rm w}(7),\qquad
+ \Lambda=\frac{m\zeta(15\zeta^2-27\zeta+10)}{z^2(25\zeta^2-50\zeta+22)}>0.
+\]
+In $u=R\cos\phi$, $w=\sqrt A R^2\sin\phi$ the leading angular speed divided by $R$ is strictly negative by $B^2<8A$. On one turn $R$ stays comparable to its initial value $R_0$, and the leading reversible field returns to the same radius. For the positive $w$-axis return $\Pi(w)$ this gives $\Pi(w)/w\to1$. The integral $I=\int[\mathcal XV/V-\operatorname{div}\mathcal X],dt$ over that turn is positive for sufficiently small $R_0$: the term $\Lambda u^2$ contributes a positive multiple of $R_0$ to leading order, and the remainder contributes $O(R_0^2)$. Since $V(0,w)=w^2$, the planar return derivative gives $\Pi'(w)=(\Pi(w)/w)e^{-I}$. Thus $\log(\Pi(w)/w)$ decreases from zero and each return contracts. This proves stability and attraction of the nilpotent focus at fixed parameters.
+
+The origin is a saddle. If $m\le m_c$, $E_1$ attracts and there is no interior equilibrium. If $m>m_c$, $E_1$ is a saddle. With three simple feasible roots, the middle determinant is negative, so only the two outer equilibria can attract. A double point is unstable, and a sole simple or triple point contributes at most one attracting equilibrium. Table~\ref{tab:count} exhausts the possibilities. The two attracting foci in \eqref{eq:case-a-base} attain the upper bound.
+
+The original-time returns in Figure~\ref{fig:nc-triple} illustrate the slow contraction at zero trace. Figure~\ref{fig:nc-cusp} follows the two fold loci at a different triple root with a nonzero transverse eigenvalue.
+
+\proofpart{(iii)} By Theorem~\ref{fnd:extinction}, permanence makes every positive limit set compact and interior. In the first case, a limit set containing $E_2$ meets its attracting neighbourhood and therefore consists of $E_2$ alone. A compact limit set containing no equilibrium would be periodic by the Poincar\'e--Bendixson theorem \cite[Lemma~7.13]{teschl}. In the second case $P'(X)>0$ by the signs of $P$ at $s$ and $k$, so the determinant is positive and the trace is positive. A small repelling disk about this source expels every nonstationary solution and precludes a return. Each remaining limit set is therefore periodic. For{\phantomsection\label{ai:periodic-limit}} a trajectory starting in this disk the limiting orbit must be isolated: otherwise analyticity of its return map would fill a neighbourhood with periodic orbits, which that nonperiodic trajectory cannot enter.
+
+For U1--U9 put $a_f=r\alpha/k$, $b_f=r(\alpha-1/k)$ and $L=k-1/\alpha$. Every positive cycle lies in $0<x<k$, $0<y<Y_k:=\beta(k/s-1)$, by the equilibrium conditions at its prey and predator maxima. Green's theorem excludes a cycle whenever a positive smooth multiplier gives nonpositive weighted divergence on its disc and strictly negative divergence on an open subset.
+
+For U1, $f(x)-m(1-s/x)$ decreases through zero on $(s,k)$ and gives a sink. For $B=x^{-1}(y/\beta)^{\kappa-1}$ the divergence of $B(F,G)$ divided by $(y/\beta)^{\kappa-1}$ is strictly below $b_f+(em/\beta)\kappa-2\sqrt{2a_f\kappa d}$: the predator contribution is bounded strictly by $(em/\beta)\kappa$ and $2a_fx+\kappa d/x\ge2\sqrt{2a_f\kappa d}$. Minimising over $\kappa>0$ gives $b_f-2a_fs\le0$.
+
+For U2, $P(L)=m(L-s)-rL\le0<P(k)$ ensures a root $X\ge L$ when $s<L$; for $s\ge L$ any feasible root does so. Write $Y=emX/d-\beta$ and $H(v,v_*)=v-v_*-v_*\log(v/v_*)$. The function $V=e(\beta+Y)H(x,X)/\beta+H(y,Y)$ has compact sublevels in $\Omega$. Cancellation of the mixed terms gives
+\[
+ \dot V=-\frac{e(\beta+Y)a_f}{\beta}(x-X)^2(x+X-L)
+        -\frac{emX(y-Y)^2}{(\beta+y)(\beta+Y)}.
+\]
+It is strictly negative off the equilibrium, proving uniqueness and global attraction. For U3, $P(x_p)=-x_p(M-\pi_k)-ms(1-x_p/k)<0<P(k)$ and the root hypothesis force a unique simple root above the peak, hence a sink. On a cycle the prey-removal rate per head is strictly below $\pi_k\le M$. A cycle could cross $x=x_p$ only rightwards and must contain an equilibrium in its interior. It would therefore stay to the right of $x_p$, where the multiplier $(\beta+y)/(xy)$ has divergence $(\beta+y)f'(x)/y-d/x<0$.
+
+For U4, a cycle reaches $x>s$ at its predator maximum, since $emx=d(\beta+y)$ there. If its prey minimum lies below $\xi<s$, the trajectory must first cross $x=\xi$ downwards. Between the last such crossing and the minimum, $\dot y\le-dy(y+b_\xi)/(\beta+y)$ with $b_\xi=\beta(1-\xi/s)>0$. Integrating $\dot x/x>(m/d)\dot y/(y+b_\xi)$ with $0<y<Y_k$ gives $x_{\min}>D(\xi)$. For the sharper bound, $f(x)>r$ on $0<x\le\xi<L$. A loss is possible only above $Y_r=r\beta/(m-r)$. Integration of the positive part of that loss gives
+\begin{equation}\label{gas:floor-strong}
+ D_f(\xi)=\xi\exp\!\left[-\frac1d\int_{Y_r}^{\max(Y_r,Y_k)}
+ \frac{(m-r)y-r\beta}{y(y+b_\xi)}\,dy\right].
+\end{equation}
+When $Y_k\le Y_r$ the prey velocity at $x=\xi$ is positive, so the minimum exceeds $\xi$. In the other case the bound is below $\xi$ and applies also when the cycle stays above $\xi$. Thus $x_{\min}>D$ for either bound $D$. With $X+D\ge L$, the displayed entropy derivative is strictly negative on such a cycle and also at any other positive equilibrium, an impossibility in either case. Since $X>s>D$, one has $2X>L$, $f'(X)<0$ and the root is a hyperbolic sink.
+
+For U5, set $W=x-(\beta/e)\log(y/\beta)$, $\delta=d/m$ and $B_\lambda=(\beta+y)e^{-\lambda W}/(x^{1+\delta}y)$. Direct differentiation gives $\dot W=-P$ and $\operatorname{div}(B_\lambda F,B_\lambda G)/B_\lambda=\tau_f+\lambda P$. At the unique simple root the latter expression equals the trace. The tangent test follows from $\tau_f+\lambda_*P=T_1+a_f(x-X)^2 b(x)$. For U6, write $U=(2-\delta)a_f-\lambda r/k$, $V_1=(1-\delta)b_f+\lambda(m-r)$ and $V_0=\delta r+\lambda ms$. Then $\tau_f+\lambda P=-Ux^2+V_1x-V_0+\lambda a_fx^2(x-k)$. Choose $\lambda=\max(q_1,0)/(2q_2)$. The stated condition makes $4UV_0-V_1^2=q_0+q_1\lambda-q_2\lambda^2>0$. As $V_0>0$, the quadratic is strictly negative, and the last term is nonpositive on the strip.
+
+For U7 set $A=2-\delta$, $B=(1-\delta)L$, $Q=(m-r)/a_f$. The endpoint condition is $N(k)\le0$, where $N(x)=Ax^2+2(AX-B)x+B(L-X)-AQ$. As $B/A<L/2$, it implies $Q\ge k^2+2kX+(B/A)(L-X-2k)>L^2/2$. Hence $P'=a_f[3(x-L/3)^2+Q-L^2/3]>0$. The ratio $R(x)=[\tau_f(x)-\tau_f(X)]/P(x)$ extends smoothly through $X$ and satisfies $R'=N/[P/(a_f(x-X))]^2$. Convexity and $N(0)<N(k)\le0$ give $R'\le0$. Thus $\tau_f(x)-R(X)P(x)\le\tau_f(X)<0$, giving U5 with its tangent choice.
+
+For U9 take $B=(\beta+y)/(xyf(x))$ on $0<x<k$. The divergence of $B(F,G)$ is $(mxf'-df)/(xf^2)$; differentiation of $xf'/f$ gives the maximum in \eqref{gas:strip-rho}, reached only at $x=k(\sqrt{\alpha k}-1)/[\sqrt{\alpha k}(\sqrt{\alpha k}+1)]$. For U8 take $B=(xy)^{-1}(x/k)^{-2}(y/\beta)^{-2r/d}(1+y/\beta)^{2m/d}$. With $v=y/(\beta+y)$ and $A=2m-d$, its normalised divergence is $x[-b_f+(1-v)(-2r+Av)/s]$. It is strictly negative for $A\le2r$. Otherwise, completing the square gives
+\[
+ -x\left[\Delta_8+\frac A s\left(v-\frac{A+2r}{2A}\right)^2\right].
+\]
+At equality each multiplier vanishes in divergence only along a single line, so the exclusion of cycles persists. At the unique simple root a strict bound gives negative trace, while equality requires the stated separate local test.
+
+\proofpart{(iv)} At contact $P(x)=(r\alpha/k)(x-z)^2(x-X_o)$. Its second derivative gives the stated collision sign; on either simple root near contact the sign of $P_x$ is the sign of $P_{xx}(X_\pm-z)$. The fixed-density derivatives follow directly from $P=m x-d\beta/e-rx(1-x/k)(1+\alpha x)$:
+
+\[
+\begin{aligned}
+(P_m,P_e,P_\beta,P_d)&=(z,d\beta/e^2,-d/e,-\beta/e),\\
+(P_r,P_k,P_\alpha)&=\left(-z(1-z/k)(1+\alpha z),-rz^2(1+\alpha z)/k^2,-rz^2(1-z/k)\right).
+\end{aligned}
+\]
+
+All are nonzero for $0<z<k$. Expanding the equilibrium equation now gives \eqref{eq:fold-side}. The determinant has the sign of $P_x$ and the spectral discriminant tends to $T_j^2>0$, evaluated at the double root. This gives the saddle and the stated node. The simple root $X_o$ persists by the implicit function theorem.
+
+To identify the dynamics at contact, let $u=x-z$, $w=F(x,y;\lambda)$, $\nu=\lambda-\lambda_f$ and adjoin $\dot\nu=0$. The calculation in part~(ii) gives $\dot u=w$, $\dot w=\Phi$, with $\Phi(u,0;\lambda)=-q_{\rm loc}(z+u;\lambda)P(z+u;\lambda)$, $q_{\rm loc}(z;\lambda_f)=d(1-s/z)$ and $\Phi_w=T_j$ at contact. For a centre graph $w=h(u,\nu)$, matching $\nu$ and $u^2$ in $h_u h=\Phi$ yields the original-time equation
+
+\begin{equation}\label{eq:fold-normal}
+ \dot u=\frac{d(1-s/z)}{T_j}
+ \left(P_\lambda\nu+\frac{P_{xx}}2u^2\right)
+ +O\!\left(\nu^2+|u\nu|+|u|^3\right).
+\end{equation}
+
+Its nonzero quadratic term makes one side of the centre direction repelling.
+
+\proofpart{(v)} By \eqref{eq:local-spectrum}, $\widehat D>0$ gives $P_x>0$ at this equilibrium, so its coordinates vary smoothly near $\lambda_H$. The eigenvalues there are $\pm i\omega$ and their real part nearby is $\widehat T/2$. Applying the chain rule to $T_{\rm br}(x;\lambda)=xf_x(x;\lambda)-d(1-s/x)$ and differentiating $P(X(\lambda);\lambda)=0$ give
+\begin{equation}\label{hopf:total}
+ \sigma_\lambda=\tfrac12\widehat T'(\lambda_H),\qquad
+ \widehat T'=\partial_\lambda T_{\rm br}+(\partial_x T_{\rm br})X',\qquad X'=-P_\lambda/P_x .
+\end{equation}
+All partial derivatives hold the other argument fixed. Put $A=J_j$ at criticality. Choose $Aq=i\omega q$, $q_1=1$, $A^Tp=-i\omega p$ and $\bar p^{\,T}q=1$. For the second and third derivative tensors $\mathcal B,\mathcal C$ of $(F,G)$, the Hopf coefficient in the original time is \cite{kuznetsov1998}
+\begin{equation}\label{hopf:tensor}
+\begin{aligned}
+ G_{21}={}&\langle p,\mathcal C(q,q,\bar q)-2\mathcal B(q,A^{-1}\mathcal B(q,\bar q))\\
+ &\hspace{30mm}+\mathcal B(\bar q,(2i\omega I-A)^{-1}\mathcal B(q,q))\rangle,\\
+ c_H={}&\tfrac12\operatorname{Re}G_{21},\qquad \ell_1=c_H/\omega,\qquad c_R=c_H/4 .
+\end{aligned}
+\end{equation}
+Here $c_R$ corresponds to the real radius $R=2|w|$ and $\ell_1$ to unit frequency. The Hopf theorem in the original time gives
+\begin{equation}\label{hopf:radius}
+ \dot\rho=\rho\{\sigma_\lambda\Delta\lambda+c_H\rho^2+
+ O((\Delta\lambda)^2+|\Delta\lambda|\rho^2+\rho^4)\},\qquad
+ \rho^2=-\frac{\sigma_\lambda\Delta\lambda}{c_H}+o(|\Delta\lambda|),\quad
+ T_{\rm per}\longrightarrow\frac{2\pi}{\omega}.
+\end{equation}
+The radial derivative at nonzero amplitude has leading term $2c_H\rho^2$, which gives the orbital stability. Interior feasibility of the equilibrium puts the sufficiently small orbit wholly in the positive quadrant.
+
+To compute the crossing along the consumption path, solve $P=0$ for $m=f(x)+d\beta/(ex)$. Substituting this into the trace gives
+\begin{equation}\label{hopf:mquartic}
+ \mathcal S_m(x)=(xf(x)+d\beta/e)f'(x)-df(x)=m\widehat T.
+\end{equation}
+Keep the roots $0<z<x_p$ with $P_x(z;m_H)>0$, where $m_H=f(z)+d\beta/(ez)$. The upper bound follows from $zf'(z)=df(z)/m_H>0$. At each such root
+\begin{equation}\label{hopf:mrate}
+ \widehat T'(m_H)=-z\mathcal S_m'(z)/(m_HP_x(z;m_H)).
+\end{equation}
+Along the capacity path, solving $P=0$ instead for $k$ yields
+\begin{equation}\label{hopf:kcurve}
+\begin{aligned}
+ K_{\rm eq}(x)&=\frac{rx^2(1+\alpha x)}{rx(1+\alpha x)-m(x-s)},\\
+ T_{\rm br}(x;K_{\rm eq}(x))&=\frac{\mathcal S_k(x)}{x(1+\alpha x)},\\
+ \mathcal S_k(x)&=(x-s)\{m(1+2\alpha x)-d(1+\alpha x)\}
+                  -rx(1+\alpha x)^2 .
+\end{aligned}
+\end{equation}
+Keep the real zeros $z$ of $\mathcal S_k$ with finite $k_H=K_{\rm eq}(z)>z>s$, $\alpha k_H>1$ and $P_x>0$. Then $X'=rz^2(1+\alpha z)/(k_H^2P_x)>0$ and $\widehat T'=\mathcal S_k'(z)X'/[z(1+\alpha z)]$. Under (C1) the cubic changes sign upwards between $s$ and $s+\beta/(2e)$. Its leading coefficient is negative, so this crossing is simple. At that root eliminating the zero trace gives $k_H=rz^2(1+2\alpha z)/[r\alpha z^2-d(z-s)]$. By (C2), $4r\alpha s>d$, which together with $z^2\ge4s(z-s)$ gives $k_H>z$. The zero trace implies $f'(z)>0$, hence $\alpha k_H>1$. Moreover $P_x=ms/z-d(1-s/z)>0$ because $z<s+\beta/(2e)$. This proves the upward crossing and locates the attracting small cycle under (C3).
+
+\proofpart{(vi)} At a repeated root $P_x=0$ gives $g_x=m$, and \eqref{eq:local-repeated-trace} gives $T_j=0$ exactly when $z=s+\beta/e$. Substitution into $P=0$ and the predator nullcline gives \eqref{bt:candidate}, including its converse. The local coordinates $u=x-z$, $v=F$ expose a nonzero nilpotent block and the two quadratic coefficients relevant to a regular BT point. In these coordinates $a_{20}=dm g_2/[2(d+m)]$, $b_{11}=g_2-dem/[\beta(d+m)]$. Thus $g_2\ne0$ and the first inequality of \eqref{bt:original-tests} give $a_{20}b_{11}\ne0$. To test the parameter rank at the critical state put $K_0=rz^2(1+\alpha z)/k^2$ and $K_1=r(2z+3\alpha z^2)/k^2$. Write $H(x,v;k,m)=\dot v$, $h_0=H(z,0;k,m)$, $h_x=H_x(z,0;k,m)$ and $h_v=H_v(z,0;k,m)$. The change $u=U+c_{02}U^2/2$, $v=(1+c_{02}U)V$, with $c_{02}=de/[\beta(d+m)]$, removes the critical $V^2$ term. Translation in $U$ to remove the linear displacement gives the unfolding parameters, to first order, $\mu_1=h_0$ and $\mu_2=h_v-b_{11}(h_x-c_{02}h_0)/(2a_{20})$. Differentiating at $(k_B,m_B)$ gives
+\begin{equation}\label{bt:rank}
+ \det D_{(k,m)}(\mu_1,\mu_2)=
+ -\frac{d^2[K_0(\beta dg_2+em^2)-\beta m(d+m)K_1]}{\beta g_2(d+m)^2}.
+\end{equation}
+The bracket divided by $rz/k^2$ is nonzero by the second test. The regular BT theorem in these local parameter coordinates gives the three curves \cite[Sec.~8.4]{kuznetsov1998}.
+
+\end{proof}
+
+\paragraph*{Coverage of the global tests.} The entropy argument adapts the cancellation used by Cantrell and Cosner for spatially homogeneous Beddington--DeAngelis predation with logistic prey \cite[Lemma~3.3 and Eqs.~(3.8)--(3.10), pp.~212--214]{cantrell}. Their denominator $1+Bu+Cv$ and logistic growth yield a condition $B(1-u^*)<1$. Here the denominator $\beta+y$ has no prey term; increasing growth below $x_p$ makes the position $X\ge k-1/\alpha$ essential for the sign in this particular argument. U2 covers a larger interval of $s$ than U1 for $m<2r$, and U1 covers a larger one for $m>2r$. They coincide when $m=2r$, and U2 applies throughout $0<s<k$ when $m\le r$, since
+
+\begin{equation}\label{gas:baseline-comparison}
+(k-1/\alpha)(1-r/m)-x_p=\frac{(k-1/\alpha)(m-2r)}{2m}.
+\end{equation}
+
+Under $\pi_k\le M$ and $s<k$, the algebraic alternative $m\le r$ or $\Delta_P<0$ in U3 is also necessary for uniqueness. Indeed, when $m>r$, every real root is positive and feasible; $P(x_p)<0$ rules out a triple root at $L/3<x_p$.
+
+In the order $(r,k,\alpha,m,\beta,e,d)$ the following examples each satisfy only the indicated mortality test of the pair.
+\[
+ (1,1,10,24/5,12/25,1,3/2)\quad(\mathrm{U8}),\qquad
+ (1,1,4,3,3/100,1,4/5)\quad(\mathrm{U9}).
+\]
+U5 and U6 use $\tau_f(x)+\lambda P(x)<0$ on $[0,k]$, with $\tau_f(x)=xf'(x)-(d/m)f(x)$, equal to the branch trace only at an equilibrium. Every parameter set satisfying U7 satisfies the tangent test for U5, and the converse fails. For instance, $(r,k,\alpha,m,\beta,e,d)=(1,1,10,10,7/2,1,1)$ has $X=1/2$, $P^{\prime}>0$, $T_1=-4/5$, $b(0)=-658/375$ and $b(k)=-113/375$, whereas the U7 endpoint has $N(k)=397/500>0$. Whether the tangent test implies U6 or conversely remains open. A unique equilibrium above the growth peak is locally attracting; its global attraction outside the sufficient conditions remains undecided.
+
+\subtopic{Exact coexistence configurations and their continuations}\label{sec:case-a-base}\label{sec:exact-branch-stability}\label{sec:bt-exact-branches}
+
+When two roots collide, a surviving equilibrium may change rank among the feasible roots. Within each parameter family, $E_L,E_S,E_H$ follow the branches through their continuous prey and predator coordinates.
+
+\resultroom
+\begin{theorem}[Bistability, persistence and degenerate collisions]\label{thm:branch-examples}
+Each part specifies an independent set of parameters and identifies the equilibria by their prey coordinates.
+\begin{resultparts}
+\item\label{prop:case-a-local} \textbf{Bistable baseline.} At the bistable baseline (Case A) there are two hyperbolic attracting foci $E_L=E_2^{(1)}$ and $E_H=E_2^{(3)}$, with the saddle $E_S=E_2^{(2)}$ between them. Their positions, in order of increasing prey density, are
+\begin{equation}\label{eq:case-a-points}
+ E_L=\left(\tfrac{1}{20},\tfrac{38}{11}\right),\qquad
+ E_S=\left(\tfrac{3}{20},\tfrac{136}{11}\right),\qquad
+ E_H=\left(\tfrac{11}{20},48\right).
+\end{equation}
+The corresponding parameters are
+\begin{equation}\label{eq:case-a-base}
+ (r,k,\alpha,m,\beta,e,d)=(1,1,4,147/100,1,2000/33,1).
+\end{equation}
+
+\item\label{prop:beta-continuation} \textbf{Interference and the surviving high branch.} The attracting high-density branch $E_H$ persists throughout $0<\beta<112$ for $(r,k,\alpha,m,e,d)=(7,7,1,16,1,1)$. Its simple prey coordinate $3<X_H<7$ increases with interference, and $Y_H=16X_H-\beta$. For $0<\beta<4$ it is the third of three simple coexistence equilibria. At $\beta=4$ the low and middle branches meet at $(1,12)$ in an ordinary saddle-node, while the high branch passes through $(4,60)$ as the second of two distinct equilibria. For $4<\beta<112$ the high branch is the sole coexistence equilibrium. As $\beta$ increases to $112$, its coordinates tend to $E_1=(7,0)$. For $\beta\ge112$ there is no coexistence equilibrium.
+
+\item\label{prop:cusp-example} \textbf{Nonzero-trace cusp.} The equilibrium $(3/10,21/50)$ is a locally attracting triple point at the cusp of the two fold curves in the $(m,\beta)$ plane. The cusp lies at $(37/10,27/200)$ for $(r,k,\alpha,e,d)=(1,1,10,1,2)$. Nearby parameters inside the cusp have three simple feasible points and those outside have one. The transverse eigenvalue at the triple point is $-227/370$, and the centre flow attracts from both sides.
+
+\item\label{prop:bt-exact-branches} \textbf{Regular BT point and a separate attracting focus.} The lower equilibrium $E_2^{(1)}=(1/5,144/425)$ is an unstable regular BT point and the separate upper equilibrium $E_H=E_2^{(2)}=(1/2,18/17)$ is a simple attracting focus at
+
+\begin{equation}\label{bt:exact}
+ (r,\alpha,\beta,e,d)=\left(1,10,\frac{12}{85},1,\frac{17}{12}\right),
+ \qquad(k_B,m_B)=\left(1,\frac{17}{5}\right).
+\end{equation}
+
+The upper focus persists when $(k,m)$ vary independently near this pair with the other five parameters fixed. Write $m_{\rm fold}(k)$ for the local fold through the lower point. For $m>m_{\rm fold}(k)$ two simple equilibria $E_L,E_S$ lie near that point, in order of increasing prey density; on the other side only the separate $E_H$ remains. The fold and the incident Hopf arc have the common tangent
+
+\[
+ m-\frac{17}{5}=\frac35(k-1)+O((k-1)^2).
+\]
+
+The nearby Hopf arc lies on $E_L$ for $k<1$. A local saddle-homoclinic curve is guaranteed by Theorem~\ref{thm:bt-regularity}; locating it at a specified finite offset would require a separate global connection calculation.
+\end{resultparts}
+\end{theorem}
+
+Table~\ref{tab:example} gives the coordinates and local types at four values of the interference parameter in part (ii). Figure~\ref{fig:num-branches} in Section~\ref{num:beta-track} follows the same branch between these parameter values. The current index $j$ of $E_H=E_2^{(j)}$ is one plus the number of distinct feasible prey coordinates below $X_H$.
+
+\begin{inplacetable}
+\caption{Coexistence equilibria and the boundary endpoint along the interference path.}\label{tab:example}
+\medskip
+\begin{tabular}{@{}lll >{\raggedright\arraybackslash}p{.41\linewidth}@{}}
+\toprule
+$\beta$ & Point & $(X,Y)$ & Local type \\
+\midrule
+$2$ & $E_L=E_2^{(1)}$ & $(2-\sqrt3,30-16\sqrt3)$ & Repelling focus\\
+    & $E_S=E_2^{(2)}$ & $(2,30)$ & Saddle\\
+    & $E_H=E_2^{(3)}$ & $(2+\sqrt3,30+16\sqrt3)$ & Attracting node\\
+$4$ & $E_2^{(1)}$ & $(1,12)$ & Unstable double root, $T_1=13/4$\\
+    & $E_H=E_2^{(2)}$ & $(4,60)$ & Attracting node\\
+$20$ & $E_H=E_2$ & $(5,60)$ & Attracting node\\
+$112$ & $E_1$ & $(7,0)$ & Nonhyperbolic, locally asymptotically stable in the feasible quadrant\\
+\bottomrule
+\end{tabular}
+\end{inplacetable}
+
+\begin{proof}
+\proofpart{(i)} Here $s=11/980$ and $P(x)=4(x-1/20)(x-3/20)(x-11/20)$. All three roots lie in $(s,1)$ and \eqref{eq:interior-index} gives the displayed predator densities. The middle point has $D_S=-544/3675$. At the two outer roots \eqref{eq:local-spectrum} gives
+\[
+ (T_L,D_L)=(-3163/4900,38/245),\qquad (T_H,D_H)=(-8573/4900,192/245).
+\]
+Both traces and both discriminants $T_j^2-4D_j$ are negative, giving the stated focus types.
+
+\proofpart{(ii)} Here $P(X)=X(X-3)^2-\beta$. On a root, $Y=16X-\beta=X(7-X)(X+1)$, so $0<X<7$ is equivalent to feasibility. The derivative of $X(X-3)^2$ is $3(X-1)(X-3)$. On $(0,1)$, $(1,3)$ and $(3,7)$ the function takes the respective endpoint values $0,4$, $4,0$ and $0,112$, and is strictly monotone on each interval. This yields the stated ranks and the continuous, increasing coordinate $X_H$ on the last interval. Since $X_H>x_p=3$, Theorem~\ref{prop:local-simple} makes the high branch a sink throughout.
+
+At $\beta=4$, $P=(X-1)^2(X-4)$, with $P_{xx}(1)=-6$, $P_\beta=-1$ and $T(1)=13/4$. These verify the ordinary fold conditions of Theorem~\ref{thm:ordinary-fold}. Substitution in \eqref{eq:local-spectrum} gives the trace and determinant at each feasible coordinate:
+\[
+ T(X)=(90X-31X^2-7)/16,\qquad D(X)=3f(X)(X-1)(X-3)/16 .
+\]
+Their signs and the discriminant $T(X)^2-4D(X)$ give the types listed in Table~\ref{tab:example}. At $\beta=112$ the high branch reaches $X=7$, $Y=0$ and $s=k$. The stability in the final row follows from Section~\ref{sec:boundary}.
+
+At the same lower collision $(m,\beta)=(16,4)$ and $(x,y)=(1,12)$, the parameter partials are $P_m=1$ and $P_\beta=-1$. Holding $\beta=4$ therefore gives the saddle and repelling node for $m>16$ locally. Holding $m=16$ gives the same pair for $\beta<4$. The attracting branch through $(4,60)$ survives both crossings.
+
+\proofpart{(iii)} Here $P=10X^3-9X^2+(m-1)X-2\beta$. Write $u=X-3/10$, $v=m-37/10$, $b=\beta-27/200$. The equilibrium equation becomes $10u^3+vu+(3v/10-2b)=0$. Its linear and constant coefficients are independent affine parameter coordinates, since their Jacobian determinant in $(v,b)$ is $-2$. The double roots satisfy $v=-30u^2$ and $3v/10-2b=20u^3$, the ordinary semicubical cusp. All nearby roots remain feasible by strict feasibility at the collision. The transverse eigenvalue is $-227/370$ and \eqref{eq:local-centre} has cubic coefficient $-5600/227$. This is a cusp with a one-dimensional centre manifold; the zero-trace triple root has a nilpotent linearisation.
+
+\proofpart{(iv)} At the base vector $P(x)=10(x-1/5)^2(x-1/2)$. The predator nullcline gives the predator density at each root. At the lower point the nilpotent Jacobian, the quadratic coefficients and the parameter derivative of the unfolding are
+
+\begin{equation}\label{bt:exact-rank}
+ \begin{aligned}
+ J_1&=\begin{pmatrix}1&-5/12\\12/5&-1\end{pmatrix},&
+ (a_{20},b_{11},c_{02})&=(3,-13/12,25/12),\\
+ D_{(k,m)}(\mu_1,\mu_2)&=\begin{pmatrix}3/25&-1/5\\179/90&-1799/1224\end{pmatrix},&
+ \mathcal U&=271/1224.
+ \end{aligned}
+\end{equation}
+
+Differentiation of the original vector field also gives \[ \det D_{(x,y,k,m)}(F,G,\operatorname{tr}J,\det J)=271/204 . \] At the other root $T_2=-7/4$, $D_2=9/8$, and $T_2^2-4D_2=-23/16$, so the simple branch through the attracting focus persists.
+
+Use $T_{\rm br}(x;k,m)=xf'(x;k)-d+ds/x$ from \eqref{eq:trace-profiles}. The fold solves $(P,P_x)=0$; the zero-trace curve solves $(P,T_{\rm br})=0$. At the BT point $(P_x,P_k,P_m)=(0,-3/25,1/5)$, $P_{xx}=-6$ and $\partial_x T_{\rm br}=-13/12$. The Jacobian of each pair with respect to $(x,m)$ is invertible, so $k$ parametrises each curve. Along either one, $P_k+P_m\,dm/dk=0$ at the BT point, giving the stated tangent. With $k$ fixed, $P_m>0$ and $P_{xx}<0$ place the simple pair above $m_{\rm fold}(k)$; the smaller of these roots has $P_x>0$ and the larger has $P_x<0$.
+
+Along the zero-trace curve the same differentiation gives $dx/dk=189/221$ at $k=1$. Substitution in the total derivative of $D_j=d(1-s/x)P_x$ yields $dD_j/dk=-1355/221$. Thus $D_j>0$ on the $k<1$ side nearby: the Hopf arc is on the lower of the two simple branches. The other simple equilibrium near the collision is the saddle $E_S$.
+\end{proof}
+
+\par\ifdim\dimexpr\pagegoal-\pagetotal\relax<12\baselineskip\newpage\fi
+\subtopic{Consumption, enrichment and mortality paths}\label{sec:hopf-shared}\label{sec:hopf-enrichment}\label{sec:hopf-recovery}\label{sec:cycle-source-paths}\label{sec:cycle-mortality}
+
+Enrichment can create a cycle at one crossing or produce separate crossings at loss and recovery of stability. For fixed $r,\alpha,m,\beta,e,d$, U1 excludes positive cycles on $\max\{s,1/\alpha\}<k\le 2s+1/\alpha$, where $s=d\beta/(em)$.
+
+\begin{theorem}[Oscillatory transitions on specified parameter paths]\label{cyc:two-paths}
+Each path varies a single parameter. The conclusions about limiting orbits apply to initial states $z_0=(x_0,y_0)\in\Omega$.
+\begin{resultparts}
+\item\label{prop:hopf-shared} \textbf{Two directions through one Hopf equilibrium.} The equilibrium $E_2=(1/5,6/25)$ loses stability through a supercritical Hopf bifurcation along either of two paths through $(m,k)=(24/5,1)$, with $(r,\alpha,\beta,e,d)=(1,10,6/25,1,2)$. One path varies $m$ at $k=1$, the other varies $k$ at $m=24/5$. On each path the coexistence point is unique near the crossing. On both paths $E_2$ is a sink just below the critical parameter and an attracting weak focus at criticality. Just above it, $E_2$ is a source surrounded by a small attracting cycle. The moving-branch derivatives differ although the critical frequency and cubic coefficient are shared:
+\begin{equation}\label{hopf:shared}
+ \widehat T'(m_H)=\frac{61}{168},\quad
+ \widehat T'(k_H)=\frac{23}{35},\quad
+ \omega=\sqrt{7/5},\qquad c_H=-\frac{1525}{168}.
+\end{equation}
+On the consumption path $m_H=24/5$ is the only feasible trace zero. For every $m>24/5$ the unique coexistence equilibrium is a hyperbolic source, every nonstationary positive solution has a periodic $\omega$-limit, and at least one periodic orbit is isolated. At fixed $m=24/5$, the same conclusion about periodic limits holds for $k>1$ sufficiently close to $1$. The total number of cycles is undetermined on both paths (Table~\ref{cyc:scope-table}).
+
+\item\label{prop:hopf-recovery} \textbf{Loss and recovery under enrichment.} The unique coexistence equilibrium loses stability at $k_1$ and regains it at $k_2$ on the enrichment path $19/10\le k\le13/5$ with $(r,\alpha,m,\beta,e,d)=(8/3,2,6,1,1,1)$. The point $E_2(k)=(X(k),6X(k)-1)$ moves to larger prey densities ($X^{\prime}(k)>0$). Its only two trace zeros are
+\begin{equation}\label{hopf:kevents}
+\begin{aligned}
+ (X(k_1),Y(k_1),k_1)&=(1/2,2,2),\\
+ (X(k_2),Y(k_2),k_2)&=
+ \left(\frac{9+\sqrt{241}}{32},\frac{11+3\sqrt{241}}{16},\frac{367+23\sqrt{241}}{288}\right).
+\end{aligned}
+\end{equation}
+Along this branch the trace crosses zero upwards at $k_1$ and downwards at $k_2$, with $c_H<0$ at both. On the stated interval $E_2(k)$ is a sink for $k<k_1$ or $k>k_2$ and a source for $k_1<k<k_2$. At $k=k_1$ and $k=k_2$, $E_2(k)$ is a locally asymptotically stable weak focus by Theorem~\ref{thm:hopf-local}. An attracting small cycle exists for $k$ just above $k_1$ and for $k$ just below $k_2$. At each $k$ in the open interval $(k_1,k_2)$, every nonstationary positive solution has a periodic $\omega$-limit and at least one cycle is isolated. The total cycle count, whether the two local families connect, and the global fate of orbits after local stability returns at $k_2$ remain open.
+
+Figure~\ref{rest:hopf-figure} shows the equilibrium branch and sampled periodic orbits on this enrichment path.
+
+\item\label{cyc:mortality} \textbf{Mortality, oscillations and extinction.} Positive solutions converge to the unique coexistence equilibrium for $d_D\le d<10$ and to $E_1$ for $d\ge10$ along the mortality path $(r,k,\alpha,m,\beta,e)=(1,1,10,24/5,12/25,1)$. At lower mortalities $0<d<d_c$ every nonstationary positive solution has a periodic limit. For $0<d<10$ the coexistence point is $E_2=(z,24z/(5d)-12/25)$, where $z\in(d/10,1)$ solves $10z^3-9z^2+19z/5-12d/25=0$. Its only trace zero occurs at prey density $z_c$ and mortality
+\[
+d_c=\tfrac5{12}z_c(50z_c^2-45z_c+19),\qquad \frac{1319364049}{10^9}<d_c<\frac{1319364052}{10^9}.
+\]
+Criterion U8 gives global asymptotic stability from the mortality
+\begin{equation}\label{cyc:power-mortality}
+ d_D=\frac{622-6\sqrt{6134}}{115}\simeq1.32244,\qquad d_c<d_D<9/2.
+\end{equation}
+Local stability at $d_D$ gives convergence at equality. Table~\ref{cyc:mortality-table} distinguishes the trace crossing at $d_c$ from the mortality value $d_D$ at which criterion U8 begins to guarantee global convergence.
+\end{resultparts}
+\end{theorem}
+
+\begin{inplacetable}
+\caption{Local cycle creation and parameter intervals with periodic limits. In the last column all strictly positive initial states except the equilibrium are included.}\label{cyc:scope-table}
+\medskip
+\begin{tabular}{@{}L{.31\linewidth}L{.30\linewidth}L{.31\linewidth}@{}}\toprule
+Parameter path & Small attracting cycle & Periodic limit from each such initial state\\\midrule
+Part (i), $k=1$, varying $m$ & just above $m=24/5$ & every $m>24/5$\\
+Part (i), $m=24/5$, varying $k$ & just above $k=1$ & $k>1$ sufficiently close to $1$\\
+Part (ii), varying $k$ & just above $k_1$ and just below $k_2$ & every $k_1<k<k_2$\\
+\bottomrule\end{tabular}
+\end{inplacetable}
+
+\begin{inplacetable}
+\caption{Outcomes from positive initial densities as $d$ varies, with $(r,k,\alpha,m,\beta,e)=(1,1,10,24/5,12/25,1)$. The trace vanishes at $d_c\simeq1.31936$; U8 excludes cycles from $d_D\simeq1.32244$.}\label{cyc:mortality-table}
+\smallskip\begin{tabular}{@{}L{.17\linewidth}L{.24\linewidth}L{.49\linewidth}@{}}\toprule
+Mortality & Equilibrium & Fate of the initial state\\\midrule
+$0<d<d_c$ & $E_2$ is a source & Every $z_0\ne E_2$ has a periodic limit. At least one limit cycle exists.\\
+$d=d_c$ & $E_2$ has purely imaginary eigenvalues & Nonlinear stability and the fate of other initial states remain undetermined.\\
+$d_c<d<d_D$ & $E_2$ is a sink & Nearby states converge to $E_2$. The presence of exterior cycles is unresolved by these results.\\
+$d_D\le d<10$ & $E_2$ is globally asymptotically stable & Every positive initial state converges to $E_2$, including at $d=d_D$.\\
+$d=10$ & $E_1=(1,0)$ & All positive solutions converge to $E_1$, with $t y(t)\to66/1975$ in original time.\\
+$d>10$ & $E_1=(1,0)$ & All positive solutions converge to $E_1$.\\
+\bottomrule\end{tabular}\end{inplacetable}
+
+\begin{proof}
+\proofpart{(i)} At the common parameter values $P_x(x)=30(x-3/10)^2+11/10$. Its positive leading coefficient and negative discriminant persist nearby on both paths, so there is just one feasible root. On the consumption path $d\beta/e=12/25$. Multiplying the trace by $m=f(x)+12/(25x)$ gives $\mathcal S_m(x)=(xf(x)+12/25)f'(x)-df(x)$, which factors as
+\[
+ 25\mathcal S_m(x)=(5x-1)(1000x^3-1150x^2+175x-58).
+\]
+The cubic factor has discriminant $-214501937500<0$ and changes sign between 1 and 2. The only root of the quartic in $(0,x_p)=(0,9/20)$ is $z=1/5$. Substitution gives $m_H$, $E_2$, $P_x=7/5$, $dX/dm=-1/7$ and $\mathcal S_m'(z)=-61/5$. On the $k$ path one has $dX/dk=3/35$ at the shared point. Differentiating $m\widehat T=\mathcal S_m(X)$ at the crossing gives $\widehat T^{\prime}(m_H)=\mathcal S_m^{\prime}(z)X^{\prime}(m_H)/m_H$. On the $k$ path we differentiate $Xf^{\prime}(X)-df(X)/m$ along the branch. Substitution in the original-time coefficient formula \eqref{hopf:tensor} then gives \eqref{hopf:shared}. Both paths meet the same critical field, so the frequency and cubic coefficient agree, while each trace derivative includes the motion of the equilibrium in its own parameter direction. Theorem~\ref{thm:hopf-local} gives the small attracting cycle on each path. At fixed $m=24/5$, the unique coexistence point is a hyperbolic source for all $k>1$ sufficiently close to $1$, since $\widehat T^{\prime}(1)=23/35>0$. Theorem~\ref{cyc:existence} then gives a periodic orbit as the $\omega$-limit set of every other strictly positive trajectory. This argument does not identify every such limit with the small Hopf cycle.
+
+At fixed $k=1$ the periodic-limit conclusion extends to every $m>24/5$. Then $s=12/(25m)<k$ and $P'(x)=30(x-3/10)^2+m-37/10>0$. The signs $P(s)=-sf(s)<0<P(k)=m(k-s)$ give one simple feasible root. Its only trace zero occurs at $m=24/5$, with positive crossing speed. The trace stays positive for every larger $m$. By Theorem~\ref{cyc:existence}, every other strictly positive solution has a periodic forward limit and at least one such orbit is isolated.
+
+\proofpart{(ii)} The quadratic $P_x$ in $x$ has positive leading coefficient and discriminant $128(8k^2-23k+2)/(9k^2)$. Its convex numerator factor is negative at both endpoints of the stated $k$ interval, hence throughout it. Thus $P_x>0$ and the signs $P(s)<0<P(k)$ give one feasible simple root, with $X'(k)=-P_k/P_x=rX^2(1+\alpha X)/(k^2P_x)>0$. Along this branch,
+\[
+ K_{\rm eq}(x)=\frac{8x^2(2x+1)}{16x^2-10x+3},\qquad
+ T_{\rm br}(x;K_{\rm eq}(x))=-\frac{(2x-1)(32x^2-18x-5)}{6x(2x+1)} .
+\]
+The remaining zero of the numerator is negative. Substituting the two positive roots into $K_{\rm eq}$ and the predator nullcline gives \eqref{hopf:kevents}. The branch derivative and the original-time coefficient in \eqref{hopf:tensor} give
+\begin{equation}\label{hopf:kvalues}
+\begin{aligned}
+ \bigl(\widehat D(k_1),\widehat T'(k_1),c_H(k_1)\bigr)&=(8/9,1/2,-22/9),\\
+ \widehat D(k_2)&=(-2657+183\sqrt{241})/450,\\
+ \widehat T'(k_2)&=(-489712+31328\sqrt{241})/1975,\\
+ c_H(k_2)&=(-2092524+134156\sqrt{241})/17775 .
+\end{aligned}
+\end{equation}
+Comparing squares of positive integers gives $\widehat D(k_2)>0$, $\widehat T'(k_2)<0$ and $c_H(k_2)<0$. At $k_1$ the crossing speed is positive and $c_H(k_1)<0$. The trace signs and Theorem~\ref{thm:hopf-local} yield the stated stability intervals and the two local attracting families. Between the two crossings the unique equilibrium is a source, so Theorem~\ref{cyc:existence} gives the periodic limits and the existence of an isolated orbit.
+
+\proofpart{(iii)} Here $s=d/10$ and $P'(x)=30(x-3/10)^2+11/10$. Solving $P(z)=0$ for mortality gives the increasing function $d(z)=5z(50z^2-45z+19)/12$, from $d(0)=0$ to $d(1)=10$. The root in $(0,1)$ is feasible since $1-s/z=f(z)/m>0$. Its trace is $zQ_d(z)/288$, where
+\[
+ Q_d(z)=12500z^4-22500z^3+13625z^2-8910z+2117 .
+\]
+Putting $z=\xi/(1+\xi)$ gives
+\[
+ (1+\xi)^4Q_d(z)=2117-442\xi-403\xi^2-13512\xi^3-3168\xi^4.
+\]
+This expression decreases strictly from $2117$ to $-\infty$ for $\xi>0$. Substituting $z=330021955/10^9$ and $330021956/10^9$ gives opposite signs in that order, and the corresponding values of $d(z)$ give the bounds on $d_c$. Thus the trace is positive below $d_c$ and negative above it. Theorem~\ref{cyc:existence} gives the periodic limits for $0<d<d_c$. At equality the spectrum gives no nonlinear classification.
+
+Here $r(\alpha-1/k)=9$ and $em/\beta=10$. For $0<d<38/5$ the U8 condition $\Delta_8\ge0$ in \eqref{gas:power-def} becomes
+\[
+ 10(38/5-d)^2\le36d(48/5-d)
+ \quad\Longleftrightarrow\quad Q(d):=115d^2-1244d+1444\le0.
+\]
+The smaller zero of $Q$ is $d_D$. Since $Q(33/25)>0$, $Q(4/3)<0$ and $Q(38/5)<0$, it lies in $(33/25,4/3)$ and the larger zero exceeds $38/5$. For $d\ge38/5$ the first case of \eqref{gas:power-def} gives $\Delta_8=9$. Thus U8 excludes cycles for $d\ge d_D$, including equality. At $d_D>d_c$ the unique equilibrium already has negative trace and positive determinant; Theorem~\ref{gas:closure-result} gives global asymptotic stability at equality. Thus $d_D$ is the endpoint of the sufficient stability criterion. The U1 condition also holds on $9/2\le d<10$ since $s\ge x_p$. For $d\ge10$, $s\ge k$ gives convergence to $E_1$ by Theorem~\ref{fnd:extinction}. At $d=10$ substituting $a_0=r(1+\alpha k)=11$ in \eqref{mig:limits} gives the stated rate.
+\end{proof}
+
+
+\subtopic{Existence, uniqueness and coexistence of periodic orbits}\label{sec:cycles}\label{sec:unique-cycle-region}\label{sec:multiple-cycle-region}
+
+When the unique coexistence equilibrium is a simple source, every other positive trajectory approaches a periodic orbit by Theorem~\ref{cyc:existence}. Uniqueness would force these limits to coincide. With an attracting coexistence equilibrium, nested cycles can instead separate initial states with different fates.
+
+\resultroom
+\begin{theorem}[Periodic limits and the number of periodic orbits]\label{thm:cycle-regimes}
+Consider periodic trajectories in the open quadrant $\Omega$, with periods measured in the original time $t$.
+\begin{resultparts}
+\item\label{cyc:open-source} \textbf{Periodic limits on an open parameter region.} A unique hyperbolic source coexists with at least one isolated periodic orbit throughout the nonempty open region of the seven original parameters specified below. Every $z_0\in\Omega\setminus\{E_2\}$ has a periodic orbit as its limit set in this region. With $s=d\beta/(em)$, the conditions are
+
+\begin{equation}\label{cyc:openset}
+\begin{gathered}
+ s<k/6,\qquad m-r>\frac{r\alpha}{3k}(k-1/\alpha)^2,\qquad P(k/6)<0<P(k/4),\\
+ d(1-4s/k)<\min\bigl\{(k/6)f'(k/6),\ (k/4)f'(k/4)\bigr\}.
+\end{gathered}
+\end{equation}
+
+\item\label{cyc:unique} \textbf{One cycle attracting every nonstationary positive solution.} Exactly one positive periodic orbit exists, is hyperbolic, and attracts every positive initial state other than $E_2=(x_*,emx_*/d-\beta)$ under the following conditions. The interval $s<x<k$, with $s=d\beta/(em)$, contains exactly one root $x_*$ of $P$ and that root is simple. Assume also that $m>f(x_p)$, the trace $T_1$ at $E_2$ is positive, and
+\[
+ \tau_f(x)P'(x)-\tau_f'(x)P(x)>0\quad(0<x<k),\qquad
+ \tau_f(x)=xf'(x)-(d/m)f(x).
+\]
+
+With $(r,k,\alpha,m,\beta)=(2,3,10/3,24,5)$, these inequalities hold on the entire closed rectangle
+\begin{equation}\label{cyc:rectangle}
+5\le d\le7,\quad 15/28\le s\le5/9,\quad e=5d/(24s).
+\end{equation}
+
+Here{\phantomsection\label{ai:rates}} $d$ and break-even density $s$ select a pair $(d,e)$ of original rates. The equilibrium is $(x_*,24ex_*/d-5)$, where $x_*$ is the sole root of $P$ in $(s,3)$. The explicit rectangle is independent of the one-parameter paths in Table~\ref{cyc:scope-table}.
+
+\item\label{cyc:localtwo} \textbf{Nested cycles near a subcritical Hopf point.} A repelling inner cycle and at least one isolated outer cycle surround the unique coexistence sink for every $d_0<d<d_0+\varepsilon$, for some $0<\varepsilon\le1/200$, on the mortality path
+\begin{equation}\label{cyc:Hpath}
+ (r,k,\alpha,m,\beta,e)=(1,1,4,17/10,11/250,187/630),\qquad d_0=187/630 .
+\end{equation}
+At $d_0$ the branch passes through $(1/10,63/500)$. In the stated open interval the sink and the repelling inner orbit are hyperbolic. The outer cycle attracts from its inner side.
+
+Initial states near the sink converge to it, while some just outside the repelling orbit approach the outer cycle. Its stability from outside, its hyperbolicity, the total cycle count and the size of the interval of mortality remain undetermined.
+
+\item\label{cyc:concretetwo} \textbf{At least two isolated periodic orbits on an open set of the original parameters.} At the parameter vector below and throughout an open neighbourhood in the seven original parameters, at least two isolated periodic orbits surround the unique coexistence equilibrium, which is a hyperbolic sink. With the six parameters in \eqref{cyc:Hpath}, the equilibrium and its mortality at the specified point are
+\begin{equation}\label{cyc:dagger}
+ X=\tfrac1{10}+10^{-10},\qquad
+ d_\dagger=\tfrac{425}{63}\bigl(4X^3-3X^2+\tfrac7{10}X\bigr),
+ \qquad Y=emX/d_\dagger-\beta .
+\end{equation}
+
+The inner of the two cycles repels from its outer side and the outer attracts from its inner side. The two-boundary construction applies independently of the size of $\varepsilon$ in (iii). Their hyperbolicity, the size of the parameter neighbourhood and the total number of periodic orbits are undetermined.
+
+\item\label{cyc:means} \textbf{Mean densities on any positive cycle.} The mean densities of any positive periodic solution satisfy the predator nullcline $\bar y=(em/d)\bar x-\beta$, even when these values differ from the coexistence coordinates. Here $\bar z=T^{-1}\int_0^T z(t)\,dt$ and $T$ is the period in original time.
+\end{resultparts}
+\end{theorem}
+
+\begin{proof}
+\proofpart{(i)} The quadratic $P'$ attains its minimum $m-r-r\alpha(k-1/\alpha)^2/(3k)>0$ at $x=(k-1/\alpha)/3$. The sign change of $P$ therefore places its unique root in $(k/6,k/4)$. Concavity of $xf'(x)$ and monotonicity of $1-s/x$ give $T_1>0$. All inequalities are strict. On the mortality path at $d=1$, $s=1/10$, the minimum of $P'$ is $11/10$, $P(k/6)=-34/675$, $P(k/4)=51/800$, and the final comparison is $3/5<17/18$.
+
+Theorem~\ref{cyc:existence} gives the periodic limit of every nonstationary positive trajectory in this region.
+
+\proofpart{(ii)} The unique equilibrium $(x_*,y_*)$ is a source. By Theorem~\ref{cyc:existence} every other positive solution has a periodic limit and at least one cycle is isolated. Each periodic orbit has $x<k$, since prey density decreases at a maximum with $x\ge k$. On $0<x<k$ put
+\[
+ \Lambda(x)=y_*\exp\!\left(\int_{x_*}^{x}\frac{d\,du}{u(m-f(u))}\right),\qquad
+ v=-\log(y/\Lambda),\qquad \frac{d\tau}{dt}=\frac{x(m-f)\Lambda}{\beta+y}>0 .
+\]
+The transformed equations are $dx/d\tau=\Phi(x)-e^{-v}$ and $dv/d\tau=-g_Z(x)$, where
+\[
+ \Phi=\frac{\beta f}{(m-f)\Lambda},\qquad
+ g_Z=\frac{emP}{x(m-f)^2\Lambda},\qquad
+ \frac{\Phi'}{g_Z}=\frac{\beta\tau_f}{eP}\quad(x\ne x_*).
+\]
+We have $\Phi(x_*)=1$, $\Phi'(x_*)>0$ since $\tau_f(x_*)=T_1>0$, and $(x-x_*)g_Z(x)>0$ away from $x_*$. The derivative of $\Phi'/g_Z$ is strictly negative by hypothesis. With restoring term $1-e^{-v}$, these signs are precisely Zhang's criterion with damping $-\Phi'$: there is at most one isolated cycle, and it is hyperbolic \cite[Lemma~1]{zegeling1993}. It attracts from both sides since some nonperiodic trajectory approaches it. Any other closed orbit must surround this cycle: its interior contains the unique source by the index theorem, and a nonstationary trajectory sufficiently near the source has an isolated periodic limit inside. If a second orbit existed, the backward orbit of a point in the exterior attracting collar of the first cycle would stay between the two curves. Its backward limit must be another isolated cycle by Poincar\'e--Bendixson and analyticity, contradicting uniqueness.
+
+For \eqref{cyc:rectangle}, $m-f(x_p)=359/20$ and $P'=20(x-9/10)^2/3+83/5$. At both endpoints of the $s$ interval $P(3/5)<0<P(4/5)$, hence $3/5<x_*<4/5$ by linearity in $s$. On this prey interval $m\tau_f$ is concave in $x$ and affine in $d$; its four corner values are at least $418/45$. Finally $W=m(\tau_fP'-\tau_f'P)$ is separately affine in $s$ and $d$. At their four corners put $x=3(j+t)/8$, $j=0,\ldots,7$, and expand $W=\sum_{i=0}^4 b_i t^i$. Direct substitution gives
+\[
+ \min_{\mathrm{corners},\,j,\,0\le\ell\le4}
+    \sum_{i=0}^{\ell}b_i\binom{\ell}{i}\big/\binom{4}{i}
+    =\frac{29285}{144}>0 .
+\]
+These are the degree-four Bernstein coefficients on $0\le t\le1$. The Bernstein basis and the bilinear interpolation weights in $(s,d)$ are nonnegative and sum to one, giving $W>0$ throughout the rectangle.
+
+\proofpart{(iii)} Along \eqref{cyc:Hpath}, $P(x;d)=4x^3-3x^2+7x/10-63d/425$. At $d_0$ this factors as $(x-1/10)[4(x-13/40)^2+7/400]$. For $|d-d_0|<1/200$, $P'$ is at least $7/100$ on $[0,3/20]$, $P(1/20)<0$, and the factorisation gives $P>91/680000$ on $x\ge3/20$. Since $s<1/20$, precisely one root is feasible. At $d_0$ the total derivative of its trace is $-53/935$ and its original-time cubic coefficient is $50/99>0$. The subcritical Hopf theorem yields the repelling inner cycle on the sink side for sufficiently small $d-d_0>0$. Take a point just outside this cycle in its repelling collar. Its backward limit is the cycle; in forward time it crosses the outward transverse boundary of the collar and stays outside that boundary. Permanence gives a compact interior tail, and its limit set contains no equilibrium. Poincar\'e--Bendixson and the analytic return argument give an isolated periodic forward limit.
+
+Every periodic orbit surrounds an equilibrium: the tangent field has index one on the curve, whereas a nonzero field extending over its disk would have index zero. With a unique equilibrium, two disjoint periodic curves are nested. The second orbit therefore surrounds the first. Isolation gives a constant sign to its inner return displacement; the approaching trajectory determines that sign as attractive.
+
+\proofpart{(iv)} The factorisation $P=(x-X)[4x^2+(4X-3)x+4X^2-3X+7/10]$ has a quadratic factor of negative discriminant. Exact substitution gives $s<X<k$, $T_1<0$ and $D_1>0$. To check both crossing directions at this particular mortality, translate the equilibrium to $(u,v)=(0,0)$ and write $J=(j_{ij})$, $T=\operatorname{tr}J<0$. Set
+\[
+ Q=j_{21}u^2+(j_{22}-j_{11})uv-j_{12}v^2,\qquad
+ V=Q+W_3+W_4+W_5,\qquad \eta=25000/18513.
+\]
+The homogeneous polynomials $W_i$ of degree $i$ are determined at $d_0$: set the degree $3,4,5$ terms of $(\beta+Y+v)(\dot V-\eta Q^2)$ to zero successively, with the $u^4$ coefficient of $W_4$ set to zero. Keep these three polynomials fixed at $d_\dagger$ and use the quadratic $Q$ from its own Jacobian. Write $N=(\beta+Y+v)(\dot V-TQ-\eta Q^2)$, $W=V-Q$, and $\|H\|_R=\sum_{i,j}|h_{ij}|R^{i+j}$ for a polynomial $H=\sum h_{ij}u^iv^j$. With $R_2=21/10^6$, $R_1=R_2/4$, the rational coefficient bounds are
+\[
+\begin{gathered}
+ Q\ge 2(u^2+v^2)/25,\quad
+ \|W\|_{R_2}/R_2^2<1/5000,\quad
+ \|uW_u+vW_v\|_{R_2}/R_2^2<1/2000,\\
+ \|N\|_{R_i}/(\beta+Y-R_i)<M_i/5,\qquad
+ (M_1,M_2)=\frac{T^2}{\eta}(2/15,176/25).
+\end{gathered}
+\]
+Thus $|V-Q|<Q/4$ and $V$ increases strictly along every ray to radius $R_2$. For $L_1=-T/(4\eta)$, $L_2=-4T/\eta$, direct substitution gives $L_i<3R_i^2/50$ and $\min(X,Y)>R_2$. Consequently the levels $V=L_i$ enclose nested discs in $\Omega$. On each level $4L_i/5<Q<4L_i/3$, giving $TQ+\eta Q^2\le-M_1$ on the inner curve and $TQ+\eta Q^2\ge M_2$ on the outer. The remainder bound preserves both signs. A point on the outward-crossed curve has its backward orbit trapped between the levels and its forward orbit outside the larger level. Permanence and Poincar\'e--Bendixson give one periodic limit in each region; the nonperiodic approach and analyticity give isolation and the claimed one-sided stability.
+
+ The cubic discriminant stays negative near this parameter vector; simplicity and strict feasibility continue the unique hyperbolic sink inside the smaller disk. Holding both curves fixed, compactness and their strict crossing signs preserve those directions under small independent changes of all seven parameters. Since $s<k$ persists as well, the same two-boundary argument applies at each such point.
+
+\proofpart{(v)} The second original equation gives $(1+\beta/y)\dot y=emx-d(\beta+y)$. The integral of the left side over a period is $[y+\beta\log y]_0^T=0$. Dividing by $dT$ yields the identity.
+\end{proof}
+
+\par\addvspace{.8ex}\noindent\begin{minipage}{\linewidth}
+\section{Numerical simulations}\label{sec:numerical}
+\subsection{The predator-free equilibrium \texorpdfstring{$E_1$}{E1} and the invasion threshold}\label{num:invasion}
+Figures~\ref{fig:boundary-exchange}--\ref{fig:43-pulse} use $(r,k,\alpha,\beta,e,d)=(2,3,2/3,5,5/3,2)$.\par
+\subsubsection{Feasibility at the transcritical crossing}\label{num:transcritical}
+\setlength{\medskipamount}{2pt}
+\begin{inplacefigure}
+\reportfigure{2}{1}{Figures/Figure_01_Transcritical_Bifurcation_and_Population_Bound.pdf}
+\caption{(a) Transcritical branches for $1.8\le m\le2.2$. (b) Weighted density from $(x_0,y_0)=(10,12)$ at $m=2.2$.}\label{fig:boundary-exchange}
+\end{inplacefigure}
+\end{minipage}\par
+
+\par\addvspace{.8ex}\noindent\begin{minipage}{\linewidth}
+\subsubsection{Predator density across the invasion threshold}
+\setlength{\medskipamount}{2pt}
+\begin{inplacefigure}
+\reportfigure{2}{1}{Figures/Figure_02_Predator_Invasion_and_Critical_Decay.pdf}
+\caption{(a) Predator density from $(1,1)$ at $m=1.8,2,2.2$. (b) Critical decay from $(1,1)$ and $(4,8)$ at $m=2$.}\label{fig:num-invasion}
+\end{inplacefigure}
+\end{minipage}\par
+
+\par\addvspace{.8ex}\noindent\begin{minipage}{\linewidth}
+\subsubsection{Phase portraits on the feasible side of predator invasion}\label{num:la-invasion}
+\setlength{\medskipamount}{2pt}
+\begin{inplacefigure}
+\reportfigure{3}{1}{Figures/Figure_03_Invasion_Phase_Portraits.pdf}
+\caption{Phase portraits at $m=1.8,2,2.2$ from $(2.59,0.78)$, $(3.27,0.23)$, $(2.65,0.035)$ and $(2.60,0)$.}\label{fig:la-invasion}
+\end{inplacefigure}
+\end{minipage}\par
+
+\par\addvspace{.8ex}\noindent\begin{minipage}{\linewidth}
+\subsubsection{Prey loss after a finite predator introduction}\label{num:43-pulse}
+\setlength{\medskipamount}{2pt}
+\begin{inplacefigure}
+\reportfigure{2}{1}{Figures/Figure_04_Prey_Loss_After_Predator_Release.pdf}
+\caption{Prey deficit after releases from $(3,\eta)$ with $\eta=0.0005,0.01,0.1$. (a) $m=1.98$. (b) $0.02\le 2-m\le0.4$.}\label{fig:43-pulse}
+\end{inplacefigure}
+\end{minipage}\par
+
+\par\addvspace{.8ex}\noindent\begin{minipage}{\linewidth}
+\subsection{Coexistence equilibria \texorpdfstring{$E_2^{(j)}$}{E2}: configurations and collisions}\label{num:collisions}
+\subsubsection{The lower and upper saddle-node folds}\label{num:folds}
+\setlength{\medskipamount}{2pt}
+\begin{inplacefigure}
+\reportfigure{2}{1}{Figures/Figure_05_Saddle_Node_Bifurcations.pdf}
+\caption{$(r,k,\alpha,\beta,e,d)=(17/3,17/3,1,8/3,1,1)$. (a) Equilibrium branches shown for $11.86\le m\le12.46$. (b) $m=12+\delta$ or $37/3-\delta$, $10^{-7}\le\delta\le0.03$.}\label{fig:nc-folds}
+\end{inplacefigure}
+\end{minipage}\par
+
+\par\addvspace{.8ex}\noindent\begin{minipage}{\linewidth}
+\subsubsection{Slow passage after the loss of an equilibrium pair}\label{num:la-passage}
+\setlength{\medskipamount}{2pt}
+\begin{inplacefigure}
+\reportfigure{2}{1}{Figures/Figure_06_Slow_Passage_After_a_Fold.pdf}
+\caption{Passage from $x_0=0.9$, $y_0=emx_0/d-\beta$, to $x=1.1$ for $(r,k,\alpha,\beta,e,d)=(17/3,17/3,1,4/9,1,6)$ and $m=12-\varepsilon$, $10^{-7}\le\varepsilon\le10^{-2}$.}\label{fig:la-passage}
+\end{inplacefigure}
+\end{minipage}\par
+
+\par\addvspace{.8ex}\noindent\begin{minipage}{\linewidth}
+\subsubsection{Interference and the surviving high-density branch}\label{num:beta-track}
+\setlength{\medskipamount}{2pt}
+\begin{inplacefigure}
+\reportfigure{2}{1}{Figures/Figure_07_Equilibrium_Branches_and_Interference.pdf}
+\caption{Equilibrium branches for $(r,k,\alpha,m,e,d)=(7,7,1,16,1,1)$ and $\beta=X(X-3)^2$, $0\le X\le7$.}\label{fig:num-branches}
+\end{inplacefigure}
+\end{minipage}\par
+
+\par\addvspace{.8ex}\noindent\begin{minipage}{\linewidth}
+\subsubsection{Stability at fixed triple roots}\label{num:triple-roots}
+\setlength{\medskipamount}{2pt}
+\begin{inplacefigure}
+\reportfigure{2}{1}{Figures/Figure_08_Triple_Root_Stability.pdf}
+\caption{Triple root at $E=(1/4,3/(8d))$ with $(r,k,\alpha,m,e)=(1,1,4,7/4,1)$ and $\beta=1/(16d)$. (a) $d=0.2,0.4$, starting at $E+2.5\times10^{-5}(1,6)$. (b) $d=7/24$, with $x_0=1/4$ and $0.0025\le\sqrt{\dot x(0)}\le0.01$.}\label{fig:nc-triple}
+\end{inplacefigure}
+\end{minipage}\par
+
+\par\addvspace{.8ex}\noindent\begin{minipage}{\linewidth}
+\subsubsection{Fold loci at a triple root with nonzero trace}\label{num:cusp}
+\setlength{\medskipamount}{2pt}
+\begin{inplacefigure}
+\reportfigure{2}{1}{Figures/Figure_09_Cusp_and_Fold_Curves.pdf}
+\caption{Fold curves in $(m,\beta)$ for $(r,k,\alpha,e,d)=(1,1,10,1,2)$, with $0.16\le X\le0.44$ in (a) and $m=3.4$ in (b).}\label{fig:nc-cusp}
+\end{inplacefigure}
+\end{minipage}\par
+
+\par\addvspace{.8ex}\noindent\begin{minipage}{\linewidth}
+\subsection{Local spectra of coexistence equilibria}\label{num:43-responses}
+\subsubsection{Coexistence spectra in the conversion--mortality plane}\label{num:la-atlas}
+\setlength{\medskipamount}{2pt}
+\begin{inplacefigure}
+\reportfigure{2}{1}{Figures/Figure_10_Conversion_and_Mortality_Stability_Map.pdf}
+\caption{Here and in Figure~\ref{fig:la-modes}, $(r,k,\alpha,m,\beta)=(17/3,17/3,1,73/6,8/3)$. The $(e,d)$ ranges are $[0.03,6.6]\times[0.16,6.6]$ in (a) and $[0.475,0.535]\times[0.418,0.478]$ in (b), with $A=(0.50,0.44)$, $B=(1,1)$ and $C=(5,5)$.}\label{fig:la-atlas}
+\end{inplacefigure}
+\end{minipage}\par
+
+\par\addvspace{.8ex}\noindent\begin{minipage}{\linewidth}
+\subsubsection{Node, focus and stability thresholds at fixed densities}\label{num:la-modes}
+\setlength{\medskipamount}{2pt}
+\begin{inplacefigure}
+\reportfigure{2}{2}{Figures/Figure_11_Eigenvalues_at_a_Fixed_Equilibrium.pdf}
+\caption{Eigenvalues at the low equilibrium $(X_L,Y_L)$ for $0.25\le d=e\le16$. Trajectories at $d=e=3.12$ and $3.55$ start at $(X_L,Y_L-10^{-4})$.}\label{fig:la-modes}
+\end{inplacefigure}
+\end{minipage}\par
+
+\par\addvspace{.8ex}\noindent\begin{minipage}{\linewidth}
+\subsection{Loss and recovery of stability under enrichment}\label{rest:hopf}
+\setlength{\medskipamount}{2pt}
+\begin{inplacefigure}
+\reportfigure{2}{1}{Figures/Figure_12_Hopf_Bifurcations_and_Enrichment.pdf}
+\caption{Enrichment with $(r,\alpha,m,\beta,e,d)=(8/3,2,6,1,1,1)$ and $1.9\le k\le2.6$. The orbit at $k=2.3$ starts at $(x_0,y_0)\simeq(0.602098,1.560811)$.}\label{rest:hopf-figure}
+\end{inplacefigure}
+\end{minipage}\par
+
+\par\addvspace{.8ex}\noindent\begin{minipage}{\linewidth}
+\subsection{Two-parameter continuation near a Bogdanov--Takens point}\label{num:bt}
+The Bogdanov--Takens family has $(r,\alpha,\beta,e,d)=(1,10,12/85,1,17/12)$.\par
+\subsubsection{A fold and a Hopf arc on the low-density branch}
+\setlength{\medskipamount}{2pt}
+\begin{inplacefigure}
+\reportfigure{2}{1}{Figures/Figure_13_Bogdanov_Takens_Bifurcation_Curves.pdf}
+\caption{Fold locus for $0.97\le k\le1.02$ and positive-determinant zero-trace locus for $0.97\le k<1$, meeting at $(1,17/5)$. At $k=0.98$, A, B and C use $m=3.385,3.389,3.399$.}\label{fig:num-bt}
+\end{inplacefigure}
+\end{minipage}\par
+
+\par\addvspace{.8ex}\noindent\begin{minipage}{\linewidth}
+\subsubsection{Local trajectories at two nilpotent equilibria}\label{num:43-zero}
+\setlength{\medskipamount}{2pt}
+\begin{inplacefigure}
+\reportfigure{2}{1}{Figures/Figure_14_Double_Zero_Phase_Portraits.pdf}
+\caption{Both panels start at $x=X_*$ with $\dot x(0)=\pm5\times10^{-5}$. (a) BT point, $(k,m,X_*)=(1,17/5,1/5)$. (b) Triple root, $r=k=e=1$, $(\alpha,m,\beta,d,X_*)=(4,7/4,3/14,7/24,1/4)$.}\label{fig:43-zero}
+\end{inplacefigure}
+\end{minipage}\par
+
+\par\addvspace{.8ex}\noindent\begin{minipage}{\linewidth}
+\subsubsection{A section test for a saddle-homoclinic connection}\label{num:bt-loop}
+\setlength{\medskipamount}{2pt}
+\begin{inplacefigure}
+\reportfigure{2}{1}{Figures/Figure_15_Saddle_Separatrix_Matching.pdf}
+\caption{Left saddle branches on $x=X_L$, $\dot x>0$, at $k=0.995$. (a) $m$ ranges from $3.39752533$ to $3.39819882$. (b) $m\simeq3.39793934$ at the numerical match.}\label{fig:bt-match}
+\end{inplacefigure}
+\end{minipage}\par
+
+\par\addvspace{.8ex}\noindent\begin{minipage}{\linewidth}
+\subsubsection{Saddle residence and the lengthening of a period}\label{num:cx-clock}
+\setlength{\medskipamount}{2pt}
+\begin{inplacefigure}
+\reportfigure{2}{1}{Figures/Figure_16_Return_Times_Near_a_Saddle_Loop.pdf}
+\caption{At $k=0.995$, twelve cycles are sampled between $m_H\simeq3.39738247$ and the numerical loop estimate $3.39793934$. Orbits 1--3 use $50\%$, $99\%$ and $99.99\%$ of this interval from $m_H$. Residence is measured in $x>X_S-0.003$.}\label{fig:cx-clock}
+\end{inplacefigure}
+\end{minipage}\par
+
+\par\addvspace{.8ex}\noindent\begin{minipage}{\linewidth}
+\subsection{Bistability and basin switching under enrichment}\label{rest:switch-numerics}
+\setlength{\medskipamount}{2pt}
+\begin{inplacefigure}
+\reportfigure{2}{2}{Figures/Figure_17_Basin_Switching.pdf}
+\caption{$(r,\alpha,m,\beta,e,d)=(1,4,1.47,1,2000/33,1)$. At $k=1$, (A) uses $(0.1,10^{-8})$ and $(0.1,1)$, and (B) samples $[10^{-8},0.95]\times[10^{-3},60]$ at $t=120$. (C) starts at $(3/25,4)$ for $k=1.08,1.09$. (D) uses $y=4$, $1\le k\le1.25$.}\label{rest:switch-figure}
+\end{inplacefigure}
+\end{minipage}\par
+
+\par\addvspace{.8ex}\noindent\begin{minipage}{\linewidth}
+\subsection{Two outcomes at the same hare and lynx growth rates}\label{rest:tanner}
+\setlength{\medskipamount}{2pt}
+\begin{inplacefigure}
+\reportfigure{2}{1}{Figures/Figure_18_Hare_Lynx_Scenarios.pdf}
+\caption{Using Tanner's rates \cite{tanner1975} as tabulated by Haque \cite[Table~6]{haque}, we set $r=0.6775$ and $emk/\beta-d=0.855$ per year. Both runs start at $(40,15)$ with $(k,\alpha,\beta)=(100,0.02,10)$. The solid and dashed curves in (A) use $(m,e,d)=(1,0.1155,0.30)$ and $(1.32796,0.06815,0.05)$ (rounded), respectively.}\label{rest:tanner-fig}
+\end{inplacefigure}
+\end{minipage}\par
+
+\section{Discussion and conclusions}\label{sec:discussion}
+\clubpenalty=10000
+The sign of $emk/\beta-d$ determines whether a rare predator can establish in a prey population at carrying capacity. If $emk/\beta>d$, both species persist from every strictly positive initial state. If $emk/\beta\le d$, every trajectory starting with prey present converges to $(k,0)$. At equality predator density declines only as $y(t)\sim C_y/t$ from positive initial densities (Theorem~\ref{mig:critical}). Even a predator introduction that ultimately fails can depress prey density for a prolonged period, as{\phantomsection\label{ai:below-threshold}} the releases just below threshold in Figure~\ref{fig:43-pulse} illustrate.
+
+In the absence of predators, even a sparse prey population has a positive per capita growth rate near $r$. At fixed $r$ and $k$, raising the weak Allee parameter $\alpha$ increases this rate at intermediate prey densities and shifts its peak towards higher densities. This changes how quickly prey can replenish losses to predation. It leaves the invasion threshold unchanged because predators introduced into the resident prey population encounter the same density $k$.
+
+For a predator, the key quantity is the prey density needed to replace losses to mortality. Increasing $\beta$ lowers intake at any fixed positive densities and raises this break-even prey density, $s=d\beta/(em)$. Figure~\ref{fig:num-branches} follows one example. At $\beta=4$ the low and middle branches meet. The high-density branch passes through $(4,60)$ there and continues to the predator-free state $(7,0)$ at $\beta=112$ (Theorem~\ref{prop:beta-continuation}). Its rank among the distinct coexistence equilibria changes from third to second to first. Prey thus approach carrying capacity along this branch as the predators lose the ability to sustain themselves.
+
+For the hare and lynx scenarios, the selected predator growth rate at prey carrying capacity fixes the combination $emk/\beta-d$. Several feeding and mortality rates are consistent with that value. In Section~\ref{rest:tanner}, two such choices give convergence to an equilibrium and persistent oscillations from the same initial populations. A positive invasion rate establishes persistence in both cases, but it gives no timescale for the fluctuations.
+
+In Haque's logistic model~(2.2), $a\le eb$ suffices for stability under enrichment, where $a,b$ weight prey and predator density in the feeding denominator \cite[Sec.~3.1.3]{haque}. In our model the equilibrium trace is $Xf'(X)-d(1-s/X)$. Weak Allee growth allows the first term to be positive. When $m$ and $k$ are varied separately through the same Hopf point, the trace crosses zero at different rates but the critical frequency is the same (Theorem~\ref{prop:hopf-shared}).
+
+For $(r,\alpha,m,\beta,e,d)=(8/3,2,6,1,1,1)$, increasing $k$ destabilises the coexistence equilibrium at $k_1=2$ and restores stability at $k_2\simeq2.51408$. Every nonstationary positive trajectory has a periodic limit for $k_1<k<k_2$ (Theorem~\ref{prop:hopf-recovery}). Enrichment has a different effect in Figure~\ref{rest:switch-figure}. Both coexistence equilibria continue to attract, but their basin boundary crosses the fixed initial state $(3/25,4)$ near $k=1.085$. At $k=1$, the smaller of two predator introductions at the same initial prey density leads to higher equilibrium densities of both species. The change in the final densities occurs while both equilibria remain locally stable.
+
+The computations also distinguish two sources of long transients. A trajectory can linger where a saddle and a node have disappeared (Section~\ref{num:la-passage}). Near a possible saddle connection, trajectories spend an increasing fraction of each period near the saddle over the sampled range (Section~\ref{num:cx-clock}).
+
+The threshold for invasion and the number of coexistence equilibria are known throughout the parameter range. A single locally attracting equilibrium can share the phase plane with periodic orbits outside its basin. Several sufficient conditions give global convergence. For example, if $(k-1/\alpha)/2\le d\beta/(em)<k$, every strictly positive trajectory approaches the unique coexistence equilibrium. On the mortality path in Table~\ref{cyc:mortality-table}, global attraction holds for $d_D\le d<10$, while the interval between the trace crossing $d_c$ and the sufficient bound $d_D$ remains unclassified globally. Theorem~\ref{cyc:unique} gives a parameter region with a unique attracting cycle. In a different family a stable equilibrium coexists with at least two isolated cycles (Theorem~\ref{cyc:concretetwo}).
+
+\section{Limitations}\label{sec:limitations}
+The cycle count between the enrichment thresholds and the unfolding of the zero-trace triple root remain open. At finite offsets from the Bogdanov--Takens point, the location of the saddle connection is estimated numerically.
+
+\clearpage
+
+\phantomsection\addcontentsline{toc}{section}{\refname}
+
+
+\begin{thebibliography}{99}\raggedright
+\bibitem{centre}
+A. Megretski, \emph{Local Behavior at Equilibria}, Lecture 8,
+MIT 6.243j, Dynamics of Nonlinear Systems, 2003, Theorem~8.3.
+\bibitem{kuznetsov1998} Y.~A. Kuznetsov, \emph{Elements of Applied Bifurcation Theory}, 2nd ed., Springer, 1998.
+\bibitem{haque} M. Haque, A detailed study of the Beddington--DeAngelis predator--prey model, \emph{Mathematical Biosciences} \textbf{234} (2011), 1--16.
+\href{https://doi.org/10.1016/j.mbs.2011.07.003}{doi:10.1016/j.mbs.2011.07.003}.
+\bibitem{haque2009} M. Haque, Ratio-dependent predator--prey models of interacting populations, \emph{Bulletin of Mathematical Biology} \textbf{71} (2009), 430--452. \href{https://doi.org/10.1007/s11538-008-9368-4}{doi:10.1007/s11538-008-9368-4}.
+
+\bibitem{zegeling1993} A. Zegeling,
+Equivariant unfoldings in the case of symmetry of order 4,
+\emph{Serdica} \textbf{19} (1993), 71--79, Lemma~1, p.~75.
+\url{https://www.math.bas.bg/serdica/1993/1993-071-079.pdf}.
+\bibitem{teschl} G. Teschl, \emph{Ordinary Differential Equations and
+Dynamical Systems}, author's online preliminary version
+(preface dated April 2012), Section~7.3: Lemma~7.13, p.~222,
+and Theorem~7.16, pp.~223--224.
+\url{https://www.mat.univie.ac.at/~gerald/ftp/book-ode/ode.pdf}.
+\bibitem{guin} L.~N. Guin, P.~J. Pal, J. Alzahrani, N. Ali, K. Sarkar,
+S. Djilali, A. Zeb, I. Khan and S.~M. Eldin,
+Influence of Allee effect on the spatiotemporal behavior of a diffusive
+predator--prey model with Crowley--Martin type response function,
+\emph{Scientific Reports} \textbf{13} (2023), 4710.
+\href{https://doi.org/10.1038/s41598-023-28419-0}{doi:10.1038/s41598-023-28419-0}.
+\bibitem{cantrell} R.~S. Cantrell and C. Cosner,
+On the dynamics of predator--prey models with the Beddington--DeAngelis functional response,
+\emph{Journal of Mathematical Analysis and Applications} \textbf{257} (2001), 206--222.
+\href{https://doi.org/10.1006/jmaa.2000.7343}{doi:10.1006/jmaa.2000.7343}.
+\bibitem{khan}
+M.~S. Khan, M. Haque, M.~A. Khan and S. Smith?,
+Stability, Bifurcations and Chaos Control in a Discrete-Time Predator--Prey Foraging Arena Model,
+SSRN preprint (2023). \href{https://doi.org/10.2139/ssrn.4540443}{doi:10.2139/ssrn.4540443}.
+\bibitem{tanner1975} J.~T. Tanner, The stability and the intrinsic growth rates of prey and predator populations, \emph{Ecology} \textbf{56} (1975), 855--867.
+\href{https://doi.org/10.2307/1936296}{doi:10.2307/1936296}.
+\bibitem{krebs1995} C.~J. Krebs, S.~Boutin, R.~Boonstra, A.~R.~E. Sinclair, J.~N.~M. Smith, M.~R.~T. Dale, K.~Martin and R.~Turkington, Impact of food and predation on the snowshoe hare cycle, \emph{Science} \textbf{269} (1995), 1112--1115.
+\href{https://doi.org/10.1126/science.269.5227.1112}{doi:10.1126/science.269.5227.1112}.
+\bibitem{holling} C.~S. Holling, Some characteristics of simple types of predation and parasitism, \emph{The Canadian Entomologist} \textbf{91} (1959), 385--398. \href{https://doi.org/10.4039/Ent91385-7}{doi:10.4039/Ent91385-7}.
+\bibitem{arena} R.~N.~M. Ahrens, C.~J. Walters and V. Christensen, Foraging arena theory, \emph{Fish and Fisheries} \textbf{13} (2012), 41--59. \href{https://doi.org/10.1111/j.1467-2979.2011.00432.x}{doi:10.1111/j.1467-2979.2011.00432.x}.
+
+\end{thebibliography}
+\clearpage
+\appendix
+\begingroup
+\raggedright
+\setlength{\parindent}{0pt}
+\setlength{\LTleft}{0pt}
+\setlength{\LTright}{\fill}
+\section{Declaration of AI Use}\label{app:ai-use}
+
+This appendix records the use of ChatGPT for proofreading. The authors are responsible for the mathematical analysis, numerical results, figures and conclusions in this report.
+
+\subsection{Interaction 1}\label{app:ai-interaction-1}
+\subsubsection{Name of the tool}
+ChatGPT (OpenAI).
+
+\subsubsection{Purpose}
+To identify spelling and grammatical errors and suggest clearer wording in the report.
+
+\subsubsection{Exact prompt}
+Checking if there are any grammatical errors in our report
+
+\subsubsection{Proofreading suggestions}
+The table pairs passages in the report with suggested edits. Page numbers link to the passages.
+
+\begin{longtable}{@{}lL{.366\linewidth}L{.366\linewidth}l@{}}
+\toprule
+\textbf{Page} & \textbf{Report wording} & \textbf{Suggested wording} & \textbf{Focus} \\
+\midrule
+\endfirsthead
+\toprule
+\textbf{Page} & \textbf{Report wording} & \textbf{Suggested wording} & \textbf{Focus} \\
+\midrule
+\endhead
+\pageref{ai:strong-allee} & for example one proportional to & for example, one proportional to & Comma \\[1pt]
+\pageref{ai:above-threshold} & Above threshold there are & Above the threshold, there are & Article \\[1pt]
+\pageref{ai:contraction} & Together with the contracting transverse direction $-a_0$, centre-manifold reduction gives local asymptotic stability & Centre-manifold reduction and the negative transverse eigenvalue $-a_0$ together establish local asymptotic stability & Phrasing \\[1pt]
+\pageref{ai:nilpotent} & When $T_j=0$ the linearisation is nilpotent & When $T_j=0$, the linearisation is nilpotent & Comma \\[1pt]
+\pageref{ai:hopf-trace} & its trace is zero and determinant positive & its trace is zero and its determinant is positive & Parallelism \\[1pt]
+\pageref{ai:hopf-period} & and has period tending to $2\pi/\omega$ & and has a period tending to $2\pi/\omega$ & Article \\[1pt]
+\pageref{ai:periodic-limit} & For a trajectory starting in this disk the limiting orbit & For a trajectory starting in this disk, the limiting orbit & Comma \\[1pt]
+\pageref{ai:rates} & Here $d$ and break-even density $s$ select & Here $d$ and the break-even density $s$ select & Article \\[1pt]
+\pageref{ai:below-threshold} & just below threshold & just below the threshold & Article \\
+\bottomrule
+\end{longtable}
+
+British spellings include \emph{linearisation} (p.~\pageref{ai:nilpotent}) and \emph{neighbourhood} (p.~\pageref{ai:periodic-limit}). On p.~\pageref{ai:contraction}, \emph{centre manifold} is a noun and \emph{centre-manifold reduction} names the method.
+\par
+\endgroup
+\end{document}

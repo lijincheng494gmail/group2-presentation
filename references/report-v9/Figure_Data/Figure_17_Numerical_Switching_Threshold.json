@@ -1,0 +1,75 @@
+{
+  "fixed_initial_state": [
+    0.12,
+    4.0
+  ],
+  "numerical_threshold": 1.0849768192224254,
+  "refined_numerical_threshold": 1.0849768192227736,
+  "section_y": 4.0,
+  "solver": {
+    "method": "DOP853",
+    "rtol": 1e-10,
+    "atol": 1e-13,
+    "max_step": 0.1
+  },
+  "refined_solver": {
+    "method": "Radau",
+    "rtol": 1e-11,
+    "atol": 1e-14,
+    "max_step": 0.05
+  },
+  "saddle_seed_displacements": [
+    1e-05,
+    1e-06
+  ],
+  "trajectory_outcomes": [
+    {
+      "k": 1.0,
+      "initial_state": [
+        0.1,
+        1e-08
+      ],
+      "attracting_branch": "high",
+      "equilibrium": [
+        0.5500000000000002,
+        48.000000000000014
+      ]
+    },
+    {
+      "k": 1.0,
+      "initial_state": [
+        0.1,
+        1
+      ],
+      "attracting_branch": "low",
+      "equilibrium": [
+        0.04999999999999998,
+        3.4545454545454533
+      ]
+    },
+    {
+      "k": 1.08,
+      "initial_state": [
+        0.12,
+        4.0
+      ],
+      "attracting_branch": "low",
+      "equilibrium": [
+        0.05118588787320558,
+        3.5601972832492246
+      ]
+    },
+    {
+      "k": 1.09,
+      "initial_state": [
+        0.12,
+        4.0
+      ],
+      "attracting_branch": "high",
+      "equilibrium": [
+        0.6549261123386615,
+        57.347962735626204
+      ]
+    }
+  ]
+}

@@ -24,11 +24,20 @@ const output=new SVG({fontCache:'none'});
 const document=mathjax.document('',{InputJax:input,OutputJax:output});
 const escape=s=>s.replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;');
 let total=0;
-for(let slide=3;slide<=8;slide++){
+const requested=process.argv.slice(2).map(Number);
+const slides=requested.length?requested:Array.from({length:12},(_,i)=>i+3);
+for(const slide of slides){
+  if(!Number.isInteger(slide)||slide<3||slide>14)throw new Error('Slides must be numbered 3–14.');
   const folder=path.join(root,`Detailed Explanation for Slide ${String(slide).padStart(2,'0')}`,'equations');
+  if(!fs.existsSync(path.join(folder,'source.json')))throw new Error(`Missing equation catalog for slide ${slide}`);
   const data=JSON.parse(fs.readFileSync(path.join(folder,'source.json'),'utf8'));
   for(const item of data.equations){
-    const html=adaptor.outerHTML(document.convert(item.latex,{display:true,em:18,ex:9,containerWidth:760}));
+    let html;
+    try{
+      html=adaptor.outerHTML(document.convert(item.latex,{display:true,em:18,ex:9,containerWidth:760}));
+    }catch(error){
+      throw new Error(`Cannot render slide ${slide}/${item.file}: ${JSON.stringify(item.latex)}`,{cause:error});
+    }
     let svg=html.slice(html.indexOf('<svg'),html.lastIndexOf('</svg>')+6);
     if(!svg||/data-mml-node="merror"/.test(svg))throw new Error(`Invalid formula ${slide}/${item.file}`);
     const width=Number(svg.match(/width="([0-9.]+)ex"/)[1])*9;
@@ -44,7 +53,9 @@ for(let slide=3;slide<=8;slide++){
     const head=svg.indexOf('>')+1;
     const background=`<title>${escape(item.latex)}</title><rect x="${padded[0]}" y="${padded[1]}" width="${padded[2]}" height="${padded[3]}" fill="white"/>`;
     svg=svg.slice(0,head)+background+svg.slice(head);
-    fs.writeFileSync(path.join(folder,item.file),'<?xml version="1.0" encoding="UTF-8"?>\n'+svg+'\n');
+    const filename=path.join(folder,item.file);
+    const content='<?xml version="1.0" encoding="UTF-8"?>\n'+svg+'\n';
+    if(!fs.existsSync(filename)||fs.readFileSync(filename,'utf8')!==content)fs.writeFileSync(filename,content);
     total++;
   }
 }

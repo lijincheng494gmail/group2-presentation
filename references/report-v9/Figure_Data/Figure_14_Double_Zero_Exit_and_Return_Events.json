@@ -1,0 +1,89 @@
+{
+  "event_definitions": {
+    "BT": "First crossing of x = 0.206 with increasing x.",
+    "Triple focus": "Crossings of x = 0.25 in the launch direction, including t = 0 and the next three returns."
+  },
+  "solver": "DOP853 in the original model time",
+  "integration_settings": {
+    "base": {
+      "relative_tolerance": 1e-09,
+      "absolute_tolerance": 1e-11,
+      "maximum_step": 4
+    },
+    "refined": {
+      "relative_tolerance": 1e-12,
+      "absolute_tolerance": 1e-14,
+      "maximum_step": 1.4
+    }
+  },
+  "launches": [
+    {
+      "system": "BT",
+      "initial_prey_velocity": 5e-05,
+      "events_refined": [
+        {
+          "time": 42.45594814053185,
+          "prey_velocity": 0.0006481561430174976
+        }
+      ],
+      "max_abs_event_time_difference_between_settings": 2.256324975746793e-07
+    },
+    {
+      "system": "BT",
+      "initial_prey_velocity": -5e-05,
+      "events_refined": [
+        {
+          "time": 102.28525567287082,
+          "prey_velocity": 0.0006482260078763957
+        }
+      ],
+      "max_abs_event_time_difference_between_settings": 1.0468528444107505e-07
+    },
+    {
+      "system": "Triple focus",
+      "initial_prey_velocity": 5e-05,
+      "events_refined": [
+        {
+          "time": 0.0,
+          "prey_velocity": 4.999999999993898e-05
+        },
+        {
+          "time": 1389.2549933437165,
+          "prey_velocity": 4.630187639564909e-05
+        },
+        {
+          "time": 2831.8318143957918,
+          "prey_velocity": 4.299948544000953e-05
+        },
+        {
+          "time": 4327.730093952191,
+          "prey_velocity": 4.0038298821210017e-05
+        }
+      ],
+      "max_abs_event_time_difference_between_settings": 2.7453279471956193e-07
+    },
+    {
+      "system": "Triple focus",
+      "initial_prey_velocity": -5e-05,
+      "events_refined": [
+        {
+          "time": 0.0,
+          "prey_velocity": -5.0000000000050004e-05
+        },
+        {
+          "time": 695.3204935149045,
+          "prey_velocity": -4.2887442468775294e-05
+        },
+        {
+          "time": 1443.977522667284,
+          "prey_velocity": -3.7191411027093224e-05
+        },
+        {
+          "time": 2245.968443430915,
+          "prey_velocity": -3.255924820694256e-05
+        }
+      ],
+      "max_abs_event_time_difference_between_settings": 6.125765139586292e-08
+    }
+  ]
+}

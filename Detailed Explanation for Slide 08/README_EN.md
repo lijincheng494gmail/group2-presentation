@@ -1,4 +1,4 @@
-[Back to contents](../README.md) · [中文](README.md) · **English**
+[Back to contents](../README_EN.md) · [中文](README.md) · **English**
 
 [Previous：Slide 07](../Detailed%20Explanation%20for%20Slide%2007/README_EN.md) · [Next：Slide 09](../Detailed%20Explanation%20for%20Slide%2009/README_EN.md)
 
@@ -6,9 +6,17 @@
 
 > Nonhyperbolic Equilibria and the Nonlinear Terms
 
-**Question: how do we continue P7 when an eigenvalue has zero real part?** We apply the centre-manifold and normal-form framework of [Kuznetsov (1998)](https://doi.org/10.1007/b98848), then calculate with our model. The reference supplies the method; the coefficients and model-specific conclusions come from our equations and report.
+At fixed critical parameters, examine nonlinear behaviour in directions with zero real part. P9 then studies the creation of small periodic orbits as a parameter varies.
 
-### 01 · Why is another step needed?
+## 01 — Mathematical Questions
+
+- What remains undecided when an eigenvalue has zero real part?
+- Which nonlinear terms matter for double roots, triple roots and imaginary eigenvalues?
+- How do centre-manifold and normal-form methods produce reproducible coefficients and stability conclusions for this model?
+
+## 02 — Main Results
+
+### Why is another step needed?
 
 Linear terms cannot decide attraction or repulsion in the critical directions. The cases to examine are:
 
@@ -19,7 +27,7 @@ Linear terms cannot decide attraction or repulsion in the critical directions. T
 
 If another eigenvalue is already positive, **linearisation already proves instability**. Nonlinear analysis also describes the critical direction.
 
-### 02 · What does our model give?
+### What does our model give?
 
 **Repeated root.** Let $`z`$ be the coexistence prey coordinate and $`s=d\beta/(em)`$.
 
@@ -33,26 +41,20 @@ If another eigenvalue is already positive, **linearisation already proves instab
 
 For $`c_H\lt 0`$, small amplitudes decay; for $`c_H\gt 0`$, they grow; for $`c_H=0`$, examine higher-order terms. Here $`\rho`$ is a local oscillation amplitude, not a population density.
 
-### 03 · How does the reference connect to our calculation?
+## 03 — Literature & Mathematical Analysis
 
-| Framework step | Our model calculation |
+Each step pairs the work we reviewed with its application to our equations. The calculation beneath that step includes the intermediate reasoning and all assumptions. General references provide methods; the model-specific conclusions are established by the calculations and the linked group report.
+
+### 8.1 · The centre manifold at a repeated root
+
+| Literature We Reviewed | Application to Our Model |
 | --- | --- |
-| Locate critical directions | Use P7's $`T,D`$ to identify zero or imaginary eigenvalues |
-| Centre manifold or normal form | Reduce a repeated-root critical equation; retain both dimensions for the imaginary pair |
-| Read the first effective nonlinear term | Quadratic or cubic terms at repeated roots; $`c_H`$ for oscillation amplitude |
-
-**P8 studies the fixed critical parameter. P9 asks whether small periodic orbits appear as a parameter crosses that value.**
-
----
-
-## Expandable Mathematical Notes
-
-Open a section as needed. Sections 8.1–8.3 explain the method; 8.4–8.5 retain the actual calculations, including the double-zero cases. All time derivatives use the original model time $`t`$.
+| [Kuznetsov (1998), Chapter 5: *Bifurcations of Equilibria and Periodic Orbits in n-Dimensional Dynamical Systems*](https://doi.org/10.1007/978-0-387-22710-8_5)<br><br>Sections 5.1 and 5.4 identify the centre direction and compute the first effective nonlinear coefficient through the invariance equation. | For T≠0, use u=x−z and w=F(x,y) to obtain u̇=[dθpℓ/T]uℓ+higher terms. A quadratic term repels on one side; the cubic case follows the sign of T. |
 
 <details>
-<summary><strong>8.1 From P7 to the centre equation at a repeated root</strong></summary>
+<summary><strong>Mathematical Details: 8.1 From P7 to the centre equation at a repeated root</strong></summary>
 
-### Model and notation
+#### Model and notation
 
 ![\begin{aligned} \dot x&=F(x,y)=xf(x)-\frac{mxy}{\beta+y},\\ \dot y&=G(x,y)=y\left(\frac{emx}{\beta+y}-d\right),\\ f(x)&=r(1-x/k)(1+\alpha x). \end{aligned}](equations/math-22cf12f0d3ca.svg)
 
@@ -74,7 +76,7 @@ Therefore,
 
 The characteristic equation is $`\lambda(\lambda-T)=0`$. **The following one-dimensional reduction requires $`T\ne0`$**: one direction has a zero eigenvalue, while the other remains controlled by a nonzero eigenvalue. This is the centre-manifold setting of Kuznetsov's Chapter 5.
 
-### Why choose these local coordinates?
+#### Why choose these local coordinates?
 
 Define
 
@@ -102,7 +104,7 @@ The transformed linear matrix is
 
 so $`\Phi_w(0,0)=T`$.
 
-### Match coefficients on the centre manifold
+#### Match coefficients on the centre manifold
 
 For multiplicity $`\ell=2`$ or $`3`$, write
 
@@ -120,7 +122,7 @@ Setting it to zero gives Eq. (3.28) of report v9:
 
 ![\boxed{\dot u=\frac{d\theta p_\ell}{T}u^\ell+O(u^{\ell+1}).}](equations/math-15dee30ffe95.svg)
 
-### How does the leading term determine stability?
+#### How does the leading term determine stability?
 
 **Double root:** $`p_2=P''(z)/2\ne0`$. The leading reduced term is $`a_2u^2`$. If $`a_2\gt 0`$, sufficiently small nonzero $`u`$ moves towards larger values: one side approaches zero and the other moves away. If $`a_2\lt 0`$, the sides are reversed. The escaping side rules out Lyapunov stability.
 
@@ -136,8 +138,14 @@ Source: report v9, Theorem 3.3(ii), Eqs. (3.14), (3.28), and their proof.
 
 </details>
 
+### 8.2 · Amplitude at an imaginary-eigenvalue point
+
+| Literature We Reviewed | Application to Our Model |
+| --- | --- |
+| [Kuznetsov (1998), Chapter 3: *One-Parameter Bifurcations of Equilibria*](https://doi.org/10.1007/978-0-387-22710-8_3)<br><br>Sections 3.4–3.5 separate rotation from amplitude change. Nonlinear stability at criticality and bifurcation along a parameter path require distinct checks. | At fixed critical parameters study ρ̇=cHρ³+higher terms; then include the total trace derivative on the moving branch for the extra nondegenerate Hopf conditions. |
+
 <details>
-<summary><strong>8.2 Why imaginary eigenvalues do not yet imply sustained oscillations</strong></summary>
+<summary><strong>Mathematical Details: 8.2 Why imaginary eigenvalues do not yet imply sustained oscillations</strong></summary>
 
 When $`T=0,D\gt 0`$, the eigenvalues are $`\pm i\omega`$, where $`\omega=\sqrt D\gt 0`$. Small perturbations rotate in the linear system, with no linear growth or decay.
 
@@ -159,7 +167,7 @@ For the cubic truncation $`\dot\rho=c_H\rho^3`$, separation of variables gives
 
 Our system has two dimensions. At an imaginary pair, its centre space is already the whole plane. We therefore use a **planar normal form**, without reducing the state space to one dimension. The amplitude equation extracts the radial behaviour.
 
-### Connection to P9
+#### Connection to P9
 
 P8 fixes the critical parameter. If a parameter $`\lambda`$ is then varied, calculate along the moving equilibrium
 
@@ -179,10 +187,16 @@ Sources: report v9, Theorem 3.3(i), (v), Eqs. (3.31)–(3.33); Kuznetsov (1998),
 
 </details>
 
-<details>
-<summary><strong>8.3 Kuznetsov's framework: from the original equations to a coefficient</strong></summary>
+### 8.3 · Map the reference formulas into computations
 
-### Reference-to-model correspondence
+| Literature We Reviewed | Application to Our Model |
+| --- | --- |
+| [Kuznetsov (1998), Chapter 5: *Bifurcations of Equilibria and Periodic Orbits in n-Dimensional Dynamical Systems*](https://doi.org/10.1007/978-0-387-22710-8_5)<br><br>Section 5.4.2 uses derivative tensors and eigenvectors. Fix the inner-product, eigenvector and amplitude conventions before applying its formula. | Define A, B and C; solve for q, p, h11 and h20, then compute G21. Retain original time and cH=Re(G21)/2, explaining its relation to the first Lyapunov coefficient. |
+
+<details>
+<summary><strong>Mathematical Details: 8.3 Kuznetsov's framework: from the original equations to a coefficient</strong></summary>
+
+#### Reference-to-model correspondence
 
 The reference is **Y. A. Kuznetsov, *Elements of Applied Bifurcation Theory*, 2nd edition, Springer, 1998**. Its general system notation does not contain our particular parameters $`r,k,\alpha,m,\beta,e,d`$.
 
@@ -195,7 +209,7 @@ The reference is **Y. A. Kuznetsov, *Elements of Applied Bifurcation Theory*, 2n
 
 Page and section numbers refer to the **1998 second edition**; see [Springer's official contents](https://link.springer.com/content/pdf/bfm:978-0-387-22710-8/1). The specific return-map calculation for a triple double-zero point comes from our report and Section 8.5. Merely citing the centre-manifold theorem does not perform that calculation.
 
-### Step 1: translate to the critical equilibrium
+#### Step 1: translate to the critical equilibrium
 
 Let $`E=(X,Y)`$ be a coexistence equilibrium with $`T=0,D\gt 0`$ and set $`\xi=(x-X,y-Y)^{\mathsf T}`$. Write the original vector field as $`\mathcal F=(F,G)^{\mathsf T}`$ and expand at $`E`$:
 
@@ -209,7 +223,7 @@ The multilinear forms $`\mathcal B,\mathcal C`$ contain derivatives of the origi
 
 The factors $`1/2`$ and $`1/6`$ are already outside the Taylor terms. Do not insert them again into the derivative tensors.
 
-### Step 2: fix the eigenvector normalization
+#### Step 2: fix the eigenvector normalization
 
 With $`\omega=\sqrt D`$, solve
 
@@ -217,7 +231,7 @@ With $`\omega=\sqrt D`$, solve
 
 The report also fixes $`q_1=1`$. Since $`A_{12}\ne0`$ at coexistence, a critical eigenvector cannot have a zero first component, so this choice is possible. The complex inner product is $`\langle p,v\rangle=\bar p^{\mathsf T}v`$.
 
-### Step 3: calculate quadratic corrections, then the cubic coefficient
+#### Step 3: calculate quadratic corrections, then the cubic coefficient
 
 Define
 
@@ -229,7 +243,7 @@ Both inverses exist because the eigenvalues of $`A`$ are $`\pm i\omega`$ with $`
 
 This separates the three tensor contributions in the book's Eq. (5.62), making each calculation traceable.
 
-### Step 4: retain the original time and a fixed amplitude convention
+#### Step 4: retain the original time and a fixed amplitude convention
 
 This page uses
 
@@ -245,8 +259,14 @@ Section 8.4 substitutes an exact parameter example into these steps.
 
 </details>
 
+### 8.4 · Substitute a complete critical example
+
+| Literature We Reviewed | Application to Our Model |
+| --- | --- |
+| [Group 2, *Report_Group2_v9*](../references/report-v9/Report_Group2_v9.pdf)<br><br>Theorem 3.5(i) gives the same Hopf point as P9. Substituting its original parameters turns the general formula into a model-specific coefficient. | At (X,Y)=(1/5,6/25), list eigenvectors, second and third derivatives and intermediate vectors, obtaining cH=−1525/168 exactly with a SymPy check. |
+
 <details>
-<summary><strong>8.4 Worked example: calculating a negative amplitude coefficient</strong></summary>
+<summary><strong>Mathematical Details: 8.4 Worked example: calculating a negative amplitude coefficient</strong></summary>
 
 Take the parameters of Theorem 3.5(i) in report v9:
 
@@ -256,7 +276,7 @@ The coexistence point is $`E=(1/5,6/25)`$. Substitution in the original equation
 
 ![A=\begin{pmatrix}1&-1\\12/5&-1\end{pmatrix}, \qquad T=0, \qquad D=\frac75, \qquad \omega=\frac{\sqrt{35}}5.](equations/math-28c392ccb5dc.svg)
 
-### 1. Eigenvectors
+#### 1. Eigenvectors
 
 One choice satisfying the conventions of Section 8.3 is
 
@@ -264,7 +284,7 @@ One choice satisfying the conventions of Section 8.3 is
 
 Direct multiplication verifies $`Aq=i\omega q`$, $`A^{\mathsf T}p=-i\omega p`$ and $`\bar p^{\mathsf T}q=1`$.
 
-### 2. Second and third derivatives
+#### 2. Second and third derivatives
 
 All derivatives below are evaluated at $`E`$.
 
@@ -284,7 +304,7 @@ Mixed partial derivatives are symmetric. For example,
 
 Assemble the other tensor components from the tables in the same way.
 
-### 3. Quadratic corrections
+#### 3. Quadratic corrections
 
 Substituting the matrix and tensors gives
 
@@ -292,7 +312,7 @@ Substituting the matrix and tensors gives
 
 ![h_{20}=\frac1{21} \begin{pmatrix}110+8i\sqrt{35}\\103-29i\sqrt{35}\end{pmatrix}.](equations/math-821f7a8f166b.svg)
 
-### 4. Cubic coefficient and conclusion
+#### 4. Cubic coefficient and conclusion
 
 Insert these two vectors into the three tensor terms of Section 8.3:
 
@@ -304,7 +324,7 @@ Therefore,
 
 The eigenvalues are purely imaginary, but the nonlinear amplitude decays. Thus **at this fixed critical parameter, the equilibrium is a locally asymptotically stable weak focus**. The parameter-dependent periodic-orbit conclusion additionally needs P9's transversality check.
 
-### Reproduce the calculation
+#### Reproduce the calculation
 
 [verify_nonlinear_terms.py](verify_nonlinear_terms.py) differentiates the original $`F,G`$ automatically and uses exact rational numbers and radicals. It checks the eigenvectors, $`h_{11}`$, $`h_{20}`$, $`G_{21}`$ and $`c_H`$. With SymPy installed, run from this directory:
 
@@ -316,12 +336,18 @@ The same script verifies the weighted identity of Section 8.5. These algebra che
 
 </details>
 
+### 8.5 · Handle two zero eigenvalues separately
+
+| Literature We Reviewed | Application to Our Model |
+| --- | --- |
+| [Group 2, *Report_Group2_v9*](../references/report-v9/Report_Group2_v9.pdf)<br><br>The proof of Theorem 3.3(ii) supplies the outgoing-sector and nilpotent-focus return arguments. This step needs actual higher-order expansions. | For a double root, construct an outgoing wedge. For a triple root, verify a divergence identity and contraction of each return, covering equality z=s+β/e. |
+
 <details>
-<summary><strong>8.5 Advanced: completing the proof when both eigenvalues are zero</strong></summary>
+<summary><strong>Mathematical Details: 8.5 completing the proof when both eigenvalues are zero</strong></summary>
 
 Here $`D=T=0`$. Since $`F_y(E)\ne0`$, the Jacobian is a nonzero nilpotent matrix: two zero eigenvalues do not mean that the matrix itself vanishes. The formula dividing by $`T`$ in Section 8.1 is unavailable.
 
-### A. Double root: construct an outgoing sector
+#### A. Double root: construct an outgoing sector
 
 Continue with $`u=x-z,w=F(x,y)`$. Then
 
@@ -341,7 +367,7 @@ At the lower boundary $`w=c_-u^{3/2}`$ the field points above it; at the upper b
 
 This proves instability of the double-root, double-zero equilibrium. Together with Section 8.1, it covers every double coexistence equilibrium.
 
-### B. Triple root: identify the necessary nonlinear terms
+#### B. Triple root: identify the necessary nonlinear terms
 
 Set
 
@@ -369,7 +395,7 @@ Assign weights $`1,2`$ to $`u,w`$. Write $`O_{\mathrm w}(n)`$ for terms of weigh
 
 Weights only organize Taylor terms; physical time has not been nondimensionalised.
 
-### C. An explicit auxiliary identity
+#### C. An explicit auxiliary identity
 
 Since $`B^2/A=1/(1-\zeta)^2\lt 9/4\lt 8`$, the weighted quartic form below is positive definite:
 
@@ -391,7 +417,7 @@ On $`0\lt \zeta\lt 1/3`$, both relevant quadratic polynomials decrease, and at $
 
 **This does not assert that $`\dot V\lt 0`$.** The identity includes the divergence and determines contraction over a complete return.
 
-### D. From the identity to return contraction
+#### D. From the identity to return contraction
 
 Write
 
@@ -429,7 +455,7 @@ Source: the proof of Theorem 3.3(ii) in report v9, pp. 13–14. The expansion an
 
 </details>
 
-## References and Report Locations
+### References and Report Locations
 
 1. **Kuznetsov, Y. A. (1998).** *Elements of Applied Bifurcation Theory*, 2nd ed., Springer. [Official book and DOI](https://doi.org/10.1007/b98848) · [Chapter 3](https://doi.org/10.1007/978-0-387-22710-8_3) · [Chapter 5](https://doi.org/10.1007/978-0-387-22710-8_5). This page uses §§3.4–3.5, 5.1.1, 5.4 and Eq. (5.62).
 2. **Group 2, Report_Group2_v9.** §3.2.3, Theorem 3.3(i), (ii), (v); Eqs. (3.13), (3.14), (3.28), (3.32), (3.33). The worked Hopf example is Theorem 3.5(i). The version matters: earlier reports have different theorem numbers.
@@ -438,3 +464,5 @@ Source: the proof of Theorem 3.3(ii) in report v9, pp. 13–14. The expansion an
 [Back to Slide 07](../Detailed%20Explanation%20for%20Slide%2007/README_EN.md) · [Continue to Slide 09](../Detailed%20Explanation%20for%20Slide%2009/README_EN.md)
 
 **Equation source:** [complete LaTeX](equations/source.json) · [SVG renderer](../scripts/render_equations.mjs). The vector formulas remain readable inside expanded notes.
+
+**Report source:** [Report_Group2_v9.tex](../references/report-v9/Report_Group2_v9.tex) · [Source materials and reproduction](../references/README.md)

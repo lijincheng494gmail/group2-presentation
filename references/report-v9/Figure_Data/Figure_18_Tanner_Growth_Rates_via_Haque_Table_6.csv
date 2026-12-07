@@ -1,0 +1,4 @@
+prey,predator,prey_low,prey_high,predator_low,predator_high
+Muskrat,Mink,0.806,1.068,0.022,0.185
+Moose,Wolf,0.100,0.127,0.232,0.321
+Snowshoe hare,Lynx,0.545,0.810,,0.855

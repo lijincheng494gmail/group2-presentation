@@ -1,0 +1,97 @@
+{
+  "initial_state": {
+    "x": 40,
+    "y": 15
+  },
+  "time_unit": "year",
+  "rate_source": "Hare and lynx growth rates from Tanner (1975) as tabulated in Haque (2011), Table 6. Densities and peak times below are model outputs.",
+  "scenarios": [
+    {
+      "scenario": "Convergent",
+      "model_parameters": {
+        "r": 0.6775,
+        "k": 100.0,
+        "alpha": 0.02,
+        "m": 1.0,
+        "beta": 10.0,
+        "e": 0.1155,
+        "d": 0.3
+      },
+      "predator_growth_rate_at_prey_capacity_per_year": 0.855,
+      "break_even_prey_density": 25.974025974025974,
+      "coexistence_equilibrium": {
+        "X": 61.73916457003781,
+        "Y": 13.769578359464557,
+        "trace": -0.7884827371966566,
+        "determinant": 0.17994041072246472
+      },
+      "state_at_year_400": {
+        "x": 61.73916457003777,
+        "y": 13.769578359464537
+      }
+    },
+    {
+      "scenario": "Oscillatory",
+      "model_parameters": {
+        "r": 0.6775,
+        "k": 100.0,
+        "alpha": 0.02,
+        "m": 1.3279586943069306,
+        "beta": 10.0,
+        "e": 0.06814971006852927,
+        "d": 0.05
+      },
+      "predator_growth_rate_at_prey_capacity_per_year": 0.855,
+      "break_even_prey_density": 5.524861878453039,
+      "coexistence_equilibrium": {
+        "X": 12.500000000000005,
+        "Y": 12.62500000000001,
+        "trace": 0.014443197513812147,
+        "determinant": 0.015194621892265189
+      },
+      "exact_values": {
+        "m": "343357/258560",
+        "e": "3232/47425",
+        "trace": "16731/1158400"
+      },
+      "peaks": {
+        "event": "Prey velocity changes from positive to negative.",
+        "end_year": 1600,
+        "solver": "DOP853",
+        "last_five_peak_years_refined": [
+          1340.4833309264416,
+          1394.0861394093035,
+          1447.688947887587,
+          1501.2917563636897,
+          1554.8945648387505
+        ],
+        "intervals_between_these_peaks": [
+          {
+            "run": "base",
+            "relative_tolerance": 1e-09,
+            "absolute_tolerance": 1e-11,
+            "maximum_step_years": 1.0,
+            "intervals_years": [
+              53.602808482052524,
+              53.60280847851527,
+              53.60280847606691,
+              53.60280847506033
+            ]
+          },
+          {
+            "run": "refined",
+            "relative_tolerance": 1e-11,
+            "absolute_tolerance": 1e-13,
+            "maximum_step_years": 0.5,
+            "intervals_years": [
+              53.602808482861974,
+              53.60280847828335,
+              53.60280847610284,
+              53.60280847506078
+            ]
+          }
+        ]
+      }
+    }
+  ]
+}

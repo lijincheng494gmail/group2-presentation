@@ -1,4 +1,4 @@
-[Back to contents](../README.md) · [中文](README.md) · **English**
+[Back to contents](../README_EN.md) · [中文](README.md) · **English**
 
 [Previous：Slide 05](../Detailed%20Explanation%20for%20Slide%2005/README_EN.md) · [Next：Slide 07](../Detailed%20Explanation%20for%20Slide%2007/README_EN.md)
 
@@ -6,9 +6,17 @@
 
 > Fold Bifurcations
 
-[Slide 05](../Detailed%20Explanation%20for%20Slide%2005/README_EN.md) shows that coexistence may involve one or three equilibria. This page fixes the other six original parameters and varies consumption $`m`$ to follow the collisions that change this number.
+Follow equilibria along one parameter family to explain how two contacts change the number of coexistence states.
 
-### 01 · Read the graph: one vertical line fixes one parameter value
+## 01 — Mathematical Questions
+
+- Why does the coexistence count change as 1 → 3 → 1 when consumption m varies?
+- How are the two folds calculated, and which branches meet?
+- Which additional conditions turn an algebraic double root into an ordinary saddle-node of the two-dimensional system?
+
+## 02 — Main Results
+
+### Read the graph: one vertical line fixes one parameter value
 
 The horizontal axis is the **parameter $`m`$**; the vertical axis is the **equilibrium prey density $`X`$**. Each distinct intersection with a vertical line gives one coexistence equilibrium. Its predator coordinate follows from $`Y=mX-8/3`$.
 
@@ -16,7 +24,7 @@ The horizontal axis is the **parameter $`m`$**; the vertical axis is the **equil
 
 *Figure 6.1: Exact equilibrium branches for the original parameter family used in the slide. Colours identify low, middle and high branches; they do not classify stability. This is an equilibrium-branch diagram, not a time trajectory.*
 
-### 02 · Why do the folds occur at these two locations?
+### Why do the folds occur at these two locations?
 
 The fixed parameters are
 
@@ -34,7 +42,7 @@ The two feasible contacts are
 
 ![\boxed{(m_1,z_1)=(12,1),\qquad (m_2,z_2)=\left(\frac{37}{3},2\right).}](equations/math-f8f6a082aade.svg)
 
-### 03 · What changes when we cross a fold?
+### What changes when we cross a fold?
 
 | Parameter range | Distinct coexistence equilibria | Branches |
 |:---|:---:|:---|
@@ -48,14 +56,20 @@ The count therefore changes as **$`1\to3\to1`$**. At either fold there is **one 
 
 Both contacts satisfy the nondegeneracy conditions for ordinary folds, checked in Section 6.4. [Slide 07](../Detailed%20Explanation%20for%20Slide%2007/README_EN.md) then asks which equilibria attract or repel nearby trajectories.
 
----
+## 03 — Literature & Mathematical Analysis
 
-## Expandable Mathematical Notes
+Each step pairs the work we reviewed with its application to our equations. The calculation beneath that step includes the intermediate reasoning and all assumptions. General references provide methods; the model-specific conclusions are established by the calculations and the linked group report.
+
+### 6.1 · Find branches in the original parameter family
+
+| Literature We Reviewed | Application to Our Model |
+| --- | --- |
+| [M. Haque (2011), *A detailed study of the Beddington–DeAngelis predator–prey model*](https://doi.org/10.1016/j.mbs.2011.07.003)<br><br>Sections 3.1.1 and 3.2.3 connect equilibrium polynomials with local bifurcations: first find root contacts, then classify dynamics. | Use the report parameters to write m=μ(X) and factor μ′(X). Only X=1 and 2 are feasible stationary points, giving m=12 and 37/3. |
 
 <details>
-<summary><strong>6.1 Obtain the exact branch and prove that it has only two feasible folds</strong></summary>
+<summary><strong>Mathematical Details: 6.1 Obtain the exact branch and prove that it has only two feasible folds</strong></summary>
 
-### Start from the original equilibrium equations
+#### Start from the original equilibrium equations
 
 The original system is
 
@@ -79,7 +93,7 @@ Hence
 
 ![P(X;m)=X^3-\frac{14}{3}X^2 +\left(m-\frac{17}{3}\right)X-\frac83, \qquad Y=mX-\frac83.](equations/math-c5df965f13ad.svg)
 
-### Express the parameter as a function of equilibrium density
+#### Express the parameter as a function of equilibrium density
 
 Dividing $`P=0`$ by $`X\gt 0`$ gives
 
@@ -95,7 +109,7 @@ Thus $`0\lt X\lt k=17/3`$ gives $`Y\gt 0`$, so this entire branch segment is fea
 
 ![\mu(k)=\frac{8}{3k}=\frac8{17}=m_c.](equations/math-beae9683108c.svg)
 
-### Solve the fold conditions
+#### Solve the fold conditions
 
 Differentiate the identity $`P(X;\mu(X))=0`$:
 
@@ -121,7 +135,7 @@ Also,
 
 Thus $`X=1`$ is a strict local minimum of $`\mu`$, and $`X=2`$ is a strict local maximum. With coordinates ordered as $`(m,X)`$, these become the two turning points in Figure 6.1.
 
-### Monotonicity gives the complete count
+#### Monotonicity gives the complete count
 
 - On $`0\lt X\lt 1`$, $`\mu'\lt 0`$: the parameter decreases from $`+\infty`$ to $`12`$.
 - On $`1\lt X\lt 2`$, $`\mu'\gt 0`$: the parameter increases from $`12`$ to $`37/3`$.
@@ -131,10 +145,16 @@ Each interval is strictly monotone, so a fixed value of $`m`$ gives at most one 
 
 </details>
 
-<details>
-<summary><strong>6.2 Exact factorizations, multiplicities and numerical checks</strong></summary>
+### 6.2 · Identify the colliding roots
 
-### Lower fold: the low and middle branches meet
+| Literature We Reviewed | Application to Our Model |
+| --- | --- |
+| [NIST DLMF, §1.11: *Zeros of Polynomials*](https://dlmf.nist.gov/1.11)<br><br>Section 1.11 provides factorization, multiplicity and discriminant checks. A double root is still one position. | Factor P exactly at each critical m, compute nearby feasible roots, and separate the colliding pair from the surviving simple branch. |
+
+<details>
+<summary><strong>Mathematical Details: 6.2 Exact factorizations, multiplicities and numerical checks</strong></summary>
+
+#### Lower fold: the low and middle branches meet
 
 At $`m=12`$,
 
@@ -146,7 +166,7 @@ The two distinct prey coordinates are $`X=1`$ and $`X=8/3`$, giving
 
 The repeated root at $`X=1`$ is one location shared by two branches. Algebraic multiplicity two does not mean two distinct equilibria occupy that location.
 
-### Upper fold: the middle and high branches meet
+#### Upper fold: the middle and high branches meet
 
 At $`m=37/3`$,
 
@@ -158,7 +178,7 @@ The equilibria are
 
 All these points satisfy $`s\lt X\lt k`$ and $`Y\gt 0`$. Specifically, $`s=2/9`$ at the lower fold and $`s=8/37`$ at the upper fold.
 
-### Check against the discriminant from Slide 05
+#### Check against the discriminant from Slide 05
 
 Substituting the cubic coefficients and factoring gives
 
@@ -172,7 +192,7 @@ For $`m\gt 0`$, the last factor is positive. Therefore:
 
 Coexistence also requires $`m\gt m_c=8/17`$. For $`0\lt m\lt m_c`$, the cubic still has a positive real root, but it fails the coexistence condition $`X\lt k`$.
 
-### Direct numerical root calculation
+#### Direct numerical root calculation
 
 These values check the algebra; the count has already been proved by monotonicity and the discriminant.
 
@@ -186,8 +206,14 @@ The predator coordinate is always $`Y=mX-8/3`$. The vertical sample lines in Fig
 
 </details>
 
+### 6.3 · Calculate the direction and rate of splitting
+
+| Literature We Reviewed | Application to Our Model |
+| --- | --- |
+| [Kuznetsov (1998), Chapter 3: *One-Parameter Bifurcations of Equilibria*](https://doi.org/10.1007/978-0-387-22710-8_3)<br><br>The local fold analysis retains a first-order parameter term and a quadratic state term. Nonzero coefficients give square-root branch splitting. | Taylor-expand P(z+u,mf+ν). Substitute Pm and PXX at both contacts to obtain the side of existence and the leading square-root term of X−z. |
+
 <details>
-<summary><strong>6.3 Why do the roots separate with a square-root law?</strong></summary>
+<summary><strong>Mathematical Details: 6.3 Why do the roots separate with a square-root law?</strong></summary>
 
 Near a fold $`(z,m_f)`$, write
 
@@ -211,7 +237,7 @@ Consequently,
 
 The expression under the square root decides the side of existence. To justify the remainder, set $`\nu=\pm\varepsilon^2`$ on the selected parameter side and $`u=\varepsilon v`$, then divide the equilibrium equation by $`\varepsilon^2`$. At $`\varepsilon=0`$, the quadratic equation for $`v`$ has two nonzero simple roots. The implicit function theorem continues each as $`v(\varepsilon)`$, giving the stated error order.
 
-### Lower fold
+#### Lower fold
 
 At $`(m_f,z)=(12,1)`$,
 
@@ -223,7 +249,7 @@ The pair exists on the $`m\gt 12`$ side:
 
 This explains why increasing $`m`$ creates the low and middle branches at the first contact.
 
-### Upper fold
+#### Upper fold
 
 At $`(m_f,z)=(37/3,2)`$,
 
@@ -235,7 +261,7 @@ The pair exists on the $`m\lt 37/3`$ side:
 
 As $`m`$ increases, the middle and high branches collide and this pair of real roots disappears.
 
-### Why does the remaining simple root persist?
+#### Why does the remaining simple root persist?
 
 Let $`X_o`$ be the other root at contact. The factorization gives
 
@@ -245,10 +271,16 @@ The implicit function theorem therefore continues this simple root smoothly thro
 
 </details>
 
-<details>
-<summary><strong>6.4 From a double root to an ordinary saddle-node: nondegeneracy and original-time normal form</strong></summary>
+### 6.4 · From algebraic contact to an ordinary planar fold
 
-### Why is a double-root test not sufficient on its own?
+| Literature We Reviewed | Application to Our Model |
+| --- | --- |
+| [Kuznetsov (1998), Chapter 5: *Bifurcations of Equilibria and Periodic Orbits in n-Dimensional Dynamical Systems*](https://doi.org/10.1007/978-0-387-22710-8_5)<br><br>Centre-manifold and normal-form methods separate the zero-eigenvalue direction from the nonzero transverse direction; test the quadratic and parameter coefficients. | Check P=P_X=0, PXX≠0, Pm≠0 and T≠0. With w=F as a local coordinate, derive the original-time centre equation. Here each fold joins a saddle and a source node. |
+
+<details>
+<summary><strong>Mathematical Details: 6.4 From a double root to an ordinary saddle-node: nondegeneracy and original-time normal form</strong></summary>
+
+#### Why is a double-root test not sufficient on its own?
 
 The equations $`P=P_X=0`$ locate an algebraic contact. To classify it as an ordinary saddle-node, or fold, of the original two-dimensional system, also check
 
@@ -270,7 +302,7 @@ Thus a repeated root has $`D=0`$ and eigenvalues $`0,T`$. For our two contacts:
 
 All three quantities are nonzero at each contact. Both are therefore ordinary folds.
 
-### Choose local coordinates for the original system
+#### Choose local coordinates for the original system
 
 Set $`u=x-z`$, $`w=F(x,y;m)`$ and $`\nu=m-m_f`$. Since
 
@@ -292,7 +324,7 @@ At contact, put $`\theta=1-s/z\gt 0`$. Then $`q(z;m_f)=d\theta`$. A smooth chang
 
 ![\dot w=-d\theta\left(P_m\nu+\frac12P_{XX}u^2\right) +Tw+\text{higher-order terms}.](equations/math-36e09304594a.svg)
 
-### Retain the leading terms on the centre manifold
+#### Retain the leading terms on the centre manifold
 
 Adjoin $`\dot\nu=0`$ and write the local centre manifold as $`w=h(u,\nu)`$. Invariance requires
 
@@ -316,7 +348,7 @@ For our examples it becomes
 
 Each equation has a nonzero parameter term and a nonzero quadratic term, describing the appearance or disappearance of an equilibrium pair.
 
-### Are the colliding equilibria stable in this example?
+#### Are the colliding equilibria stable in this example?
 
 Both contacts have $`T\gt 0`$, so each already has a positive eigenvalue and is unstable. The nearby pair consists of a **saddle and a repelling node**. We therefore do not colour all outer branches as stable; away from contact, the trace must be checked separately.
 
@@ -324,8 +356,14 @@ In the general case $`T\lt 0`$, the nearby nonsaddle is an attracting node. The 
 
 </details>
 
+### 6.5 · Reproduce the figure and separate adjacent questions
+
+| Literature We Reviewed | Application to Our Model |
+| --- | --- |
+| [Group 2, *Report_Group2_v9*](../references/report-v9/Report_Group2_v9.pdf)<br><br>Section 4.2.1, Figure 5 visualizes this parameter family. The model and exact fold calculations provide the mathematical basis; the plot shows the geometry. | The companion Python files draw the full folded branch from m=μ(X). Colours distinguish density branches; T and D determine stability separately. |
+
 <details>
-<summary><strong>6.5 Q&amp;A: links to neighbouring slides and figure reproduction</strong></summary>
+<summary><strong>Mathematical Details: 6.5 Q&amp;A: links to neighbouring slides and figure reproduction</strong></summary>
 
 **What distinguishes Slides 05 and 06?**
 
@@ -361,9 +399,9 @@ Each script writes its SVG beside itself. Text glyphs are stored as SVG paths so
 
 </details>
 
-## Report References
+### Report References
 
-This page follows **Report_Group2_v9.pdf**, with substitutions and intermediate calculations expanded here:
+This page follows [**Report_Group2_v9.pdf**](../references/report-v9/Report_Group2_v9.pdf), with substitutions and intermediate calculations expanded here:
 
 - **Theorem 3.3(iv)**: ordinary saddle-node bifurcations; conditions **(3.15)** and the square-root formula **(3.16)**.
 - **Proof of Theorem 3.3(iv), equation (3.30)**: the local centre-manifold equation in original time.
@@ -372,3 +410,5 @@ This page follows **Report_Group2_v9.pdf**, with substitutions and intermediate 
 [← Slide 05: Coexistence Equilibria](../Detailed%20Explanation%20for%20Slide%2005/README_EN.md) · [Slide 07: Local Stability →](../Detailed%20Explanation%20for%20Slide%2007/README_EN.md)
 
 **Equation source:** [complete LaTeX](equations/source.json) · [SVG renderer](../scripts/render_equations.mjs). The vector formulas remain readable inside expanded notes.
+
+**Report source:** [Report_Group2_v9.tex](../references/report-v9/Report_Group2_v9.tex) · [Source materials and reproduction](../references/README.md)

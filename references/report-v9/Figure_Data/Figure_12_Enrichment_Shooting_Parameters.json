@@ -1,0 +1,9 @@
+{
+  "parameters_at_first_hopf": {"r": "8/3", "k": 2, "alpha": 2, "m": 6, "beta": 1, "e": 1, "d": 1},
+  "hopf_brackets": [[1.9, 2.1], [2.4, 2.6]],
+  "cycle_k": [2.0001, 2.001, 2.01, 2.05, 2.15, 2.3, 2.4, 2.48, 2.504083395881876, 2.513083395881876, 2.513983395881876],
+  "branch": {"k_min": 1.85, "k_max": 2.65, "count": 401},
+  "solver": {"method": "DOP853", "rtol": 2e-10, "atol": 2e-12, "max_step": 0.04},
+  "section": {"direction": 1, "departure_time": 1e-06, "max_return_time": 200, "bracket_samples": 18, "brent_xtol": 2e-13, "brent_rtol": 2e-13},
+  "orbit_samples": 2001
+}

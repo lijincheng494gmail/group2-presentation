@@ -1,0 +1,39 @@
+{
+  "interval": [
+    1,
+    1.25
+  ],
+  "exact_sign_values": {
+    "3/40": "-3*(20*k - 39)/16000",
+    "1/5": "-3*(55*k - 48)/2000"
+  },
+  "U9_uniform_bound": "100/147 > 1-sqrt(5)/3",
+  "threshold_DOP853": 1.0849768192222764,
+  "threshold_Radau": 1.0849768192226237,
+  "solver_difference": 3.4727776210274897e-13,
+  "saved_samples": 37,
+  "sampled_monotonicity": true,
+  "unique_crossing_proved": false,
+  "outcomes": [
+    {
+      "k": 1.08,
+      "chi": 0.12066440665217398,
+      "refined_chi": 0.12066440665222686,
+      "equilibrium": [
+        0.05118588787320557,
+        3.5601972832492237
+      ],
+      "terminal_error": 7.549516567451064e-15
+    },
+    {
+      "k": 1.09,
+      "chi": 0.11934315713323562,
+      "refined_chi": 0.1193431571333364,
+      "equilibrium": [
+        0.6549261123386614,
+        57.3479627356262
+      ],
+      "terminal_error": 2.1316282072803006e-14
+    }
+  ]
+}

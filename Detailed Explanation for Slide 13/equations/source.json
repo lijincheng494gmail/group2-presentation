@@ -1,0 +1,90 @@
+{
+  "slide": 13,
+  "format": "LaTeX display mathematics; original model variables and time",
+  "equations": [
+    {
+      "file": "math-2a7355bc1c5f.svg",
+      "latex": "(r,k,\\alpha,m,\\beta,e,d)=\\left(1,1,4,\\frac{147}{100},1,\\frac{2000}{33},1\\right)."
+    },
+    {
+      "file": "math-a9ac48e62623.svg",
+      "latex": "\\frac dm=\\frac{100}{147}>\\frac15\n=1-\\frac{2\\sqrt{\\alpha k}}{1+\\alpha k}."
+    },
+    {
+      "file": "math-c8cbdbede9d3.svg",
+      "latex": "\\boxed{\\Omega=\\mathcal B_L\\,\\dot\\cup\\,W^s(E_S)\\,\\dot\\cup\\,\\mathcal B_H,}\n\\qquad\n\\partial_\\Omega\\mathcal B_L=\\partial_\\Omega\\mathcal B_H=W^s(E_S)."
+    },
+    {
+      "file": "math-d88d82f0bf98.svg",
+      "latex": "f(x)=r(1-x/k)(1+\\alpha x),\\qquad\nP(x)=mx-\\frac{d\\beta}{e}-xf(x),\\qquad\nY=\\frac{emX}{d}-\\beta."
+    },
+    {
+      "file": "math-bb51071943d1.svg",
+      "latex": "s=\\frac{d\\beta}{em}=\\frac{11}{980},\\qquad\nP(x)=4x^3-3x^2+\\frac{47}{100}x-\\frac{33}{2000}\n=4\\left(x-\\frac1{20}\\right)\\left(x-\\frac3{20}\\right)\\left(x-\\frac{11}{20}\\right)."
+    },
+    {
+      "file": "math-59301fff79be.svg",
+      "latex": "Y=\\frac{980}{11}X-1."
+    },
+    {
+      "file": "math-7b7c042c7447.svg",
+      "latex": "T_j=X_jf'(X_j)-d\\left(1-\\frac{s}{X_j}\\right),\\qquad\nD_j=d\\left(1-\\frac{s}{X_j}\\right)P'(X_j)."
+    },
+    {
+      "file": "math-1ad5056b9848.svg",
+      "latex": "f(x)=\\frac{my}{\\beta+y}>0,"
+    },
+    {
+      "file": "math-0f5ca73b359f.svg",
+      "latex": "B(x,y)=\\frac{\\beta+y}{xyf(x)}>0."
+    },
+    {
+      "file": "math-2d5374a0bce8.svg",
+      "latex": "BF=\\frac{\\beta+y}{y}-\\frac{m}{f(x)},\\qquad\nBG=\\frac{em}{f(x)}-\\frac{d(\\beta+y)}{xf(x)}."
+    },
+    {
+      "file": "math-3b2ce0996680.svg",
+      "latex": "\\operatorname{div}(BF,BG)\n=\\frac{mf'(x)}{f(x)^2}-\\frac{d}{xf(x)}\n=\\frac{mxf'(x)-df(x)}{xf(x)^2}."
+    },
+    {
+      "file": "math-7c9c029037d2.svg",
+      "latex": "R(x)=\\frac{xf'(x)}{f(x)}\n=\\frac{\\alpha x}{1+\\alpha x}-\\frac{x}{k-x}."
+    },
+    {
+      "file": "math-4e725cb6901b.svg",
+      "latex": "R'(x)=\\frac{\\alpha}{(1+\\alpha x)^2}-\\frac{k}{(k-x)^2}."
+    },
+    {
+      "file": "math-c253bab7e459.svg",
+      "latex": "x_*=\\frac{k(\\sqrt{\\alpha k}-1)}{\\sqrt{\\alpha k}(\\sqrt{\\alpha k}+1)}."
+    },
+    {
+      "file": "math-167ce6a2acb3.svg",
+      "latex": "\\max_{0<x<k}R(x)\n=1-\\frac{2\\sqrt{\\alpha k}}{1+\\alpha k}."
+    },
+    {
+      "file": "math-aae45b9a2ec1.svg",
+      "latex": "\\iint_A\\operatorname{div}(BF,BG)\\,dx\\,dy<0."
+    },
+    {
+      "file": "math-4e91043a66e9.svg",
+      "latex": "\\begin{aligned}\n\\mathcal B_L&=\\{z_0\\in\\Omega:\\phi_t(z_0)\\to E_L\\},\\\\\n\\mathcal B_H&=\\{z_0\\in\\Omega:\\phi_t(z_0)\\to E_H\\},\\\\\nW^s(E_S)&=\\{z_0\\in\\Omega:\\phi_t(z_0)\\to E_S\\}.\n\\end{aligned}"
+    },
+    {
+      "file": "math-ed45333f946d.svg",
+      "latex": "\\partial_\\Omega\\mathcal B_L\n=\\partial_\\Omega\\mathcal B_H=W^s(E_S)."
+    },
+    {
+      "file": "math-14e80c2f1aa7.svg",
+      "latex": "z_\\pm=E_S\\pm\\varepsilon v_s."
+    },
+    {
+      "file": "math-e212cb3f4138.svg",
+      "latex": "Y=\\frac{980}{11}X-1,"
+    },
+    {
+      "file": "math-75d7ebc1cdf7.svg",
+      "latex": "\\iint_A\\operatorname{div}(BF,BG)\\,dx\\,dy<0,"
+    }
+  ]
+}

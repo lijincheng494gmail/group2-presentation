@@ -1,4 +1,4 @@
-[Back to contents](../README.md) · [中文](README.md) · **English**
+[Back to contents](../README_EN.md) · [中文](README.md) · **English**
 
 [Previous：Slide 04](../Detailed%20Explanation%20for%20Slide%2004/README_EN.md) · [Next：Slide 06](../Detailed%20Explanation%20for%20Slide%2006/README_EN.md)
 
@@ -6,13 +6,17 @@
 
 > Coexistence equilibria and the cubic discriminant
 
-The goal is to count **distinct, ecologically feasible coexistence equilibria** of the original predator–prey model. Under the positive invasion condition $`emk\gt d\beta`$, eliminating predator equilibrium density $`Y`$ produces a cubic equation in the prey equilibrium coordinate $`X`$.
+At a fixed parameter set, count the ecologically feasible coexistence states. The count on this page refers to distinct equilibrium positions.
 
-**Reading order:** nullcline elimination and feasibility → cubic polynomial and discriminant → classification into one, two, or three equilibria. Complete derivations, Descartes' rule, the Cardano formulas, repeated-root tests, and numerical examples are available below.
+## 01 — Mathematical Questions
 
----
+- How do two equilibrium equations reduce to one cubic?
+- Which algebraic roots represent positive population densities?
+- When are there one, two or three distinct coexistence equilibria, and how are repeated roots counted?
 
-### 01 · Nullcline Elimination and Feasibility
+## 02 — Main Results
+
+### Nullcline Elimination and Feasibility
 
 The original system is
 
@@ -42,7 +46,7 @@ The intermediate value theorem guarantees a root in $`(s,k)`$. Moreover, $`P(X)\
 
 If $`emk\le d\beta`$, then $`s\ge k`$, the feasible interval is empty, and there are no positive coexistence equilibria.
 
-### 02 · Cubic Polynomial and Discriminant
+### Cubic Polynomial and Discriminant
 
 Expanding the prey growth law yields the equilibrium cubic
 
@@ -68,7 +72,7 @@ It classifies the **real-root and multiplicity structure**:
 
 Three real roots do **not automatically mean three feasible coexistence equilibria**. We must exclude negative roots and check $`s\lt X\lt k`$. The detailed Descartes' rule and $`P(-X)`$ argument appear below.
 
-### 03 · Number and Multiplicity of Feasible Roots
+### Number and Multiplicity of Feasible Roots
 
 Under $`emk\gt d\beta`$, $`\alpha k\gt 1`$, and strictly positive model parameters, the full Slide 05 classification is:
 
@@ -89,16 +93,20 @@ When $`P''(z)\ne0`$, $`z`$ is a **double root** and a separate simple root gives
 
 *Figure 5.1: Examples computed using the original model parameters. The first three panels vary only $`m`$ in one parameter family; the triple-root panel uses another family from the report. Markers indicate **distinct root locations**, not stability. Full calculations are in Section 5.5.*
 
-**Next: Slide 06.** We have counted feasible roots at a fixed parameter. Now vary $`m`$ and follow how pairs of roots meet and split at folds.
+## 03 — Literature & Mathematical Analysis
 
----
+Each step pairs the work we reviewed with its application to our equations. The calculation beneath that step includes the intermediate reasoning and all assumptions. General references provide methods; the model-specific conclusions are established by the calculations and the linked group report.
 
-## Detailed Mathematical Explanations
+### 5.1 · Eliminate and determine feasibility
+
+| Literature We Reviewed | Application to Our Model |
+| --- | --- |
+| [M. Haque (2011), *A detailed study of the Beddington–DeAngelis predator–prey model*](https://doi.org/10.1016/j.mbs.2011.07.003)<br><br>Section 3.1.1 eliminates between equilibrium equations and maps algebraic roots back to population coordinates. We use that workflow. | The predator condition gives Y=emX/d−β. The prey condition gives P(X)=0; feasible positive roots lie precisely in s<X<k. |
 
 <details>
-<summary><strong>5.1 Nullclines, elimination, and proof of s&lt;X&lt;k</strong></summary>
+<summary><strong>Mathematical Details: 5.1 Nullclines, elimination, and proof of s&lt;X&lt;k</strong></summary>
 
-### The two nullclines
+#### The two nullclines
 
 Set $`\dot y=0`$. The solution $`Y=0`$ gives the predator-free boundary; for $`Y\gt 0`$,
 
@@ -124,7 +132,7 @@ The prey equilibrium equation becomes
 
 ![\boxed{P(X)=mX-\frac{d\beta}{e}-Xf(X)=m(X-s)-Xf(X)=0}.](equations/math-c5f33665a081.svg)
 
-### Rigorous feasibility interval
+#### Rigorous feasibility interval
 
 First,
 
@@ -153,8 +161,14 @@ Thus every positive root lies in $`(s,k)`$ and gives a feasible equilibrium with
 
 </details>
 
+### 5.2 · Use coefficient signs to constrain positive roots
+
+| Literature We Reviewed | Application to Our Model |
+| --- | --- |
+| [NIST DLMF, §1.11: *Zeros of Polynomials*](https://dlmf.nist.gov/1.11)<br><br>Section 1.11(ii), Descartes’ rule: the number of positive roots, with multiplicity, is constrained by coefficient sign changes and parity. | Expand the coefficients. For m≤r there is one positive root. For m>r, P(−u)<0 excludes negative roots, connecting real-root counts to feasibility. |
+
 <details>
-<summary><strong>5.2 Full cubic expansion and Descartes' rule of signs</strong></summary>
+<summary><strong>Mathematical Details: 5.2 Full cubic expansion and Descartes' rule of signs</strong></summary>
 
 The weak Allee prey growth law expands as
 
@@ -186,8 +200,14 @@ This is why the **condition $`m\gt r`$ matters** in the three-equilibrium row. F
 
 </details>
 
+### 5.3 · Classify the real roots with the discriminant
+
+| Literature We Reviewed | Application to Our Model |
+| --- | --- |
+| [NIST DLMF, §1.11: *Zeros of Polynomials*](https://dlmf.nist.gov/1.11)<br><br>The root-difference definition in §1.11(ii) and cubic discriminant in §1.11(iii) connect coefficients, collisions and real-root counts. | Calculate ΔP for our coefficients, interpret its positive, negative and zero cases, then combine it with the sign of m−r and the interval (s,k). |
+
 <details>
-<summary><strong>5.3 Derivation, calculation and interpretation of the cubic discriminant</strong></summary>
+<summary><strong>Mathematical Details: 5.3 Derivation, calculation and interpretation of the cubic discriminant</strong></summary>
 
 For a general cubic
 
@@ -249,10 +269,16 @@ This is Equation (3.3) in the report. The algebraic translation used to solve th
 
 </details>
 
-<details>
-<summary><strong>5.4 Repeated-root tests, double/triple roots, and explicit root formulas</strong></summary>
+### 5.4 · Distinguish double and triple roots
 
-### Why $`P(z)=P'(z)=0`$ indicates a repeated root
+| Literature We Reviewed | Application to Our Model |
+| --- | --- |
+| [NIST DLMF, §1.11: *Zeros of Polynomials*](https://dlmf.nist.gov/1.11)<br><br>Sections 1.11(i)–(iii) cover factors, multiplicities, derivatives and cubic formulas. An algebraic translation for solving roots does not rescale the model. | After P=P′=0, check P′′. Find the triple-root position (k−1/α)/3 and give explicit Cardano and trigonometric root formulas. |
+
+<details>
+<summary><strong>Mathematical Details: 5.4 Repeated-root tests, double/triple roots, and explicit root formulas</strong></summary>
+
+#### Why $`P(z)=P'(z)=0`$ indicates a repeated root
 
 For a double root $`z`$ and a distinct simple root $`w`$,
 
@@ -276,7 +302,7 @@ At $`\Delta_P=0`$, if $`z`$ is a repeated root,
 
 A double root plus a simple root gives **two distinct equilibrium positions**. A triple root gives only **one**. Algebraic multiplicity is not a count of different equilibria, nor is it by itself a stability classification.
 
-### Triple-root location
+#### Triple-root location
 
 Since $`P''(X)=6AX+2B`$, any triple root must be
 
@@ -286,7 +312,7 @@ It must also satisfy $`P(z)=P'(z)=0`$. In the report's notation, given $`\Delta_
 
 ![\boxed{\vartheta_2^2=\vartheta_1\vartheta_3.}](equations/math-6804c44e96d3.svg)
 
-### Cardano and trigonometric root formulas
+#### Cardano and trigonometric root formulas
 
 Use the depressed cubic $`u^3+pu+q=0`$ and $`H=(q/2)^2+(p/3)^3`$.
 
@@ -316,8 +342,14 @@ These are **algebraic roots**. When $`m\le r`$ and three real roots are present,
 
 </details>
 
+### 5.5 · Check every root pattern in original parameters
+
+| Literature We Reviewed | Application to Our Model |
+| --- | --- |
+| [Group 2, *Report_Group2_v9*](../references/report-v9/Report_Group2_v9.pdf)<br><br>Sections 4.2.1 and 4.2.4 give reproducible original-parameter families. Check multiplicity, positivity and the recovered predator density together. | Display the exact or numerical one-root, double-plus-simple, three-simple and triple-root cases and generate the figure from the same equations. |
+
 <details>
-<summary><strong>5.5 Worked examples in original model parameters: one, two, three and triple</strong></summary>
+<summary><strong>Mathematical Details: 5.5 Worked examples in original model parameters: one, two, three and triple</strong></summary>
 
 All examples use **original time, densities, and parameter values**. For one, two, and three distinct equilibria, use the parameter family from Section 4.2.1 of the report:
 
@@ -383,8 +415,14 @@ These are equilibrium equations in the actual model. Root counts and algebraic m
 
 </details>
 
+### 5.6 · Connect root counts to dynamics
+
+| Literature We Reviewed | Application to Our Model |
+| --- | --- |
+| [G. Teschl (2012), *Ordinary Differential Equations and Dynamical Systems*](https://www.mat.univie.ac.at/~gerald/ftp/book-ode/ode.pdf)<br><br>Section 6.5 distinguishes equilibrium existence from stability of nearby trajectories. Finding a stationary position does not classify its neighbourhood. | Separate existence, feasibility, multiplicity and stability. P6 follows collisions and P7 computes the Jacobian; three real roots do not imply three attractors. |
+
 <details>
-<summary><strong>5.6 Q&A distinctions: roots, multiplicity, feasibility, and stability</strong></summary>
+<summary><strong>Mathematical Details: 5.6 Q&A distinctions: roots, multiplicity, feasibility, and stability</strong></summary>
 
 | Concept | Question | Relevance |
 |:---|:---|:---|
@@ -400,7 +438,7 @@ These are equilibrium equations in the actual model. Root counts and algebraic m
 
 **Why are there at most three coexistence equilibria?** A cubic has at most three distinct real roots, and each feasible $`X`$ determines one and only one $`Y=emX/d-\beta`$.
 
-**Are all three equilibria stable?** Not necessarily. Root count is an existence statement, not a stability result. In the three-simple-root case, the group report later proves that the middle equilibrium is a saddle.
+**Are all three equilibria stable?** No: the middle equilibrium is necessarily a saddle. Root count is an existence statement, not a stability result. In the three-simple-root case, the group report later proves that the middle equilibrium is a saddle.
 
 **Connection to the next slides.** Slide 06 studies root collisions (fold or saddle-node bifurcations) as $`m`$ varies; $`P(z)=P'(z)=0`$ is their algebraic condition. Slide 07 uses $`P'(X)`$ in the Jacobian determinant and stability analysis.
 
@@ -408,7 +446,7 @@ These are equilibrium equations in the actual model. Root counts and algebraic m
 
 ---
 
-**Source correspondence:** Group report *Report_Group2_v9*, Section 3.1, Eqs. (3.1)–(3.4) and Table 2; example parameters from Section 4.2.1 (two folds) and Section 4.2.4 (triple root). The expanded symbolic calculations, discriminant derivation, explicit Cardano formulas and illustrative figure supplement the report and Slide 05. The ODE has not been nondimensionalised.
+**Source correspondence:** Group report [*Report_Group2_v9*](../references/report-v9/Report_Group2_v9.pdf), Section 3.1, Eqs. (3.1)–(3.4) and Table 2; example parameters from Section 4.2.1 (two folds) and Section 4.2.4 (triple root). The expanded symbolic calculations, discriminant derivation, explicit Cardano formulas and illustrative figure supplement the report and Slide 05. The ODE has not been nondimensionalised.
 
 
 [Reproduce Figure 5.1](figures/cubic-root-cases.py) with Python, NumPy and Matplotlib. The script writes the SVG beside itself; it uses the exact parameter sets in Section 5.5.
@@ -418,3 +456,5 @@ These are equilibrium equations in the actual model. Root counts and algebraic m
 [Previous：Slide 04](../Detailed%20Explanation%20for%20Slide%2004/README_EN.md) · [Next：Slide 06](../Detailed%20Explanation%20for%20Slide%2006/README_EN.md)
 
 **Equation source:** [complete LaTeX](equations/source.json) · [SVG renderer](../scripts/render_equations.mjs). The vector formulas remain readable inside expanded notes.
+
+**Report source:** [Report_Group2_v9.tex](../references/report-v9/Report_Group2_v9.tex) · [Source materials and reproduction](../references/README.md)

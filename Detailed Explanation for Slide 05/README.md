@@ -6,13 +6,17 @@
 
 > How many coexistence equilibria are there?
 
-本页的关键问题不是直接求某一个平衡点，而是确定原始捕食者–猎物模型在给定参数下**究竟有几个不同的、生态可行的共存平衡点**。在正入侵条件 $`emk\gt d\beta`$ 下，消去捕食者平衡密度 $`Y`$，把问题化为一个三次多项式的实根分类。
+固定一组模型参数，先数清生态可行的共存状态。本页中的根数，指不同平衡点的数量。
 
-**阅读顺序：** 平衡条件与可行区间 → 三次方程及判别式 → 一、二、三个平衡点。完整的符号法则、判别式推导、Cardano 解法、重根判定及数值验算放在下面的可展开内容中。
+## 01 — Mathematical Questions（数学问题）
 
----
+- 怎样把两个平衡方程化成一个三次方程？
+- 哪些代数根对应真正的正种群密度？
+- 什么时候有一个、两个或三个不同的共存平衡点，重根又该怎样计数？
 
-### 01 · Nullcline Elimination and Feasibility（零增长线消元与生态可行性）
+## 02 — Main Results（核心结果）
+
+### Nullcline Elimination and Feasibility（零增长线消元与生态可行性）
 
 原始系统为
 
@@ -42,7 +46,7 @@
 
 若 $`emk\le d\beta`$，则 $`s\ge k`$，可行区间为空，因此没有正共存平衡点。
 
-### 02 · Cubic Polynomial and Discriminant（三次多项式与判别式）
+### Cubic Polynomial and Discriminant（三次多项式与判别式）
 
 展开 $`f(X)`$，平衡条件成为
 
@@ -70,7 +74,7 @@
 
 但三次方程有三个实根，**不自动等于三个可行共存平衡点**。还要排除负根，并检查 $`s\lt X\lt k`$。这一步由下方的 Descartes 符号法则与 $`P(-X)`$ 分析完成。
 
-### 03 · Number and Multiplicity of Feasible Roots（可行根数量与重数）
+### Number and Multiplicity of Feasible Roots（可行根数量与重数）
 
 在本页假设 $`emk\gt d\beta`$、$`\alpha k\gt 1`$ 且其他模型参数均为正时，得到 PPT 的完整分类：
 
@@ -91,16 +95,20 @@
 
 *图 5.1：四种根结构的原始参数数值例子。前三种采用同一组参数，仅改变 $`m`$；三重根采用报告中的另一组参数。图上的点代表**不同的根位置**，并不表示其动力学稳定性。完整数值及检验见下方第 5.5 节。*
 
-**接到 Slide 06：** 这里数的是固定参数下的可行根。接下来连续改变 $`m`$，看两根如何在折点相遇、分开，改变平衡点数量。
+## 03 — Literature & Mathematical Analysis（文献与数学分析）
 
----
+每一步把调研文献与本模型的操作放在同一行。下方的具体数学说明保留中间推导与适用条件；文献提供方法，本模型的结论由对应计算和所链接的小组报告支撑。
 
-## Detailed Mathematical Explanations（具体数学说明）
+### 5.1 · 消元并确定生态可行区间
+
+| Literature We Reviewed · 我们调研的文献 | Application to Our Model · 我们的模型与计算 |
+| --- | --- |
+| [M. Haque (2011), *A detailed study of the Beddington–DeAngelis predator–prey model*](https://doi.org/10.1016/j.mbs.2011.07.003)<br><br>§3.1.1 从两条平衡条件消元，再把代数根与种群坐标对应。本页只采用这个分析顺序。 | 由捕食者平衡条件得到 Y=emX/d−β；由猎物方程得到 P(X)=0，并证明正根恰落在 s<X<k。 |
 
 <details>
-<summary><strong>5.1 零增长线（Nullclines）、消元及可行区间的严格证明</strong></summary>
+<summary><strong>具体数学说明：5.1 零增长线（Nullclines）、消元及可行区间的严格证明</strong></summary>
 
-### 两条零增长线
+#### 两条零增长线
 
 令 $`\dot y=0`$。如果 $`Y=0`$，得到猎物独存边界；若 $`Y\gt 0`$，则
 
@@ -126,7 +134,7 @@
 
 ![\boxed{P(X)=mX-\frac{d\beta}{e}-Xf(X)=m(X-s)-Xf(X)=0}.](equations/math-c5f33665a081.svg)
 
-### 为什么根必须在 $`(s,k)`$？
+#### 为什么根必须在 $`(s,k)`$？
 
 首先
 
@@ -159,8 +167,14 @@
 
 </details>
 
+### 5.2 · 先用系数符号约束正根
+
+| Literature We Reviewed · 我们调研的文献 | Application to Our Model · 我们的模型与计算 |
+| --- | --- |
+| [NIST DLMF, §1.11: *Zeros of Polynomials*](https://dlmf.nist.gov/1.11)<br><br>§1.11(ii)，Descartes 符号法则：正根数按重数计，受非零系数的变号次数及奇偶性约束。 | 展开系数；m≤r 时恰有一个正根。m>r 时检验 P(−u)<0，排除负根，为后面的实根计数补上可行性。 |
+
 <details>
-<summary><strong>5.2 三次方程的完整展开与 Descartes 符号法则（Rule of Signs）</strong></summary>
+<summary><strong>具体数学说明：5.2 三次方程的完整展开与 Descartes 符号法则（Rule of Signs）</strong></summary>
 
 原来的弱阿利增长函数为
 
@@ -192,8 +206,14 @@
 
 </details>
 
+### 5.3 · 用判别式区分实根结构
+
+| Literature We Reviewed · 我们调研的文献 | Application to Our Model · 我们的模型与计算 |
+| --- | --- |
+| [NIST DLMF, §1.11: *Zeros of Polynomials*](https://dlmf.nist.gov/1.11)<br><br>§1.11(ii) 的根差乘积定义与 §1.11(iii) 的三次判别式，连接系数、根的碰撞和实根数量。 | 计算本模型的 ΔP，说明正、负、零各自对应什么根结构，再与 m−r 的符号及 (s,k) 约束合并。 |
+
 <details>
-<summary><strong>5.3 三次判别式的推导、计算与几何含义（Cubic Discriminant）</strong></summary>
+<summary><strong>具体数学说明：5.3 三次判别式的推导、计算与几何含义（Cubic Discriminant）</strong></summary>
 
 对于一般三次式
 
@@ -255,10 +275,16 @@
 
 </details>
 
-<details>
-<summary><strong>5.4 重根的判定、二重／三重根与实际求根公式</strong></summary>
+### 5.4 · 区分二重根和三重根
 
-### 为什么 $`P(z)=P'(z)=0`$ 表示重根？
+| Literature We Reviewed · 我们调研的文献 | Application to Our Model · 我们的模型与计算 |
+| --- | --- |
+| [NIST DLMF, §1.11: *Zeros of Polynomials*](https://dlmf.nist.gov/1.11)<br><br>§1.11(i)–(iii)：多项式因子、重数、导数与三次求根。代数平移用于求根，不改变原模型的量纲。 | 在 P=P′=0 后继续检查 P′′；算出三重根位置 (k−1/α)/3，并列出 Cardano／三角函数求根的具体用法。 |
+
+<details>
+<summary><strong>具体数学说明：5.4 重根的判定、二重／三重根与实际求根公式</strong></summary>
+
+#### 为什么 $`P(z)=P'(z)=0`$ 表示重根？
 
 若 $`z`$ 是一个二重根、$`w`$ 是另一简单根，则
 
@@ -282,7 +308,7 @@
 
 若有一个二重根和一个简单根，它们对应**两个不同平衡点**；三重根只对应**一个平衡点**。代数重数不等于不同平衡点数量，也不能直接当作动力学稳定性分类。
 
-### 三重根的位置
+#### 三重根的位置
 
 由 $`P''(X)=6AX+2B`$，三重根必须满足
 
@@ -292,7 +318,7 @@
 
 ![\boxed{\vartheta_2^2=\vartheta_1\vartheta_3.}](equations/math-6804c44e96d3.svg)
 
-### 实际求根：Cardano 与三角函数公式
+#### 实际求根：Cardano 与三角函数公式
 
 使用上一节的 $`u^3+pu+q=0`$ 与 $`H=(q/2)^2+(p/3)^3`$。
 
@@ -322,8 +348,14 @@
 
 </details>
 
+### 5.5 · 代入原参数检验全部根型
+
+| Literature We Reviewed · 我们调研的文献 | Application to Our Model · 我们的模型与计算 |
+| --- | --- |
+| [Group 2, *Report_Group2_v9*](../references/report-v9/Report_Group2_v9.pdf)<br><br>§4.2.1 与 §4.2.4 提供可复算的原参数族。示例应同时核对根的重数、正性及回代后的捕食者密度。 | 分别展示一个、二重加简单、三个简单以及三重根的精确或数值结果，并用同一份公式重画图。 |
+
 <details>
-<summary><strong>5.5 原始模型的实际算例：1、2、3 个以及三重根</strong></summary>
+<summary><strong>具体数学说明：5.5 原始模型的实际算例：1、2、3 个以及三重根</strong></summary>
 
 以下均使用**原始时间、原始密度及原始参数**。前三类例子采用报告 Section 4.2.1 中的固定参数族：
 
@@ -389,8 +421,14 @@
 
 </details>
 
+### 5.6 · 把根数结论与动力学问题接起来
+
+| Literature We Reviewed · 我们调研的文献 | Application to Our Model · 我们的模型与计算 |
+| --- | --- |
+| [G. Teschl (2012), *Ordinary Differential Equations and Dynamical Systems*](https://www.mat.univie.ac.at/~gerald/ftp/book-ode/ode.pdf)<br><br>§6.5 区分平衡点的存在与附近轨迹的稳定性。求出静止位置以后，仍须检查其邻域内的向量场。 | 把存在性、可行性、重数和稳定性分开；P6 跟踪重根碰撞，P7 计算 Jacobian，避免把三个实根说成三个吸引态。 |
+
 <details>
-<summary><strong>5.6 QA 常见概念混淆：根数、重数、可行性和稳定性</strong></summary>
+<summary><strong>具体数学说明：5.6 QA 常见概念混淆：根数、重数、可行性和稳定性</strong></summary>
 
 | 概念 | 正确问题 | 对本页的作用 |
 |:---|:---|:---|
@@ -414,7 +452,7 @@
 
 ---
 
-**来源对应：** 小组报告 *Report_Group2_v9*，Section 3.1，Eqs. (3.1)–(3.4) 及 Table 2；原始参数数值例子见 Section 4.2.1（双 Fold）和 Section 4.2.4（三重根）。本页的展开式计算、判别式符号证明、显式 Cardano 公式及视觉示例是对该报告及 Slide 05 的数学补充；没有对 ODE 作无量纲化。
+**来源对应：** 小组报告 [*Report_Group2_v9*](../references/report-v9/Report_Group2_v9.pdf)，Section 3.1，Eqs. (3.1)–(3.4) 及 Table 2；原始参数数值例子见 Section 4.2.1（双 Fold）和 Section 4.2.4（三重根）。本页的展开式计算、判别式符号证明、显式 Cardano 公式及视觉示例是对该报告及 Slide 05 的数学补充；没有对 ODE 作无量纲化。
 
 
 [复现图 5.1](figures/cubic-root-cases-zh.py)：运行同名 Python 文件，依赖 NumPy 和 Matplotlib。脚本使用第 5.5 节的精确参数，并在旁边生成 SVG。
@@ -424,3 +462,5 @@
 [上一页：Slide 04](../Detailed%20Explanation%20for%20Slide%2004/README.md) · [下一页：Slide 06](../Detailed%20Explanation%20for%20Slide%2006/README.md)
 
 **公式源码：** [完整 LaTeX](equations/source.json) · [SVG 生成脚本](../scripts/render_equations.mjs)。展开笔记中的大公式使用矢量图显示。
+
+**报告源码：** [Report_Group2_v9.tex](../references/report-v9/Report_Group2_v9.tex) · [材料来源与复算说明](../references/README.md)
