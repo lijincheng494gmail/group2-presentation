@@ -95,361 +95,205 @@ When $`P''(z)\ne0`$, $`z`$ is a **double root** and a separate simple root gives
 
 ## 03 — Literature & Mathematical Analysis
 
-Each step pairs the work we reviewed with its application to our equations. The calculation beneath that step includes the intermediate reasoning and all assumptions. General references provide methods; the model-specific conclusions are established by the calculations and the linked group report.
+**Read each row horizontally.** The left cell gives a source-grounded analytical operation; the right cell performs that same operation on our original-dimensional model. Expanding a step reveals the preserved full derivation *inside its model cell*. A related article does not automatically contain our polynomial or its conclusions.
 
 ### 5.1 · Eliminate and determine feasibility
 
-| Literature We Reviewed | Application to Our Model |
-| --- | --- |
-| [M. Haque (2011), *A detailed study of the Beddington–DeAngelis predator–prey model*](https://doi.org/10.1016/j.mbs.2011.07.003)<br><br>Section 3.1.1 eliminates between equilibrium equations and maps algebraic roots back to population coordinates. We use that workflow. | The predator condition gives Y=emX/d−β. The prey condition gives P(X)=0; feasible positive roots lie precisely in s<X<k. |
-
-<details>
-<summary><strong>Mathematical Details: 5.1 Nullclines, elimination, and proof of s&lt;X&lt;k</strong></summary>
-
-#### The two nullclines
-
-Set $`\dot y=0`$. The solution $`Y=0`$ gives the predator-free boundary; for $`Y\gt 0`$,
-
-![\frac{emX}{\beta+Y}=d \ \Longleftrightarrow\quad Y_G(X)=\frac{emX}{d}-\beta.](equations/math-7f0e222e9bf3.svg)
-
-This is the nonzero branch of the predator nullcline.
-
-From $`\dot x=0`$, when $`X\gt 0`$,
-
-![f(X)=\frac{mY}{\beta+Y} \ \Longleftrightarrow\quad \beta f(X)=\[m-f(X)\]Y.](equations/math-b2490f979584.svg)
-
-At feasible coexistence, $`0\lt f(X)\lt m`$, giving the prey nullcline
-
-![\boxed{Y_F(X)=\frac{\beta f(X)}{m-f(X)}}.](equations/math-8309cd68243b.svg)
-
-Intersections with $`Y_G(X)=Y_F(X)\gt 0`$ are coexistence equilibria. Eliminate $`Y`$:
-
-![\beta+Y=\frac{emX}{d},\qquad \frac{mXY}{\beta+Y}=\frac{dY}{e}.](equations/math-ed4b9eec69e8.svg)
-
-The prey equilibrium equation becomes
-
-![Xf(X)=\frac{dY}{e}=mX-\frac{d\beta}{e},](equations/math-f13275dd0df1.svg)
-
-![\boxed{P(X)=mX-\frac{d\beta}{e}-Xf(X)=m(X-s)-Xf(X)=0}.](equations/math-c5f33665a081.svg)
-
-#### Rigorous feasibility interval
-
-First,
-
-![Y=\frac{emX}{d}-\beta>0 \ \Longleftrightarrow\quad X>\frac{d\beta}{em}=s.](equations/math-2eff56c71b10.svg)
-
-On a root,
-
-![f(X)=m\left(1-\frac{s}{X}\right)>0.](equations/math-0358da69f7da.svg)
-
-For $`X\gt 0`$, the sign of $`f(X)=r(1-X/k)(1+\alpha X)`$ is the sign of $`1-X/k`$. Thus $`f(X)\gt 0`$ implies $`X\lt k`$.
-
-Every feasible root therefore satisfies $`s\lt X\lt k`$. The interval can exist only if $`s\lt k`$, equivalent to $`emk\gt d\beta`$.
-
-Conversely, for $`s\lt k`$ we have $`f(s)\gt 0`$, so
-
-![P(s)=-sf(s)<0,\qquad P(k)=m(k-s)>0.](equations/math-261e6cc2730b.svg)
-
-By the intermediate value theorem, $`(s,k)`$ contains at least one root. We also rule out positive roots outside the interval:
-
-- If $`0\lt X\le s`$, then $`m(X-s)\le0`$ and $`Xf(X)\gt 0`$, hence $`P(X)\lt 0`$.
-- If $`X\ge k`$, then $`m(X-s)\gt 0`$ and $`f(X)\le0`$, hence $`P(X)\gt 0`$.
-
-Thus every positive root lies in $`(s,k)`$ and gives a feasible equilibrium with $`Y=emX/d-\beta\gt 0`$. If $`s\ge k`$, no feasible positive root exists.
-
-**Terminology:** $`X`$ is the prey coordinate of an equilibrium, not the time-dependent trajectory $`x(t)`$. The threshold $`s`$ is a critical prey density for rare-predator growth, not an additional equilibrium.
-
-</details>
+<table>
+<thead><tr><th width="50%">Literature: actual analysis workflow</th><th width="50%">Our model: matched mathematical calculation</th></tr></thead>
+<tbody>
+<tr><td><strong>1. Method / criterion</strong><p><a href="https://doi.org/10.1016/j.mbs.2011.07.003">Haque (2011) · Mathematical Biosciences, steady-state analysis</a></p><p>在原系统令 F=G=0。若 Y&gt;0，则 emX/(β+Y)=d，解出 Y=emX/d−β；若 Y=0，则属于捕食者缺席分支。||Set F=G=0 in our original model. For Y&gt;0, emX/(β+Y)=d gives Y=emX/d−β; Y=0 belongs to the predator-free branch.</p></td><td><strong>1. Calculation / result</strong><p>undefined</p></td></tr>
+<tr><td><strong>2. Method / criterion</strong><p>把 Y=emX/d−β 代入 F(X,Y)=0，得到 P(X)=m(X−s)−Xf(X)=0，其中 s=dβ/(em)。一个 X 根唯一决定一个 Y。||Substituting Y into F=0 gives P(X)=m(X−s)−Xf(X)=0, s=dβ/(em). Each root X uniquely determines Y.</p></td><td><strong>2. Calculation / result</strong><p>undefined</p></td></tr>
+<tr><td><strong>3. Method / criterion</strong><p>由 Y&gt;0 得 X&gt;s；由 F=0 且 X,Y&gt;0 得 f(X)&gt;0，故 X&lt;k。因此我们只数 (s,k) 中的根。||Y&gt;0 implies X&gt;s; F=0 with X,Y&gt;0 implies f(X)&gt;0 and hence X&lt;k. We count only roots in (s,k).</p></td><td><strong>3. Calculation / result</strong><p>undefined</p><details><summary><strong>Mathematical Details: 5.1 — complete model calculation</strong></summary>
+<h6>The two nullclines</h6>
+<p>Set <code>\dot y=0</code>. The solution <code>Y=0</code> gives the predator-free boundary; for <code>Y\gt 0</code>,</p>
+<p><img src="equations/math-7f0e222e9bf3.svg" alt="\frac{emX}{\beta+Y}=d \ \Longleftrightarrow\quad Y_G(X)=\frac{emX}{d}-\beta." /></p>
+<p>This is the nonzero branch of the predator nullcline.</p>
+<p>From <code>\dot x=0</code>, when <code>X\gt 0</code>,</p>
+<p>![f(X)=\frac{mY}{\beta+Y} \ \Longleftrightarrow\quad \beta f(X)=\[m-f(X)\]Y.](equations/math-b2490f979584.svg)</p>
+<p>At feasible coexistence, <code>0\lt f(X)\lt m</code>, giving the prey nullcline</p>
+<p><img src="equations/math-8309cd68243b.svg" alt="\boxed{Y_F(X)=\frac{\beta f(X)}{m-f(X)}}." /></p>
+<p>Intersections with <code>Y_G(X)=Y_F(X)\gt 0</code> are coexistence equilibria. Eliminate <code>Y</code>:</p>
+<p><img src="equations/math-ed4b9eec69e8.svg" alt="\beta+Y=\frac{emX}{d},\qquad \frac{mXY}{\beta+Y}=\frac{dY}{e}." /></p>
+<p>The prey equilibrium equation becomes</p>
+<p><img src="equations/math-f13275dd0df1.svg" alt="Xf(X)=\frac{dY}{e}=mX-\frac{d\beta}{e}," /></p>
+<p><img src="equations/math-c5f33665a081.svg" alt="\boxed{P(X)=mX-\frac{d\beta}{e}-Xf(X)=m(X-s)-Xf(X)=0}." /></p>
+<h6>Rigorous feasibility interval</h6>
+<p>First,</p>
+<p><img src="equations/math-2eff56c71b10.svg" alt="Y=\frac{emX}{d}-\beta&gt;0 \ \Longleftrightarrow\quad X&gt;\frac{d\beta}{em}=s." /></p>
+<p>On a root,</p>
+<p><img src="equations/math-0358da69f7da.svg" alt="f(X)=m\left(1-\frac{s}{X}\right)&gt;0." /></p>
+<p>For <code>X\gt 0</code>, the sign of <code>f(X)=r(1-X/k)(1+\alpha X)</code> is the sign of <code>1-X/k</code>. Thus <code>f(X)\gt 0</code> implies <code>X\lt k</code>.</p>
+<p>Every feasible root therefore satisfies <code>s\lt X\lt k</code>. The interval can exist only if <code>s\lt k</code>, equivalent to <code>emk\gt d\beta</code>.</p>
+<p>Conversely, for <code>s\lt k</code> we have <code>f(s)\gt 0</code>, so</p>
+<p><img src="equations/math-261e6cc2730b.svg" alt="P(s)=-sf(s)&lt;0,\qquad P(k)=m(k-s)&gt;0." /></p>
+<p>By the intermediate value theorem, <code>(s,k)</code> contains at least one root. We also rule out positive roots outside the interval:</p>
+<p>• If <code>0\lt X\le s</code>, then <code>m(X-s)\le0</code> and <code>Xf(X)\gt 0</code>, hence <code>P(X)\lt 0</code>.</p>
+<p>• If <code>X\ge k</code>, then <code>m(X-s)\gt 0</code> and <code>f(X)\le0</code>, hence <code>P(X)\gt 0</code>.</p>
+<p>Thus every positive root lies in <code>(s,k)</code> and gives a feasible equilibrium with <code>Y=emX/d-\beta\gt 0</code>. If <code>s\ge k</code>, no feasible positive root exists.</p>
+<p><strong>Terminology:</strong> <code>X</code> is the prey coordinate of an equilibrium, not the time-dependent trajectory <code>x(t)</code>. The threshold <code>s</code> is a critical prey density for rare-predator growth, not an additional equilibrium.</p>
+</details></td></tr>
+</tbody>
+</table>
 
 ### 5.2 · Use coefficient signs to constrain positive roots
 
-| Literature We Reviewed | Application to Our Model |
-| --- | --- |
-| [NIST DLMF, §1.11: *Zeros of Polynomials*](https://dlmf.nist.gov/1.11)<br><br>Section 1.11(ii), Descartes’ rule: the number of positive roots, with multiplicity, is constrained by coefficient sign changes and parity. | Expand the coefficients. For m≤r there is one positive root. For m>r, P(−u)<0 excludes negative roots, connecting real-root counts to feasibility. |
-
-<details>
-<summary><strong>Mathematical Details: 5.2 Full cubic expansion and Descartes' rule of signs</strong></summary>
-
-The weak Allee prey growth law expands as
-
-![f(X)=r\left(1-\frac Xk\right)(1+\alpha X) =r\left\[1+\left(\alpha-\frac1k\right)X-\frac{\alpha}{k}X^2\right\].](equations/math-2bb000e84952.svg)
-
-Multiplying by $`X`$,
-
-![Xf(X)=rX+r\left(\alpha-\frac1k\right)X^2-\frac{r\alpha}{k}X^3.](equations/math-f5660e4ae156.svg)
-
-Substitute into $`P(X)=mX-d\beta/e-Xf(X)`$:
-
-![\boxed{ P(X)=\frac{r\alpha}{k}X^3 -r\left(\alpha-\frac1k\right)X^2 +(m-r)X-\frac{d\beta}{e}. }](equations/math-2cc5c32422b8.svg)
-
-Under $`\alpha k\gt 1`$, the coefficient signs are
-
-![\underbrace{+}_{X^3},\quad \underbrace{-}_{X^2},\quad \underbrace{\operatorname{sgn}(m-r)}_X,\quad \underbrace{-}_{1}.](equations/math-6184d07db235.svg)
-
-**Case 1: $`m\le r`$.** For $`m\lt r`$ the sequence is $`(+,-,-,-)`$. For $`m=r`$, removing the zero coefficient gives $`(+,-,-)`$. Both have exactly one sign change. Descartes' rule of signs therefore gives exactly **one positive root counted with multiplicity**. Section 5.1 guarantees existence of a positive root, so it is simple.
-
-**Case 2: $`m\gt r`$.** The sequence is $`(+,-,+,-)`$, with three sign changes. The count of positive roots with multiplicity can only be 3 or 1.
-
-Now exclude negative real roots. For $`u\ge0`$, since $`A\gt 0,B\lt 0,C\gt 0,D\lt 0`$,
-
-![P(-u)=-Au^3+Bu^2-Cu+D<0.](equations/math-2391fd7fdc78.svg)
-
-Thus, for $`m\gt r`$, there are no nonpositive real roots. If the cubic has three distinct real roots, all three are positive. By Section 5.1 they are all in $`(s,k)`$ and are ecologically feasible.
-
-This is why the **condition $`m\gt r`$ matters** in the three-equilibrium row. For $`m\le r`$, even if the cubic has three real roots, only one is positive.
-
-</details>
+<table>
+<thead><tr><th width="50%">Literature: actual analysis workflow</th><th width="50%">Our model: matched mathematical calculation</th></tr></thead>
+<tbody>
+<tr><td><strong>1. Method / criterion</strong><p><a href="https://doi.org/10.1016/j.mbs.2011.07.003">Standard polynomial root tests · Descartes' sign rule (used alongside Haque 2011)</a></p><p>我们的 P(X)=(rα/k)X³−r(α−1/k)X²+(m−r)X−dβ/e，弱 Allee 条件 αk&gt;1。若 m≤r，符号为 +,−,−,−，仅一次变化。||Our P(X)=(rα/k)X³−r(α−1/k)X²+(m−r)X−dβ/e with αk&gt;1. When m≤r the signs are +,−,−,−, with one change.</p></td><td><strong>1. Calculation / result</strong><p>undefined</p></td></tr>
+<tr><td><strong>2. Method / criterion</strong><p>直接代入 −u (u&gt;0) 得 P(−u)&lt;0，排除负根；再由 P(s)=−sf(s)&lt;0，P(k)=m(k−s)&gt;0 保证区间内至少一个根。||For u&gt;0, P(−u)&lt;0 excludes negative roots; P(s)=−sf(s)&lt;0 and P(k)=m(k−s)&gt;0 guarantee at least one feasible root.</p></td><td><strong>2. Calculation / result</strong><p>undefined</p></td></tr>
+<tr><td><strong>3. Method / criterion</strong><p>本页不把“允许三个正根”误写成“已经证明三个共存点”；下一步同时检查 Δ_P 与 s&lt;X&lt;k。||We do not confuse 'up to three positive roots' with 'three feasible coexistence states'; the next step combines Δ_P with s&lt;X&lt;k.</p></td><td><strong>3. Calculation / result</strong><p>undefined</p><details><summary><strong>Mathematical Details: 5.2 — complete model calculation</strong></summary>
+<p>The weak Allee prey growth law expands as</p>
+<p>![f(X)=r\left(1-\frac Xk\right)(1+\alpha X) =r\left\[1+\left(\alpha-\frac1k\right)X-\frac{\alpha}{k}X^2\right\].](equations/math-2bb000e84952.svg)</p>
+<p>Multiplying by <code>X</code>,</p>
+<p><img src="equations/math-f5660e4ae156.svg" alt="Xf(X)=rX+r\left(\alpha-\frac1k\right)X^2-\frac{r\alpha}{k}X^3." /></p>
+<p>Substitute into <code>P(X)=mX-d\beta/e-Xf(X)</code>:</p>
+<p><img src="equations/math-2cc5c32422b8.svg" alt="\boxed{ P(X)=\frac{r\alpha}{k}X^3 -r\left(\alpha-\frac1k\right)X^2 +(m-r)X-\frac{d\beta}{e}. }" /></p>
+<p>Under <code>\alpha k\gt 1</code>, the coefficient signs are</p>
+<p><img src="equations/math-6184d07db235.svg" alt="\underbrace{+}_{X^3},\quad \underbrace{-}_{X^2},\quad \underbrace{\operatorname{sgn}(m-r)}_X,\quad \underbrace{-}_{1}." /></p>
+<p><strong>Case 1: <code>m\le r</code>.</strong> For <code>m\lt r</code> the sequence is <code>(+,-,-,-)</code>. For <code>m=r</code>, removing the zero coefficient gives <code>(+,-,-)</code>. Both have exactly one sign change. Descartes' rule of signs therefore gives exactly <strong>one positive root counted with multiplicity</strong>. Section 5.1 guarantees existence of a positive root, so it is simple.</p>
+<p><strong>Case 2: <code>m\gt r</code>.</strong> The sequence is <code>(+,-,+,-)</code>, with three sign changes. The count of positive roots with multiplicity can only be 3 or 1.</p>
+<p>Now exclude negative real roots. For <code>u\ge0</code>, since <code>A\gt 0,B\lt 0,C\gt 0,D\lt 0</code>,</p>
+<p><img src="equations/math-2391fd7fdc78.svg" alt="P(-u)=-Au^3+Bu^2-Cu+D&lt;0." /></p>
+<p>Thus, for <code>m\gt r</code>, there are no nonpositive real roots. If the cubic has three distinct real roots, all three are positive. By Section 5.1 they are all in <code>(s,k)</code> and are ecologically feasible.</p>
+<p>This is why the <strong>condition <code>m\gt r</code> matters</strong> in the three-equilibrium row. For <code>m\le r</code>, even if the cubic has three real roots, only one is positive.</p>
+</details></td></tr>
+</tbody>
+</table>
 
 ### 5.3 · Classify the real roots with the discriminant
 
-| Literature We Reviewed | Application to Our Model |
-| --- | --- |
-| [NIST DLMF, §1.11: *Zeros of Polynomials*](https://dlmf.nist.gov/1.11)<br><br>The root-difference definition in §1.11(ii) and cubic discriminant in §1.11(iii) connect coefficients, collisions and real-root counts. | Calculate ΔP for our coefficients, interpret its positive, negative and zero cases, then combine it with the sign of m−r and the interval (s,k). |
-
-<details>
-<summary><strong>Mathematical Details: 5.3 Derivation, calculation and interpretation of the cubic discriminant</strong></summary>
-
-For a general cubic
-
-![P(X)=AX^3+BX^2+CX+D,\qquad A\ne0,](equations/math-d4e8d3ca606c.svg)
-
-the discriminant is
-
-![\boxed{\Delta_P=B^2C^2-4AC^3-4B^3D-27A^2D^2+18ABCD.}](equations/math-bc8247ce9c7e.svg)
-
-To understand its origin, make a **purely algebraic translation**
-
-![X=u-\frac{B}{3A}.](equations/math-58e8d59e1920.svg)
-
-Substitution removes the quadratic term:
-
-![u^3+pu+q=0,](equations/math-60043d8baade.svg)
-
-where
-
-![\boxed{ p=\frac{3AC-B^2}{3A^2},\qquad q=\frac{2B^3-9ABC+27A^2D}{27A^3}. }](equations/math-ed0232267851.svg)
-
-Define the Cardano auxiliary quantity
-
-![H=\left(\frac q2\right)^2+\left(\frac p3\right)^3.](equations/math-0e03eb345c50.svg)
-
-Direct expansion gives the identity
-
-![\boxed{\Delta_P=A^4(-4p^3-27q^2)=-108A^4H}.](equations/math-48ff21eccc52.svg)
-
-Since $`A^4\gt 0`$, the discriminant and $`H`$ have opposite signs:
-
-- $`H\gt 0`$ ($`\Delta_P\lt 0`$): one simple real root, two nonreal conjugate roots.
-- $`H\lt 0`$ ($`\Delta_P\gt 0`$): three distinct real roots.
-- $`H=0`$ ($`\Delta_P=0`$): at least one repeated root.
-
-Equivalently, in terms of the three roots over the complex numbers, counted with multiplicity,
-
-![\Delta_P=A^4(X_1-X_2)^2(X_1-X_3)^2(X_2-X_3)^2.](equations/math-ca1f98c45379.svg)
-
-Thus $`\Delta_P=0`$ exactly when at least two roots collide.
-
-**Geometrical viewpoint.** The cubic derivative is
-
-![P'(X)=3AX^2+2BX+C.](equations/math-54ccdb7ab9a5.svg)
-
-When this quadratic has two distinct real roots, the cubic has a local maximum and minimum. Three simple real roots occur when the local maximum lies above zero and the local minimum lies below zero. At a double root the curve touches the axis at a local extremum. At a triple root it crosses the axis at a stationary inflection point.
-
-**Notation in the group report.** Section 3.1 writes
-
-![P(X)=\vartheta_1X^3+3\vartheta_2X^2+3\vartheta_3X+\vartheta_4,](equations/math-7deef1586852.svg)
-
-![\vartheta_1=\frac{r\alpha}{k},\quad \vartheta_2=-\frac r3\left(\alpha-\frac1k\right),\quad \vartheta_3=\frac{m-r}{3},\quad \vartheta_4=-\frac{d\beta}{e}.](equations/math-716649b919cf.svg)
-
-With $`A=\vartheta_1,B=3\vartheta_2,C=3\vartheta_3,D=\vartheta_4`$,
-
-![\boxed{ \Delta_P=27\left( 3\vartheta_2^2\vartheta_3^2 -4\vartheta_1\vartheta_3^3 -4\vartheta_2^3\vartheta_4 -\vartheta_1^2\vartheta_4^2 +6\vartheta_1\vartheta_2\vartheta_3\vartheta_4 \right). }](equations/math-becedb8afc02.svg)
-
-This is Equation (3.3) in the report. The algebraic translation used to solve the cubic does **not** nondimensionalise the differential equation: original population densities and time scales remain unchanged.
-
-</details>
+<table>
+<thead><tr><th width="50%">Literature: actual analysis workflow</th><th width="50%">Our model: matched mathematical calculation</th></tr></thead>
+<tbody>
+<tr><td><strong>1. Method / criterion</strong><p><a href="https://doi.org/10.1016/j.mbs.2011.07.003">Standard cubic discriminant and model-specific root counting (Haque 2011 for ecological context)</a></p><p>代入 a=rα/k、b=−r(α−1/k)、c=m−r、d₀=−dβ/e，得到本模型的 Δ_P；这是我们自己的系数代入，而非文献中现成的弱 Allee 公式。||Substitute a=rα/k, b=−r(α−1/k), c=m−r, d₀=−dβ/e to obtain our Δ_P. This is our coefficient substitution, not a formula inherited for the weak-Allee system.</p></td><td><strong>1. Calculation / result</strong><p>undefined</p></td></tr>
+<tr><td><strong>2. Method / criterion</strong><p>结合 5.2 已证明的负根排除和可行区间限制，把判别式转化为 1 或 3 个共存平衡点的结论；Δ=0 留给 5.4 的重数测试。||Combine the no-negative-root argument and feasibility from 5.2 to count one or three coexistence equilibria; Δ=0 proceeds to the multiplicity test in 5.4.</p></td><td><strong>2. Calculation / result</strong><p>undefined</p><details><summary><strong>Mathematical Details: 5.3 — complete model calculation</strong></summary>
+<p>For a general cubic</p>
+<p><img src="equations/math-d4e8d3ca606c.svg" alt="P(X)=AX^3+BX^2+CX+D,\qquad A\ne0," /></p>
+<p>the discriminant is</p>
+<p><img src="equations/math-bc8247ce9c7e.svg" alt="\boxed{\Delta_P=B^2C^2-4AC^3-4B^3D-27A^2D^2+18ABCD.}" /></p>
+<p>To understand its origin, make a <strong>purely algebraic translation</strong></p>
+<p><img src="equations/math-58e8d59e1920.svg" alt="X=u-\frac{B}{3A}." /></p>
+<p>Substitution removes the quadratic term:</p>
+<p><img src="equations/math-60043d8baade.svg" alt="u^3+pu+q=0," /></p>
+<p>where</p>
+<p><img src="equations/math-ed0232267851.svg" alt="\boxed{ p=\frac{3AC-B^2}{3A^2},\qquad q=\frac{2B^3-9ABC+27A^2D}{27A^3}. }" /></p>
+<p>Define the Cardano auxiliary quantity</p>
+<p><img src="equations/math-0e03eb345c50.svg" alt="H=\left(\frac q2\right)^2+\left(\frac p3\right)^3." /></p>
+<p>Direct expansion gives the identity</p>
+<p><img src="equations/math-48ff21eccc52.svg" alt="\boxed{\Delta_P=A^4(-4p^3-27q^2)=-108A^4H}." /></p>
+<p>Since <code>A^4\gt 0</code>, the discriminant and <code>H</code> have opposite signs:</p>
+<p>• <code>H\gt 0</code> (<code>\Delta_P\lt 0</code>): one simple real root, two nonreal conjugate roots.</p>
+<p>• <code>H\lt 0</code> (<code>\Delta_P\gt 0</code>): three distinct real roots.</p>
+<p>• <code>H=0</code> (<code>\Delta_P=0</code>): at least one repeated root.</p>
+<p>Equivalently, in terms of the three roots over the complex numbers, counted with multiplicity,</p>
+<p><img src="equations/math-ca1f98c45379.svg" alt="\Delta_P=A^4(X_1-X_2)^2(X_1-X_3)^2(X_2-X_3)^2." /></p>
+<p>Thus <code>\Delta_P=0</code> exactly when at least two roots collide.</p>
+<p><strong>Geometrical viewpoint.</strong> The cubic derivative is</p>
+<p><img src="equations/math-54ccdb7ab9a5.svg" alt="P'(X)=3AX^2+2BX+C." /></p>
+<p>When this quadratic has two distinct real roots, the cubic has a local maximum and minimum. Three simple real roots occur when the local maximum lies above zero and the local minimum lies below zero. At a double root the curve touches the axis at a local extremum. At a triple root it crosses the axis at a stationary inflection point.</p>
+<p><strong>Notation in the group report.</strong> Section 3.1 writes</p>
+<p><img src="equations/math-7deef1586852.svg" alt="P(X)=\vartheta_1X^3+3\vartheta_2X^2+3\vartheta_3X+\vartheta_4," /></p>
+<p><img src="equations/math-716649b919cf.svg" alt="\vartheta_1=\frac{r\alpha}{k},\quad \vartheta_2=-\frac r3\left(\alpha-\frac1k\right),\quad \vartheta_3=\frac{m-r}{3},\quad \vartheta_4=-\frac{d\beta}{e}." /></p>
+<p>With <code>A=\vartheta_1,B=3\vartheta_2,C=3\vartheta_3,D=\vartheta_4</code>,</p>
+<p><img src="equations/math-becedb8afc02.svg" alt="\boxed{ \Delta_P=27\left( 3\vartheta_2^2\vartheta_3^2 -4\vartheta_1\vartheta_3^3 -4\vartheta_2^3\vartheta_4 -\vartheta_1^2\vartheta_4^2 +6\vartheta_1\vartheta_2\vartheta_3\vartheta_4 \right)" /></p>
+<p>This is Equation (3.3) in the report. The algebraic translation used to solve the cubic does <strong>not</strong> nondimensionalise the differential equation: original population densities and time scales remain unchanged.</p>
+</details></td></tr>
+</tbody>
+</table>
 
 ### 5.4 · Distinguish double and triple roots
 
-| Literature We Reviewed | Application to Our Model |
-| --- | --- |
-| [NIST DLMF, §1.11: *Zeros of Polynomials*](https://dlmf.nist.gov/1.11)<br><br>Sections 1.11(i)–(iii) cover factors, multiplicities, derivatives and cubic formulas. An algebraic translation for solving roots does not rescale the model. | After P=P′=0, check P′′. Find the triple-root position (k−1/α)/3 and give explicit Cardano and trigonometric root formulas. |
-
-<details>
-<summary><strong>Mathematical Details: 5.4 Repeated-root tests, double/triple roots, and explicit root formulas</strong></summary>
-
-#### Why $`P(z)=P'(z)=0`$ indicates a repeated root
-
-For a double root $`z`$ and a distinct simple root $`w`$,
-
-![P(X)=A(X-z)^2(X-w),\qquad z\ne w.](equations/math-fffc1c187ff8.svg)
-
-Then $`P(z)=P'(z)=0`$, but
-
-![P''(z)=2A(z-w)\ne0.](equations/math-1c382849ab33.svg)
-
-For a triple root,
-
-![P(X)=A(X-z)^3,](equations/math-c29c2d446c90.svg)
-
-so
-
-![P(z)=P'(z)=P''(z)=0,\qquad P'''(z)=6A\ne0.](equations/math-8b74f0fb4003.svg)
-
-At $`\Delta_P=0`$, if $`z`$ is a repeated root,
-
-![\boxed{ \begin{cases} P''(z)\ne0 &\Rightarrow\ \text{one double plus one simple root},\\ P''(z)=0 &\Rightarrow\ \text{one triple root}. \end{cases}}](equations/math-93c22121448c.svg)
-
-A double root plus a simple root gives **two distinct equilibrium positions**. A triple root gives only **one**. Algebraic multiplicity is not a count of different equilibria, nor is it by itself a stability classification.
-
-#### Triple-root location
-
-Since $`P''(X)=6AX+2B`$, any triple root must be
-
-![z=-\frac B{3A}=\frac{k-1/\alpha}{3}.](equations/math-f1622ec3bc55.svg)
-
-It must also satisfy $`P(z)=P'(z)=0`$. In the report's notation, given $`\Delta_P=0`$, the additional equivalent condition for a triple root is
-
-![\boxed{\vartheta_2^2=\vartheta_1\vartheta_3.}](equations/math-6804c44e96d3.svg)
-
-#### Cardano and trigonometric root formulas
-
-Use the depressed cubic $`u^3+pu+q=0`$ and $`H=(q/2)^2+(p/3)^3`$.
-
-**One real root ($`H\gt 0`$):**
-
-![\boxed{ X=-\frac B{3A} +\sqrt\[3\]{-\frac q2+\sqrt H} +\sqrt\[3\]{-\frac q2-\sqrt H}. }](equations/math-5925a1df606d.svg)
-
-Take real cube roots.
-
-**Three distinct real roots ($`H\lt 0`$):** Then $`p\lt 0`$. Define
-
-![\theta=\frac13\arccos\left(\frac{3q}{2p}\sqrt{-\frac3p}\right).](equations/math-0e651f9007ee.svg)
-
-The three real solutions are
-
-![\boxed{ X_j=-\frac B{3A} +2\sqrt{-\frac p3} \cos\left(\theta-\frac{2\pi j}{3}\right), \qquad j=0,1,2. }](equations/math-82036323f63b.svg)
-
-**Double plus simple root ($`H=0,\ p\ne0`$):**
-
-![\boxed{ X_{\mathrm{double}}=-\frac B{3A}-\frac{3q}{2p}, \qquad X_{\mathrm{simple}}=-\frac B{3A}+\frac{3q}{p}. }](equations/math-e7a2544cbd23.svg)
-
-**Triple root ($`H=0,\ p=q=0`$):**
-
-![\boxed{X_{\mathrm{triple}}=-\frac B{3A}.}](equations/math-2442f47d5f3d.svg)
-
-These are **algebraic roots**. When $`m\le r`$ and three real roots are present, only one is positive and feasible. Each feasible root must be checked against $`s\lt X\lt k`$ and converted to the predator density $`Y=emX/d-\beta`$.
-
-</details>
+<table>
+<thead><tr><th width="50%">Literature: actual analysis workflow</th><th width="50%">Our model: matched mathematical calculation</th></tr></thead>
+<tbody>
+<tr><td><strong>1. Method / criterion</strong><p><a href="https://doi.org/10.1016/j.mbs.2011.07.003">Polynomial multiplicity test · model-specific derivation</a></p><p>对原方程的 P 连续求导，使用 P=P'=0 识别二重根；再令 P''=0 得三重根位置 z=(k−1/α)/3，并检查 P'''=6rα/k&gt;0。||Differentiate our P and solve P=P'=0 for double roots. Imposing P''=0 gives z=(k−1/α)/3 and P'''=6rα/k&gt;0.</p></td><td><strong>1. Calculation / result</strong><p>undefined</p></td></tr>
+<tr><td><strong>2. Method / criterion</strong><p>若 P(X)=(X−z)²(X−q)·a，虽按重数有三根，坐标 X 只有 z、q 两个取值，故只能得到两个不同的 (X,Y)。三重根只对应一个。||For P(X)=a(X−z)²(X−q), the two distinct X values z and q generate two distinct states (X,Y). A triple root yields only one.</p></td><td><strong>2. Calculation / result</strong><p>undefined</p><details><summary><strong>Mathematical Details: 5.4 — complete model calculation</strong></summary>
+<h6>Why <code>P(z)=P'(z)=0</code> indicates a repeated root</h6>
+<p>For a double root <code>z</code> and a distinct simple root <code>w</code>,</p>
+<p><img src="equations/math-fffc1c187ff8.svg" alt="P(X)=A(X-z)^2(X-w),\qquad z\ne w." /></p>
+<p>Then <code>P(z)=P'(z)=0</code>, but</p>
+<p><img src="equations/math-1c382849ab33.svg" alt="P''(z)=2A(z-w)\ne0." /></p>
+<p>For a triple root,</p>
+<p><img src="equations/math-c29c2d446c90.svg" alt="P(X)=A(X-z)^3," /></p>
+<p>so</p>
+<p><img src="equations/math-8b74f0fb4003.svg" alt="P(z)=P'(z)=P''(z)=0,\qquad P'''(z)=6A\ne0." /></p>
+<p>At <code>\Delta_P=0</code>, if <code>z</code> is a repeated root,</p>
+<p><img src="equations/math-93c22121448c.svg" alt="\boxed{ \begin{cases} P''(z)\ne0 &amp;\Rightarrow\ \text{one double plus one simple root},\\ P''(z)=0 &amp;\Rightarrow\ \text{one triple root}. \end{cases}}" /></p>
+<p>A double root plus a simple root gives <strong>two distinct equilibrium positions</strong>. A triple root gives only <strong>one</strong>. Algebraic multiplicity is not a count of different equilibria, nor is it by itself a stability classification.</p>
+<h6>Triple-root location</h6>
+<p>Since <code>P''(X)=6AX+2B</code>, any triple root must be</p>
+<p><img src="equations/math-f1622ec3bc55.svg" alt="z=-\frac B{3A}=\frac{k-1/\alpha}{3}." /></p>
+<p>It must also satisfy <code>P(z)=P'(z)=0</code>. In the report's notation, given <code>\Delta_P=0</code>, the additional equivalent condition for a triple root is</p>
+<p><img src="equations/math-6804c44e96d3.svg" alt="\boxed{\vartheta_2^2=\vartheta_1\vartheta_3.}" /></p>
+<h6>Cardano and trigonometric root formulas</h6>
+<p>Use the depressed cubic <code>u^3+pu+q=0</code> and <code>H=(q/2)^2+(p/3)^3</code>.</p>
+<p><strong>One real root (<code>H\gt 0</code>):</strong></p>
+<p>![\boxed{ X=-\frac B{3A} +\sqrt\[3\]{-\frac q2+\sqrt H} +\sqrt\[3\]{-\frac q2-\sqrt H}. }](equations/math-5925a1df606d.svg)</p>
+<p>Take real cube roots.</p>
+<p><strong>Three distinct real roots (<code>H\lt 0</code>):</strong> Then <code>p\lt 0</code>. Define</p>
+<p><img src="equations/math-0e651f9007ee.svg" alt="\theta=\frac13\arccos\left(\frac{3q}{2p}\sqrt{-\frac3p}\right)." /></p>
+<p>The three real solutions are</p>
+<p><img src="equations/math-82036323f63b.svg" alt="\boxed{ X_j=-\frac B{3A} +2\sqrt{-\frac p3} \cos\left(\theta-\frac{2\pi j}{3}\right), \qquad j=0,1,2. }" /></p>
+<p><strong>Double plus simple root (<code>H=0,\ p\ne0</code>):</strong></p>
+<p><img src="equations/math-e7a2544cbd23.svg" alt="\boxed{ X_{\mathrm{double}}=-\frac B{3A}-\frac{3q}{2p}, \qquad X_{\mathrm{simple}}=-\frac B{3A}+\frac{3q}{p}. }" /></p>
+<p><strong>Triple root (<code>H=0,\ p=q=0</code>):</strong></p>
+<p><img src="equations/math-2442f47d5f3d.svg" alt="\boxed{X_{\mathrm{triple}}=-\frac B{3A}.}" /></p>
+<p>These are <strong>algebraic roots</strong>. When <code>m\le r</code> and three real roots are present, only one is positive and feasible. Each feasible root must be checked against <code>s\lt X\lt k</code> and converted to the predator density <code>Y=emX/d-\beta</code>.</p>
+</details></td></tr>
+</tbody>
+</table>
 
 ### 5.5 · Check every root pattern in original parameters
 
-| Literature We Reviewed | Application to Our Model |
-| --- | --- |
-| [Group 2, *Report_Group2_v9*](../references/report-v9/Report_Group2_v9.pdf)<br><br>Sections 4.2.1 and 4.2.4 give reproducible original-parameter families. Check multiplicity, positivity and the recovered predator density together. | Display the exact or numerical one-root, double-plus-simple, three-simple and triple-root cases and generate the figure from the same equations. |
+<table>
+<thead><tr><th width="50%">Literature: actual analysis workflow</th><th width="50%">Our model: matched mathematical calculation</th></tr></thead>
+<tbody>
+<tr><td><strong>1. Method / criterion</strong><p><a href="https://doi.org/10.1016/j.mbs.2011.07.003">Haque (2011) · analytic results checked with numerical examples</a></p><p>对每组示例依次验算 P(X_j)=0、s&lt;X_j&lt;k、Y_j=emX_j/d−β&gt;0，并对照一个单根、二重+单根、三简单根及三重根四类。||For each example verify P(X_j)=0, s&lt;X_j&lt;k and Y_j=emX_j/d−β&gt;0; compare the simple, double-plus-simple, three-simple and triple cases.</p></td><td><strong>1. Calculation / result</strong><p>undefined</p></td></tr>
+<tr><td><strong>2. Method / criterion</strong><p>本页完成的是根数及可行性；Slide 06 才追踪参数改变时的根碰撞，Slide 07 才用 D、T 判断 Sink/Saddle/Source。相关名词辨析保留在本步骤的展开说明中。||This page proves root counts and feasibility; Slide 06 tracks root collisions and Slide 07 uses D and T to classify stability. The terminology distinction remains in this step's expanded derivation.</p></td><td><strong>2. Calculation / result</strong><p>undefined</p><details><summary><strong>Mathematical Details: 5.5 — complete model calculation</strong></summary>
+<p>All examples use <strong>original time, densities, and parameter values</strong>. For one, two, and three distinct equilibria, use the parameter family from Section 4.2.1 of the report:</p>
+<p><img src="equations/math-741af38bdd8f.svg" alt="(r,k,\alpha,\beta,e,d)= \left(\frac{17}{3},\frac{17}{3},1,\frac83,1,1\right)," /></p>
+<p>and vary only the consumption parameter <code>m</code>. Then</p>
+<p><img src="equations/math-ed47708c7b48.svg" alt="f(X)=\frac{17}{3}\left(1-\frac{3X}{17}\right)(1+X)," /></p>
+<p><img src="equations/math-30cefe8f4cc3.svg" alt="\boxed{ P_m(X)=X^3-\frac{14}{3}X^2 +\left(m-\frac{17}{3}\right)X-\frac83. }" /></p>
+<p>The feasibility threshold and predator coordinate are</p>
+<p><img src="equations/math-8a61b4a7c512.svg" alt="s=\frac{8}{3m},\qquad Y=mX-\frac83." /></p>
+<p>Direct substitution into the discriminant gives the factorisation</p>
+<p><img src="equations/math-194319e67f6d.svg" alt="\boxed{\Delta_P(m)=-\frac4{27}(m-12)(3m-37)(9m+17).}" /></p>
+<p>For <code>m\gt 0</code>, <code>9m+17</code> is positive. Repeated-root collisions occur at <code>m=12</code> and <code>m=37/3</code>, with three simple real roots between them.</p>
+<table><tbody><tr><td><code>m</code></td><td>Distinct feasible <code>X</code> roots (numerical or exact)</td><td>Count</td></tr><tr><td><code>11.95</code></td><td><code>X\approx2.712898</code></td><td><strong>1</strong></td></tr><tr><td><code>12</code></td><td><code>X=1</code> (double), <code>X=8/3</code> (simple)</td><td><strong>2</strong></td></tr><tr><td><code>73/6</code></td><td><code>X\approx0.745653,\ 1.443494,\ 2.477520</code></td><td><strong>3</strong></td></tr><tr><td><code>37/3</code></td><td><code>X=2/3</code> (simple), <code>X=2</code> (double)</td><td><strong>2</strong></td></tr><tr><td><code>12.4</code></td><td><code>X\approx0.643362</code></td><td><strong>1</strong></td></tr></tbody></table>
+<p><strong>Verify the lower double-root case.</strong> At <code>m=12</code>,</p>
+<p><img src="equations/math-ae03b39f401d.svg" alt="\begin{aligned} P_{12}(X) &amp;=X^3-\frac{14}{3}X^2+\frac{19}{3}X-\frac83\\ &amp;=\boxed{(X-1)^2\left(X-\frac83\right)}. \end{aligned}" /></p>
+<p>Hence <code>X=1</code> is double and <code>X=8/3</code> is simple. The predator coordinates are</p>
+<p><img src="equations/math-53c8e12d45cf.svg" alt="Y(1)=12-\frac83=\frac{28}{3}&gt;0," /></p>
+<p><img src="equations/math-2d783cc509da.svg" alt="Y(8/3)=12\cdot\frac83-\frac83=\frac{88}{3}&gt;0." /></p>
+<p>Both satisfy <code>s=2/9\lt X\lt 17/3</code>. Thus there are <strong>two distinct feasible coexistence equilibria</strong>.</p>
+<p><strong>Verify the upper double-root case.</strong> At <code>m=37/3</code>,</p>
+<p><img src="equations/math-7732ec9e01d4.svg" alt="\boxed{P_{37/3}(X)=(X-2)^2\left(X-\frac23\right).}" /></p>
+<p>Here <code>X=2</code> is double and <code>X=2/3</code> simple, again giving two distinct feasible equilibria.</p>
+<p><strong>An exact triple-root example.</strong> Set <code>d=1</code> in the family from Section 4.2.4 of the report:</p>
+<p><img src="equations/math-f9fa8ea8e905.svg" alt="(r,k,\alpha,m,\beta,e,d)= \left(1,1,4,\frac74,\frac1{16},1,1\right)." /></p>
+<p>It yields</p>
+<p><img src="equations/math-9a31b83ada7a.svg" alt="\boxed{ P(X)=4X^3-3X^2+\frac34X-\frac1{16} =4\left(X-\frac14\right)^3. }" /></p>
+<p>The only distinct root is <code>X=1/4</code>, with multiplicity 3. Its feasibility is explicit:</p>
+<p><img src="equations/math-d74513084e94.svg" alt="s=\frac1{28}&lt;\frac14&lt;1=k, \qquad Y=\frac74\cdot\frac14-\frac1{16}=\frac38&gt;0." /></p>
+<p>So the system has exactly <strong>one distinct feasible coexistence equilibrium</strong> <code>E=(1/4,3/8)</code>, not three.</p>
+<p>These are equilibrium equations in the actual model. Root counts and algebraic multiplicity do not by themselves determine the dynamical stability, which is addressed on Slides 07–08.</p>
+<h6>5.6 Terminology and the link to dynamical stability</h6>
+<table><tbody><tr><td>Concept</td><td>Question</td><td>Relevance</td></tr><tr><td>Algebraic root</td><td>What are the solutions of <code>P(X)=0</code> over the complex numbers?</td><td>Solve the cubic</td></tr><tr><td>Real root</td><td>Which solutions are real?</td><td>Primary purpose of <code>\Delta_P</code></td></tr><tr><td>Positive / feasible root</td><td>Does <code>s\lt X\lt k</code> and therefore <code>Y\gt 0</code> hold?</td><td>Count biologically feasible coexistence equilibria</td></tr><tr><td>Multiplicity</td><td>Is a root repeated?</td><td>Double plus simple gives two positions; triple gives one</td></tr><tr><td>Stability</td><td>Do nearby trajectories approach the equilibrium?</td><td>Requires Jacobian analysis, not merely a root count</td></tr></tbody></table>
+<p><strong>Why does <code>\Delta_P\gt 0</code> alone not imply three coexistence equilibria?</strong> It gives three distinct real roots. For <code>m\le r</code>, Descartes' rule allows only one positive root. The condition <code>m\gt r</code> is needed to exclude negative real roots.</p>
+<p><strong>Why test <code>P''(z)</code> at <code>\Delta_P=0</code>?</strong> The discriminant detects a repeated root, but does not distinguish a double tangency from a triple stationary crossing.</p>
+<p><strong>Why are there at most three coexistence equilibria?</strong> A cubic has at most three distinct real roots, and each feasible <code>X</code> determines one and only one <code>Y=emX/d-\beta</code>.</p>
+<p><strong>Are all three equilibria stable?</strong> No: the middle equilibrium is necessarily a saddle. Root count is an existence statement, not a stability result. In the three-simple-root case, the group report later proves that the middle equilibrium is a saddle.</p>
+<p><strong>Connection to the next slides.</strong> Slide 06 studies root collisions (fold or saddle-node bifurcations) as <code>m</code> varies; <code>P(z)=P'(z)=0</code> is their algebraic condition. Slide 07 uses <code>P'(X)</code> in the Jacobian determinant and stability analysis.</p>
+<hr/>
+<p><strong>Source correspondence:</strong> Group report <a href="../references/report-v9/Report_Group2_v9.pdf">*Report_Group2_v9*</a>, Section 3.1, Eqs. (3.1)–(3.4) and Table 2; example parameters from Section 4.2.1 (two folds) and Section 4.2.4 (triple root). The expanded symbolic calculations, discriminant derivation, explicit Cardano formulas and illustrative figure supplement the report and Slide 05. The ODE has not been nondimensionalised.</p>
+<p><a href="figures/cubic-root-cases.py">Reproduce Figure 5.1</a> with Python, NumPy and Matplotlib. The script writes the SVG beside itself; it uses the exact parameter sets in Section 5.5.</p>
+</details></td></tr>
+</tbody>
+</table>
 
-<details>
-<summary><strong>Mathematical Details: 5.5 Worked examples in original model parameters: one, two, three and triple</strong></summary>
-
-All examples use **original time, densities, and parameter values**. For one, two, and three distinct equilibria, use the parameter family from Section 4.2.1 of the report:
-
-![(r,k,\alpha,\beta,e,d)= \left(\frac{17}{3},\frac{17}{3},1,\frac83,1,1\right),](equations/math-741af38bdd8f.svg)
-
-and vary only the consumption parameter $`m`$. Then
-
-![f(X)=\frac{17}{3}\left(1-\frac{3X}{17}\right)(1+X),](equations/math-ed47708c7b48.svg)
-
-![\boxed{ P_m(X)=X^3-\frac{14}{3}X^2 +\left(m-\frac{17}{3}\right)X-\frac83. }](equations/math-30cefe8f4cc3.svg)
-
-The feasibility threshold and predator coordinate are
-
-![s=\frac{8}{3m},\qquad Y=mX-\frac83.](equations/math-8a61b4a7c512.svg)
-
-Direct substitution into the discriminant gives the factorisation
-
-![\boxed{\Delta_P(m)=-\frac4{27}(m-12)(3m-37)(9m+17).}](equations/math-194319e67f6d.svg)
-
-For $`m\gt 0`$, $`9m+17`$ is positive. Repeated-root collisions occur at $`m=12`$ and $`m=37/3`$, with three simple real roots between them.
-
-| $`m`$ | Distinct feasible $`X`$ roots (numerical or exact) | Count |
-|:---:|:---|:---:|
-| $`11.95`$ | $`X\approx2.712898`$ | **1** |
-| $`12`$ | $`X=1`$ (double), $`X=8/3`$ (simple) | **2** |
-| $`73/6`$ | $`X\approx0.745653,\ 1.443494,\ 2.477520`$ | **3** |
-| $`37/3`$ | $`X=2/3`$ (simple), $`X=2`$ (double) | **2** |
-| $`12.4`$ | $`X\approx0.643362`$ | **1** |
-
-**Verify the lower double-root case.** At $`m=12`$,
-
-![\begin{aligned} P_{12}(X) &=X^3-\frac{14}{3}X^2+\frac{19}{3}X-\frac83\\ &=\boxed{(X-1)^2\left(X-\frac83\right)}. \end{aligned}](equations/math-ae03b39f401d.svg)
-
-Hence $`X=1`$ is double and $`X=8/3`$ is simple. The predator coordinates are
-
-![Y(1)=12-\frac83=\frac{28}{3}>0,](equations/math-53c8e12d45cf.svg)
-
-![Y(8/3)=12\cdot\frac83-\frac83=\frac{88}{3}>0.](equations/math-2d783cc509da.svg)
-
-Both satisfy $`s=2/9\lt X\lt 17/3`$. Thus there are **two distinct feasible coexistence equilibria**.
-
-**Verify the upper double-root case.** At $`m=37/3`$,
-
-![\boxed{P_{37/3}(X)=(X-2)^2\left(X-\frac23\right).}](equations/math-7732ec9e01d4.svg)
-
-Here $`X=2`$ is double and $`X=2/3`$ simple, again giving two distinct feasible equilibria.
-
-**An exact triple-root example.** Set $`d=1`$ in the family from Section 4.2.4 of the report:
-
-![(r,k,\alpha,m,\beta,e,d)= \left(1,1,4,\frac74,\frac1{16},1,1\right).](equations/math-f9fa8ea8e905.svg)
-
-It yields
-
-![\boxed{ P(X)=4X^3-3X^2+\frac34X-\frac1{16} =4\left(X-\frac14\right)^3. }](equations/math-9a31b83ada7a.svg)
-
-The only distinct root is $`X=1/4`$, with multiplicity 3. Its feasibility is explicit:
-
-![s=\frac1{28}<\frac14<1=k, \qquad Y=\frac74\cdot\frac14-\frac1{16}=\frac38>0.](equations/math-d74513084e94.svg)
-
-So the system has exactly **one distinct feasible coexistence equilibrium** $`E=(1/4,3/8)`$, not three.
-
-These are equilibrium equations in the actual model. Root counts and algebraic multiplicity do not by themselves determine the dynamical stability, which is addressed on Slides 07–08.
-
-</details>
-
-### 5.6 · Connect root counts to dynamics
-
-| Literature We Reviewed | Application to Our Model |
-| --- | --- |
-| [G. Teschl (2012), *Ordinary Differential Equations and Dynamical Systems*](https://www.mat.univie.ac.at/~gerald/ftp/book-ode/ode.pdf)<br><br>Section 6.5 distinguishes equilibrium existence from stability of nearby trajectories. Finding a stationary position does not classify its neighbourhood. | Separate existence, feasibility, multiplicity and stability. P6 follows collisions and P7 computes the Jacobian; three real roots do not imply three attractors. |
-
-<details>
-<summary><strong>Mathematical Details: 5.6 Q&A distinctions: roots, multiplicity, feasibility, and stability</strong></summary>
-
-| Concept | Question | Relevance |
-|:---|:---|:---|
-| Algebraic root | What are the solutions of $`P(X)=0`$ over the complex numbers? | Solve the cubic |
-| Real root | Which solutions are real? | Primary purpose of $`\Delta_P`$ |
-| Positive / feasible root | Does $`s\lt X\lt k`$ and therefore $`Y\gt 0`$ hold? | Count biologically feasible coexistence equilibria |
-| Multiplicity | Is a root repeated? | Double plus simple gives two positions; triple gives one |
-| Stability | Do nearby trajectories approach the equilibrium? | Requires Jacobian analysis, not merely a root count |
-
-**Why does $`\Delta_P\gt 0`$ alone not imply three coexistence equilibria?** It gives three distinct real roots. For $`m\le r`$, Descartes' rule allows only one positive root. The condition $`m\gt r`$ is needed to exclude negative real roots.
-
-**Why test $`P''(z)`$ at $`\Delta_P=0`$?** The discriminant detects a repeated root, but does not distinguish a double tangency from a triple stationary crossing.
-
-**Why are there at most three coexistence equilibria?** A cubic has at most three distinct real roots, and each feasible $`X`$ determines one and only one $`Y=emX/d-\beta`$.
-
-**Are all three equilibria stable?** No: the middle equilibrium is necessarily a saddle. Root count is an existence statement, not a stability result. In the three-simple-root case, the group report later proves that the middle equilibrium is a saddle.
-
-**Connection to the next slides.** Slide 06 studies root collisions (fold or saddle-node bifurcations) as $`m`$ varies; $`P(z)=P'(z)=0`$ is their algebraic condition. Slide 07 uses $`P'(X)`$ in the Jacobian determinant and stability analysis.
-
-</details>
-
----
-
-**Source correspondence:** Group report [*Report_Group2_v9*](../references/report-v9/Report_Group2_v9.pdf), Section 3.1, Eqs. (3.1)–(3.4) and Table 2; example parameters from Section 4.2.1 (two folds) and Section 4.2.4 (triple root). The expanded symbolic calculations, discriminant derivation, explicit Cardano formulas and illustrative figure supplement the report and Slide 05. The ODE has not been nondimensionalised.
-
-
-[Reproduce Figure 5.1](figures/cubic-root-cases.py) with Python, NumPy and Matplotlib. The script writes the SVG beside itself; it uses the exact parameter sets in Section 5.5.
 
 ---
 
