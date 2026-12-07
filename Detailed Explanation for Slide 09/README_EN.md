@@ -38,201 +38,117 @@ The trace crossing changes the equilibrium from attracting to repelling. The neg
 
 ## 03 — Literature & Mathematical Analysis
 
+**Read horizontally across every matched step.** The left cell shows the documented theoretical operation; the right cell applies it to the original dimensional equations. The complete derivation remains expandable within its corresponding model cell.
+
 ### 9.1 Track the equilibrium before testing its linear eigenvalues
 
-| Literature We Reviewed | Application to Our Model |
-| --- | --- |
-| **Y. A. Kuznetsov (1998), [Elements of Applied Bifurcation Theory, 2nd ed.](https://doi.org/10.1007/b98848)**, Chapter 3 on one-parameter equilibrium bifurcations and Chapter 5 on computation. The analysis follows a smooth equilibrium branch; a Hopf candidate requires a nonzero purely imaginary eigenvalue pair. | Solve $`P(X;m)=0`$ and recover $`Y=mX/2-6/25`$. The feasible root is simple and unique near the crossing, so the same branch can be followed smoothly. Its Jacobian gives $`T=0,D=7/5`$. |
-
-<details>
-<summary><strong>Mathematical Details: the critical equilibrium and purely imaginary eigenvalues</strong></summary>
-
-Write the original right-hand sides as F and G. We retain the original variables and time:
-
-![Mathematical formula](equations/math-9cdad4ba1a19.svg)
-
-At coexistence, the predator equation gives
-
-![Mathematical formula](equations/math-4c41afeaa784.svg)
-
-Substitution into the prey equation gives the cubic from P5:
-
-![Mathematical formula](equations/math-2fedaff92476.svg)
-
-Feasibility requires $`s<X<1`$, with $`s=12/(25m)`$. The endpoint signs are $`P(s)=-sf(s)<0<P(1)=m(1-s)`$. Moreover,
-
-![Mathematical formula](equations/math-69050e6b4c49.svg)
-
-Thus P is strictly increasing near m = 4.8 and has exactly one feasible simple root. This establishes a smooth equilibrium branch before differentiating its trace.
-
-Substituting $`m=24/5,X=1/5`$ gives P = 0 and $`Y=6/25>0`$. The critical Jacobian is
-
-![Mathematical formula](equations/math-a9b9839a2a56.svg)
-
-Consequently,
-
-![Mathematical formula](equations/math-ba0d4228d61e.svg)
-
-This identifies a Hopf candidate. Transversality and the nonlinear coefficient still need separate verification.
-
-</details>
+<table><thead><tr><th width="50%">Literature — actual mathematical steps</th><th width="50%">Our model — matching computation</th></tr></thead><tbody>
+<tr><td><strong>1. Theoretical procedure</strong><p><a href="https://doi.org/10.1007/b98848">Kuznetsov (1998), Elements of Applied Bifurcation Theory</a></p><p>Hopf analysis continues the same simple coexistence equilibrium branch and tracks eigenvalues at that moving equilibrium.</p></td><td><strong>1. Our calculation</strong><p>Fix (r,k,α,β,e,d)=(1,1,10,6/25,1,2) and vary m; P(X;m)=0, Y=mX/2−6/25 give (X,Y)=(1/5,6/25) at m_H=24/5.</p></td></tr>
+<tr><td><strong>2. Theoretical procedure</strong><p>The initial spectral test requires T=0,D&gt;0 and hence λ=±i√D; this is only the first Hopf test.</p></td><td><strong>2. Our calculation</strong><p>Our Jacobian gives T=0 and D=7/5&gt;0, so the eigenvalues are ±i√(7/5); crossing and cubic tests follow.</p><details><summary><strong>Mathematical Details: full model derivation 9.1</strong></summary>
+<p>Write the original right-hand sides as F and G. We retain the original variables and time:</p>
+<p><img src="equations/math-9cdad4ba1a19.svg" alt="Mathematical formula" /></p>
+<p>At coexistence, the predator equation gives</p>
+<p><img src="equations/math-4c41afeaa784.svg" alt="Mathematical formula" /></p>
+<p>Substitution into the prey equation gives the cubic from P5:</p>
+<p><img src="equations/math-2fedaff92476.svg" alt="Mathematical formula" /></p>
+<p>Feasibility requires <code>s&lt;X&lt;1</code>, with <code>s=12/(25m)</code>. The endpoint signs are <code>P(s)=-sf(s)&lt;0&lt;P(1)=m(1-s)</code>. Moreover,</p>
+<p><img src="equations/math-69050e6b4c49.svg" alt="Mathematical formula" /></p>
+<p>Thus P is strictly increasing near m = 4.8 and has exactly one feasible simple root. This establishes a smooth equilibrium branch before differentiating its trace.</p>
+<p>Substituting <code>m=24/5,X=1/5</code> gives P = 0 and <code>Y=6/25&gt;0</code>. The critical Jacobian is</p>
+<p><img src="equations/math-a9b9839a2a56.svg" alt="Mathematical formula" /></p>
+<p>Consequently,</p>
+<p><img src="equations/math-ba0d4228d61e.svg" alt="Mathematical formula" /></p>
+<p>This identifies a Hopf candidate. Transversality and the nonlinear coefficient still need separate verification.</p>
+</details></td></tr>
+</tbody></table>
 
 ### 9.2 Does the trace actually cross zero?
 
-| Literature We Reviewed | Application to Our Model |
-| --- | --- |
-| The Hopf transversality condition in [Kuznetsov (1998)](https://doi.org/10.1007/b98848) requires a nonzero crossing speed of the eigenvalue real parts along the moving equilibrium branch. | Implicit differentiation gives $`X'(m_H)=-1/7`$. The chain rule then gives $`\widehat T'(m_H)=61/168`$. The eigenvalue real-part crossing speed is half this value. |
-
-<details>
-<summary><strong>Mathematical Details: the total derivative and the value 61/168</strong></summary>
-
-Write the equilibrium trace as a function of two arguments:
-
-![Mathematical formula](equations/math-10372cf8a3da.svg)
-
-The quantity of interest is $`\widehat T(m)=T_{\rm br}(X(m),m)`$. Both m and the equilibrium coordinate X vary, so
-
-![Mathematical formula](equations/math-0df14584abcd.svg)
-
-Differentiate $`P(X(m);m)=0`$:
-
-![Mathematical formula](equations/math-4dc6a17e5782.svg)
-
-At criticality, the two partial derivatives are
-
-![Mathematical formula](equations/math-a8b80ef09cf6.svg)
-
-Hence
-
-![Mathematical formula](equations/math-6c2e281ff085.svg)
-
-Near the crossing the eigenvalues remain a complex-conjugate pair, with common real part $`\widehat T/2`$. The equilibrium therefore changes from sink to source as m increases through 4.8. Holding $`X=1/5`$ fixed would give the negative partial derivative $`-5/24`$ and the wrong crossing direction.
-
-**Why is this the only feasible trace zero on the consumption path?** Eliminate m using the equilibrium equation:
-
-![Mathematical formula](equations/math-2008ac58d02e.svg)
-
-Exact factorisation gives
-
-![Mathematical formula](equations/math-807e376d54ea.svg)
-
-A feasible trace zero must satisfy $`0<X<x_p=9/20`$, since $`Xf'(X)=2f(X)/m>0`$. The cubic factor has discriminant $`-214501937500<0`$ and therefore one real root. Its endpoint signs place that root between 1 and 2. It has no zero in the required interval, leaving $`X=1/5`$ as the only candidate.
-
-</details>
+<table><thead><tr><th width="50%">Literature — actual mathematical steps</th><th width="50%">Our model — matching computation</th></tr></thead><tbody>
+<tr><td><strong>1. Theoretical procedure</strong><p><a href="https://doi.org/10.1007/b98848">Kuznetsov (1998), Elements of Applied Bifurcation Theory</a></p><p>Transversality uses the total derivative dT(X(m),m)/dm along the moving equilibrium branch, not only the partial derivative at fixed state coordinates.</p></td><td><strong>1. Our calculation</strong><p>Implicit differentiation of P(X(m);m)=0 yields X′(m_H)=−1/7; the chain rule gives T̂′(m_H)=61/168&gt;0.</p></td></tr>
+<tr><td><strong>2. Theoretical procedure</strong><p>For a two-dimensional complex pair, Re λ=T/2; the crossing speed is T̂′/2, whose positive sign means increasing m destabilizes the equilibrium.</p></td><td><strong>2. Our calculation</strong><p>Our d(Re λ)/dm=61/336&gt;0 matches the green equilibrium branch changing from solid to dashed at m=4.8.</p><details><summary><strong>Mathematical Details: full model derivation 9.2</strong></summary>
+<p>Write the equilibrium trace as a function of two arguments:</p>
+<p><img src="equations/math-10372cf8a3da.svg" alt="Mathematical formula" /></p>
+<p>The quantity of interest is <code>\widehat T(m)=T_{\rm br}(X(m),m)</code>. Both m and the equilibrium coordinate X vary, so</p>
+<p><img src="equations/math-0df14584abcd.svg" alt="Mathematical formula" /></p>
+<p>Differentiate <code>P(X(m);m)=0</code>:</p>
+<p><img src="equations/math-4dc6a17e5782.svg" alt="Mathematical formula" /></p>
+<p>At criticality, the two partial derivatives are</p>
+<p><img src="equations/math-a8b80ef09cf6.svg" alt="Mathematical formula" /></p>
+<p>Hence</p>
+<p><img src="equations/math-6c2e281ff085.svg" alt="Mathematical formula" /></p>
+<p>Near the crossing the eigenvalues remain a complex-conjugate pair, with common real part <code>\widehat T/2</code>. The equilibrium therefore changes from sink to source as m increases through 4.8. Holding <code>X=1/5</code> fixed would give the negative partial derivative <code>-5/24</code> and the wrong crossing direction.</p>
+<p><strong>Why is this the only feasible trace zero on the consumption path?</strong> Eliminate m using the equilibrium equation:</p>
+<p><img src="equations/math-2008ac58d02e.svg" alt="Mathematical formula" /></p>
+<p>Exact factorisation gives</p>
+<p><img src="equations/math-807e376d54ea.svg" alt="Mathematical formula" /></p>
+<p>A feasible trace zero must satisfy <code>0&lt;X&lt;x_p=9/20</code>, since <code>Xf'(X)=2f(X)/m&gt;0</code>. The cubic factor has discriminant <code>-214501937500&lt;0</code> and therefore one real root. Its endpoint signs place that root between 1 and 2. It has no zero in the required interval, leaving <code>X=1/5</code> as the only candidate.</p>
+</details></td></tr>
+</tbody></table>
 
 ### 9.3 How do nonlinear terms determine the orbit's stability?
 
-| Literature We Reviewed | Application to Our Model |
-| --- | --- |
-| The Hopf normal form and first Lyapunov coefficient calculation in [Kuznetsov (1998)](https://doi.org/10.1007/b98848) combine second- and third-order derivatives into a cubic amplitude coefficient. Eigenvector and time conventions must be specified. | Differentiate the original F and G, use $`q_1=1`$ and $`\bar p^{\,T}q=1`$, and retain original time. This yields $`c_H=-1525/168`$. The derivatives, intermediate vectors and substitution are below; the [exact check](verify_hopf.py) recomputes them from the ODE. |
-
-<details>
-<summary><strong>Mathematical Details: the complete derivative-tensor calculation of c_H</strong></summary>
-
-Translate locally by $`\xi=(x-1/5,y-6/25)^{\mathsf T}`$ and write $`\mathcal F=(F,G)^{\mathsf T}`$. Its Taylor expansion is
-
-![Mathematical formula](equations/math-af41eba69a99.svg)
-
-The tensors $`\mathcal B`$ and $`\mathcal C`$ contain second and third derivatives; their definitions do not include the factors $`1/2`$ and $`1/6`$. For example,
-
-![Mathematical formula](equations/math-d222e6fe03b9.svg)
-
-The second derivatives at this point are
-
-![Mathematical formula](equations/math-9da084f95230.svg)
-
-The nonzero third derivatives, with their symmetric permutations, are
-
-![Mathematical formula](equations/math-945a8c81ef3a.svg)
-
-For $`\omega=\sqrt{7/5}`$, choose
-
-![Mathematical formula](equations/math-e73618d6fc1e.svg)
-
-They satisfy $`Aq=i\omega q`$, $`A^{\mathsf T}p=-i\omega p`$ and $`\bar p^{\,T}q=1`$, fixing the amplitude convention.
-
-First compute the two vectors used to eliminate quadratic terms:
-
-![Mathematical formula](equations/math-3bcb1c102e27.svg)
-
-Then project the cubic term and quadratic corrections onto the critical mode:
-
-![Mathematical formula](equations/math-729bd7bc99fc.svg)
-
-The amplitude cubic coefficient in original time is therefore
-
-![Mathematical formula](equations/math-a2d002adf627.svg)
-
-Other conventions may use $`\ell_1=c_H/\omega`$, or $`c_R=c_H/4`$ for a real amplitude $`R=2\rho`$. Their numerical values must not be mixed. Here time remains unchanged and $`\rho=|w|`$, with local expansion $`\xi=wq+\bar w\bar q+O(|w|^2)`$.
-
-Run `python3 verify_hopf.py` to check the equilibrium, normalized eigenvectors, tensors, intermediate vectors and rational results. The script verifies the algebra; existence of a local periodic orbit follows from the Hopf theorem once its hypotheses have been checked.
-
-</details>
+<table><thead><tr><th width="50%">Literature — actual mathematical steps</th><th width="50%">Our model — matching computation</th></tr></thead><tbody>
+<tr><td><strong>1. Theoretical procedure</strong><p><a href="https://doi.org/10.1007/b98848">Kuznetsov (1998), Elements of Applied Bifurcation Theory</a></p><p>Kuznetsov §5.4 computes the cubic Hopf coefficient from A,B,C,q,p,h₁₁,h₂₀ and G₂₁ under a specified normalization.</p></td><td><strong>1. Our calculation</strong><p>We differentiate F,G to second and third order, use q₁=1 and ⟨p,q⟩=1, and obtain c_H=Re(G₂₁)/2=−1525/168.</p></td></tr>
+<tr><td><strong>2. Theoretical procedure</strong><p>c_H&lt;0 alone describes inward nonlinear amplitude drift at criticality; it must be combined with the crossing direction to classify supercritical Hopf.</p></td><td><strong>2. Our calculation</strong><p>Together with T̂′&gt;0, this implies a stable small limit cycle for m&gt;m_H; the full derivatives and verification remain in the right-hand expansion.</p><details><summary><strong>Mathematical Details: full model derivation 9.3</strong></summary>
+<p>Translate locally by <code>\xi=(x-1/5,y-6/25)^{\mathsf T}</code> and write <code>\mathcal F=(F,G)^{\mathsf T}</code>. Its Taylor expansion is</p>
+<p><img src="equations/math-af41eba69a99.svg" alt="Mathematical formula" /></p>
+<p>The tensors <code>\mathcal B</code> and <code>\mathcal C</code> contain second and third derivatives; their definitions do not include the factors <code>1/2</code> and <code>1/6</code>. For example,</p>
+<p><img src="equations/math-d222e6fe03b9.svg" alt="Mathematical formula" /></p>
+<p>The second derivatives at this point are</p>
+<p><img src="equations/math-9da084f95230.svg" alt="Mathematical formula" /></p>
+<p>The nonzero third derivatives, with their symmetric permutations, are</p>
+<p><img src="equations/math-945a8c81ef3a.svg" alt="Mathematical formula" /></p>
+<p>For <code>\omega=\sqrt{7/5}</code>, choose</p>
+<p><img src="equations/math-e73618d6fc1e.svg" alt="Mathematical formula" /></p>
+<p>They satisfy <code>Aq=i\omega q</code>, <code>A^{\mathsf T}p=-i\omega p</code> and <code>\bar p^{\,T}q=1</code>, fixing the amplitude convention.</p>
+<p>First compute the two vectors used to eliminate quadratic terms:</p>
+<p><img src="equations/math-3bcb1c102e27.svg" alt="Mathematical formula" /></p>
+<p>Then project the cubic term and quadratic corrections onto the critical mode:</p>
+<p><img src="equations/math-729bd7bc99fc.svg" alt="Mathematical formula" /></p>
+<p>The amplitude cubic coefficient in original time is therefore</p>
+<p><img src="equations/math-a2d002adf627.svg" alt="Mathematical formula" /></p>
+<p>Other conventions may use <code>\ell_1=c_H/\omega</code>, or <code>c_R=c_H/4</code> for a real amplitude <code>R=2\rho</code>. Their numerical values must not be mixed. Here time remains unchanged and <code>\rho=|w|</code>, with local expansion <code>\xi=wq+\bar w\bar q+O(|w|^2)</code>.</p>
+<p>Run <code>python3 verify_hopf.py</code> to check the equilibrium, normalized eigenvectors, tensors, intermediate vectors and rational results. The script verifies the algebra; existence of a local periodic orbit follows from the Hopf theorem once its hypotheses have been checked.</p>
+</details></td></tr>
+</tbody></table>
 
 ### 9.4 Combine the tests to determine the cycle side and stability
 
-| Literature We Reviewed | Application to Our Model |
-| --- | --- |
-| The nondegenerate Hopf theorem in [Kuznetsov (1998)](https://doi.org/10.1007/b98848) converts nonzero crossing speed and cubic coefficient into the existence and stability of small periodic orbits. | Our crossing speed is positive and cubic coefficient negative. A small attracting orbit lies on the $`m>m_H`$ side. At the critical parameter, the nonlinear term itself still attracts. |
-
-<details>
-<summary><strong>Mathematical Details: amplitude, supercritical direction, period and plotted extrema</strong></summary>
-
-Set $`\Delta m=m-m_H`$. In original time the amplitude equation is
-
-![Mathematical formula](equations/math-aeda97e73f2c.svg)
-
-Zero amplitude represents the equilibrium; positive constant amplitude represents a periodic orbit. Setting the bracket to zero gives
-
-![Mathematical formula](equations/math-cbe8cb49eb65.svg)
-
-Thus this small positive-amplitude branch exists for $`\Delta m>0`$ sufficiently close to zero. Its radial derivative has leading term
-
-![Mathematical formula](equations/math-2bdadfcb900d.svg)
-
-An amplitude that is too large decreases, and one that is too small increases: this is attraction to the periodic orbit. Its period tends to
-
-![Mathematical formula](equations/math-76012a22de77.svg)
-
-At $`\Delta m=0`$ the first effective radial term is $`c_H\rho^3<0`$. The equilibrium is therefore a locally asymptotically stable weak focus. Zero linear real parts do not make it a centre.
-
-Since $`q_1=1`$, the leading prey oscillation is $`x-X(m)=2\rho\cos\phi+O(\rho^2)`$. This explains why one orbit gives a pair of prey extrema in the bifurcation diagram. The figure computes extrema directly from the original ODE; it does not extend this local approximation to the distant orange points.
-
-**Scope.** The Hopf theorem establishes one local small-cycle branch. Separately, the report uses uniqueness, permanence and the Poincaré–Bendixson argument to prove that every nonstationary positive trajectory has a periodic limit for every $`m>24/5`$ on this consumption path. These statements still do not determine the total number of cycles, or identify every computed orbit with one globally continued branch.
-
-</details>
+<table><thead><tr><th width="50%">Literature — actual mathematical steps</th><th width="50%">Our model — matching computation</th></tr></thead><tbody>
+<tr><td><strong>1. Theoretical procedure</strong><p><a href="https://doi.org/10.1007/b98848">Kuznetsov (1998), Elements of Applied Bifurcation Theory</a></p><p>Hopf amplitude normal form ρ̇=μρ+c_Hρ³+… gives ρ²≈−μ/c_H; differentiate the amplitude equation to check stability.</p></td><td><strong>1. Our calculation</strong><p>For m&gt;m_H, μ&gt;0 and c_H&lt;0; the former sink becomes a source while a stable small cycle appears.</p></td></tr>
+<tr><td><strong>2. Theoretical procedure</strong><p>A numerical bifurcation plot must distinguish an equilibrium branch from the upper and lower extrema of a periodic orbit; they are different mathematical objects.</p></td><td><strong>2. Our calculation</strong><p>Orange circles mark the prey extrema of the same periodic orbit at a fixed m, not two new equilibria; the original trajectories and reproduction code remain available.</p><details><summary><strong>Mathematical Details: full model derivation 9.4</strong></summary>
+<p>Set <code>\Delta m=m-m_H</code>. In original time the amplitude equation is</p>
+<p><img src="equations/math-aeda97e73f2c.svg" alt="Mathematical formula" /></p>
+<p>Zero amplitude represents the equilibrium; positive constant amplitude represents a periodic orbit. Setting the bracket to zero gives</p>
+<p><img src="equations/math-cbe8cb49eb65.svg" alt="Mathematical formula" /></p>
+<p>Thus this small positive-amplitude branch exists for <code>\Delta m&gt;0</code> sufficiently close to zero. Its radial derivative has leading term</p>
+<p><img src="equations/math-2bdadfcb900d.svg" alt="Mathematical formula" /></p>
+<p>An amplitude that is too large decreases, and one that is too small increases: this is attraction to the periodic orbit. Its period tends to</p>
+<p><img src="equations/math-76012a22de77.svg" alt="Mathematical formula" /></p>
+<p>At <code>\Delta m=0</code> the first effective radial term is <code>c_H\rho^3&lt;0</code>. The equilibrium is therefore a locally asymptotically stable weak focus. Zero linear real parts do not make it a centre.</p>
+<p>Since <code>q_1=1</code>, the leading prey oscillation is <code>x-X(m)=2\rho\cos\phi+O(\rho^2)</code>. This explains why one orbit gives a pair of prey extrema in the bifurcation diagram. The figure computes extrema directly from the original ODE; it does not extend this local approximation to the distant orange points.</p>
+<p><strong>Scope.</strong> The Hopf theorem establishes one local small-cycle branch. Separately, the report uses uniqueness, permanence and the Poincaré–Bendixson argument to prove that every nonstationary positive trajectory has a periodic limit for every <code>m&gt;24/5</code> on this consumption path. These statements still do not determine the total number of cycles, or identify every computed orbit with one globally continued branch.</p>
+</details></td></tr>
+</tbody></table>
 
 ### 9.5 The two capacity thresholds on the slide use another parameter path
 
-| Literature We Reviewed | Application to Our Model |
-| --- | --- |
-| The same [Hopf framework](https://doi.org/10.1007/b98848) applies to different original parameter directions, but each moving equilibrium branch requires a separate calculation. | Report Theorem 3.5(ii) fixes $`(r,\alpha,m,\beta,e,d)=(8/3,2,6,1,1,1)`$ and varies k. Stability is lost at $`k_1=2`$ and recovered at $`k_2\approx2.51408`$. |
+<table><thead><tr><th width="50%">Literature — actual mathematical steps</th><th width="50%">Our model — matching computation</th></tr></thead><tbody>
+<tr><td><strong>1. Theoretical procedure</strong><p><a href="https://doi.org/10.1007/b98848">Kuznetsov (1998), Elements of Applied Bifurcation Theory</a></p><p>A one-parameter continuation fixes a parameter family; Hopf crossings from different families cannot be interpreted as one branch.</p></td><td><strong>1. Our calculation</strong><p>The main figure scans m; another family fixes (r,α,m,β,e,d)=(8/3,2,6,1,1,1) and scans k.</p></td></tr>
+<tr><td><strong>2. Theoretical procedure</strong><p>Each Hopf candidate requires fresh T,D and crossing calculations for that family; the earlier c_H value must not be reused.</p></td><td><strong>2. Our calculation</strong><p>In the separate family, two Hopf crossings occur at k=2 and k≈2.51408, with parameter and spectral calculations expanded in the right cell.</p><details><summary><strong>Mathematical Details: full model derivation 9.5</strong></summary>
+<p>For this different parameter family, solve the equilibrium equation for k:</p>
+<p><img src="equations/math-f400ffedb230.svg" alt="Mathematical formula" /></p>
+<p>The trace along that branch is</p>
+<p><img src="equations/math-057c2f2e437c.svg" alt="Mathematical formula" /></p>
+<p>Its positive zeros are <code>X_1=1/2</code> and <code>X_2=(9+\sqrt{241})/32</code>. Substitution yields</p>
+<p><img src="equations/math-ae4a94ec5465.svg" alt="Mathematical formula" /></p>
+<p>The report considers <code>19/10\le k\le13/5</code>. On this interval the discriminant of <code>P_X</code> is <code>128(8k^2-23k+2)/(9k^2)&lt;0</code> and its leading coefficient is positive. The equilibrium is therefore unique and simple, with <code>X'(k)&gt;0</code>. The factored trace makes it a source between the two crossings and a sink on the two outside portions of this interval.</p>
+<p>The original-time test values are</p>
+<p><img src="equations/math-3ad058f19372.svg" alt="Mathematical formula" /></p>
+<p><img src="equations/math-a3c80d229f58.svg" alt="Mathematical formula" /></p>
+<p>Small attracting periodic orbits therefore occur just above <code>k_1</code> and just below <code>k_2</code>. Both critical equilibria are attracting weak foci. These two local tests do not establish that the two cycle families connect globally, or exclude distant cycles after local stability returns.</p>
+<p><strong>Report correspondence and reproduction:</strong> <a href="../references/report-v9/Report_Group2_v9.pdf">report PDF</a>, Theorem 3.3(v) and Theorem 3.5(i)–(ii); <a href="../references/report-v9/Report_Group2_v9.tex">TeX source</a>, labels <code>hopf:total</code>, <code>hopf:tensor</code>, <code>hopf:shared</code>, <code>hopf:kvalues</code>. The exact verification is <a href="verify_hopf.py">verify_hopf.py</a>; numerical plotting settings are in the <a href="figures/hopf-consumption.py">figure script</a>.</p>
+</details></td></tr>
+</tbody></table>
 
-<details>
-<summary><strong>Mathematical Details: the two capacity crossings, signs and scope</strong></summary>
-
-For this different parameter family, solve the equilibrium equation for k:
-
-![Mathematical formula](equations/math-f400ffedb230.svg)
-
-The trace along that branch is
-
-![Mathematical formula](equations/math-057c2f2e437c.svg)
-
-Its positive zeros are $`X_1=1/2`$ and $`X_2=(9+\sqrt{241})/32`$. Substitution yields
-
-![Mathematical formula](equations/math-ae4a94ec5465.svg)
-
-The report considers $`19/10\le k\le13/5`$. On this interval the discriminant of $`P_X`$ is $`128(8k^2-23k+2)/(9k^2)<0`$ and its leading coefficient is positive. The equilibrium is therefore unique and simple, with $`X'(k)>0`$. The factored trace makes it a source between the two crossings and a sink on the two outside portions of this interval.
-
-The original-time test values are
-
-![Mathematical formula](equations/math-3ad058f19372.svg)
-
-![Mathematical formula](equations/math-a3c80d229f58.svg)
-
-Small attracting periodic orbits therefore occur just above $`k_1`$ and just below $`k_2`$. Both critical equilibria are attracting weak foci. These two local tests do not establish that the two cycle families connect globally, or exclude distant cycles after local stability returns.
-
-</details>
-
-**Report correspondence and reproduction:** [report PDF](../references/report-v9/Report_Group2_v9.pdf), Theorem 3.3(v) and Theorem 3.5(i)–(ii); [TeX source](../references/report-v9/Report_Group2_v9.tex), labels `hopf:total`, `hopf:tensor`, `hopf:shared`, `hopf:kvalues`. The exact verification is [verify_hopf.py](verify_hopf.py); numerical plotting settings are in the [figure script](figures/hopf-consumption.py).
