@@ -1,0 +1,290 @@
+{
+  "slide": 5,
+  "format": "LaTeX display mathematics; original model variables and time",
+  "equations": [
+    {
+      "file": "math-a89eb8d411ba.svg",
+      "latex": "\\dot x=xf(x)-\\frac{mxy}{\\beta+y},\\qquad\n\\dot y=y\\left(\\frac{emx}{\\beta+y}-d\\right),\n\\qquad\nf(x)=r(1-x/k)(1+\\alpha x)."
+    },
+    {
+      "file": "math-9648d637afb1.svg",
+      "latex": "\\frac{emX}{\\beta+Y}=d\n\\quad\\Longrightarrow\\quad\n\\boxed{Y=\\frac{em}{d}X-\\beta}."
+    },
+    {
+      "file": "math-d64439ff7dec.svg",
+      "latex": "\\boxed{\nP(X)=m(X-s)-Xf(X)=0,\\qquad\ns=\\frac{d\\beta}{em}.\n}"
+    },
+    {
+      "file": "math-79e00f067308.svg",
+      "latex": "\\boxed{s<X<k.}"
+    },
+    {
+      "file": "math-261e6cc2730b.svg",
+      "latex": "P(s)=-sf(s)<0,\\qquad P(k)=m(k-s)>0."
+    },
+    {
+      "file": "math-a53669545544.svg",
+      "latex": "\\boxed{\nE^{(j)}=(X_j,Y_j),\\qquad\nY_j=\\frac{emX_j}{d}-\\beta>0.\n}"
+    },
+    {
+      "file": "math-ef16cd7381ed.svg",
+      "latex": "\\boxed{\nP(X)=AX^3+BX^2+CX+D=0\n}"
+    },
+    {
+      "file": "math-68720640621d.svg",
+      "latex": "A=\\frac{r\\alpha}{k}>0,\\quad\nB=-r\\left(\\alpha-\\frac1k\\right)<0,\\quad\nC=m-r,\\quad D=-\\frac{d\\beta}{e}<0."
+    },
+    {
+      "file": "math-d1ea9bb09357.svg",
+      "latex": "\\boxed{\n\\Delta_P=B^2C^2-4AC^3-4B^3D-27A^2D^2+18ABCD.\n}"
+    },
+    {
+      "file": "math-fe599f13fdd1.svg",
+      "latex": "\\boxed{P(z)=P'(z)=0}"
+    },
+    {
+      "file": "math-7f0e222e9bf3.svg",
+      "latex": "\\frac{emX}{\\beta+Y}=d\n\\ \\Longleftrightarrow\\quad\nY_G(X)=\\frac{emX}{d}-\\beta."
+    },
+    {
+      "file": "math-b2490f979584.svg",
+      "latex": "f(X)=\\frac{mY}{\\beta+Y}\n\\ \\Longleftrightarrow\\quad\n\\beta f(X)=[m-f(X)]Y."
+    },
+    {
+      "file": "math-8309cd68243b.svg",
+      "latex": "\\boxed{Y_F(X)=\\frac{\\beta f(X)}{m-f(X)}}."
+    },
+    {
+      "file": "math-ed4b9eec69e8.svg",
+      "latex": "\\beta+Y=\\frac{emX}{d},\\qquad\n\\frac{mXY}{\\beta+Y}=\\frac{dY}{e}."
+    },
+    {
+      "file": "math-f13275dd0df1.svg",
+      "latex": "Xf(X)=\\frac{dY}{e}=mX-\\frac{d\\beta}{e},"
+    },
+    {
+      "file": "math-c5f33665a081.svg",
+      "latex": "\\boxed{P(X)=mX-\\frac{d\\beta}{e}-Xf(X)=m(X-s)-Xf(X)=0}."
+    },
+    {
+      "file": "math-2eff56c71b10.svg",
+      "latex": "Y=\\frac{emX}{d}-\\beta>0\n\\ \\Longleftrightarrow\\quad\nX>\\frac{d\\beta}{em}=s."
+    },
+    {
+      "file": "math-0358da69f7da.svg",
+      "latex": "f(X)=m\\left(1-\\frac{s}{X}\\right)>0."
+    },
+    {
+      "file": "math-35ff430722c0.svg",
+      "latex": "P(s)=m(s-s)-sf(s)=-sf(s)<0,"
+    },
+    {
+      "file": "math-6b42e5651cdb.svg",
+      "latex": "P(k)=m(k-s)-kf(k)=m(k-s)>0."
+    },
+    {
+      "file": "math-2bb000e84952.svg",
+      "latex": "f(X)=r\\left(1-\\frac Xk\\right)(1+\\alpha X)\n=r\\left[1+\\left(\\alpha-\\frac1k\\right)X-\\frac{\\alpha}{k}X^2\\right]."
+    },
+    {
+      "file": "math-f5660e4ae156.svg",
+      "latex": "Xf(X)=rX+r\\left(\\alpha-\\frac1k\\right)X^2-\\frac{r\\alpha}{k}X^3."
+    },
+    {
+      "file": "math-2cc5c32422b8.svg",
+      "latex": "\\boxed{\nP(X)=\\frac{r\\alpha}{k}X^3\n-r\\left(\\alpha-\\frac1k\\right)X^2\n+(m-r)X-\\frac{d\\beta}{e}.\n}"
+    },
+    {
+      "file": "math-6184d07db235.svg",
+      "latex": "\\underbrace{+}_{X^3},\\quad\n\\underbrace{-}_{X^2},\\quad\n\\underbrace{\\operatorname{sgn}(m-r)}_X,\\quad\n\\underbrace{-}_{1}."
+    },
+    {
+      "file": "math-2391fd7fdc78.svg",
+      "latex": "P(-u)=-Au^3+Bu^2-Cu+D<0."
+    },
+    {
+      "file": "math-d4e8d3ca606c.svg",
+      "latex": "P(X)=AX^3+BX^2+CX+D,\\qquad A\\ne0,"
+    },
+    {
+      "file": "math-58e8d59e1920.svg",
+      "latex": "X=u-\\frac{B}{3A}."
+    },
+    {
+      "file": "math-60043d8baade.svg",
+      "latex": "u^3+pu+q=0,"
+    },
+    {
+      "file": "math-ed0232267851.svg",
+      "latex": "\\boxed{\np=\\frac{3AC-B^2}{3A^2},\\qquad\nq=\\frac{2B^3-9ABC+27A^2D}{27A^3}.\n}"
+    },
+    {
+      "file": "math-0e03eb345c50.svg",
+      "latex": "H=\\left(\\frac q2\\right)^2+\\left(\\frac p3\\right)^3."
+    },
+    {
+      "file": "math-48ff21eccc52.svg",
+      "latex": "\\boxed{\\Delta_P=A^4(-4p^3-27q^2)=-108A^4H}."
+    },
+    {
+      "file": "math-ca1f98c45379.svg",
+      "latex": "\\Delta_P=A^4(X_1-X_2)^2(X_1-X_3)^2(X_2-X_3)^2."
+    },
+    {
+      "file": "math-54ccdb7ab9a5.svg",
+      "latex": "P'(X)=3AX^2+2BX+C."
+    },
+    {
+      "file": "math-7deef1586852.svg",
+      "latex": "P(X)=\\vartheta_1X^3+3\\vartheta_2X^2+3\\vartheta_3X+\\vartheta_4,"
+    },
+    {
+      "file": "math-716649b919cf.svg",
+      "latex": "\\vartheta_1=\\frac{r\\alpha}{k},\\quad\n\\vartheta_2=-\\frac r3\\left(\\alpha-\\frac1k\\right),\\quad\n\\vartheta_3=\\frac{m-r}{3},\\quad\n\\vartheta_4=-\\frac{d\\beta}{e}."
+    },
+    {
+      "file": "math-becedb8afc02.svg",
+      "latex": "\\boxed{\n\\Delta_P=27\\left(\n3\\vartheta_2^2\\vartheta_3^2\n-4\\vartheta_1\\vartheta_3^3\n-4\\vartheta_2^3\\vartheta_4\n-\\vartheta_1^2\\vartheta_4^2\n+6\\vartheta_1\\vartheta_2\\vartheta_3\\vartheta_4\n\\right).\n}"
+    },
+    {
+      "file": "math-fffc1c187ff8.svg",
+      "latex": "P(X)=A(X-z)^2(X-w),\\qquad z\\ne w."
+    },
+    {
+      "file": "math-1c382849ab33.svg",
+      "latex": "P''(z)=2A(z-w)\\ne0."
+    },
+    {
+      "file": "math-c29c2d446c90.svg",
+      "latex": "P(X)=A(X-z)^3,"
+    },
+    {
+      "file": "math-8b74f0fb4003.svg",
+      "latex": "P(z)=P'(z)=P''(z)=0,\\qquad P'''(z)=6A\\ne0."
+    },
+    {
+      "file": "math-1719235df2cf.svg",
+      "latex": "\\boxed{\n\\begin{cases}\nP''(z)\\ne0 &\\Rightarrow\\ \\text{二重根 }z\\text{ 加另一简单根},\\\\\nP''(z)=0 &\\Rightarrow\\ \\text{一个三重根 }z.\n\\end{cases}}"
+    },
+    {
+      "file": "math-dd663dd43350.svg",
+      "latex": "z=-\\frac B{3A}\n=\\frac{k-1/\\alpha}{3}."
+    },
+    {
+      "file": "math-6804c44e96d3.svg",
+      "latex": "\\boxed{\\vartheta_2^2=\\vartheta_1\\vartheta_3.}"
+    },
+    {
+      "file": "math-5925a1df606d.svg",
+      "latex": "\\boxed{\nX=-\\frac B{3A}\n+\\sqrt[3]{-\\frac q2+\\sqrt H}\n+\\sqrt[3]{-\\frac q2-\\sqrt H}.\n}"
+    },
+    {
+      "file": "math-0e651f9007ee.svg",
+      "latex": "\\theta=\\frac13\\arccos\\left(\\frac{3q}{2p}\\sqrt{-\\frac3p}\\right)."
+    },
+    {
+      "file": "math-82036323f63b.svg",
+      "latex": "\\boxed{\nX_j=-\\frac B{3A}\n+2\\sqrt{-\\frac p3}\n\\cos\\left(\\theta-\\frac{2\\pi j}{3}\\right),\n\\qquad j=0,1,2.\n}"
+    },
+    {
+      "file": "math-e7a2544cbd23.svg",
+      "latex": "\\boxed{\nX_{\\mathrm{double}}=-\\frac B{3A}-\\frac{3q}{2p},\n\\qquad\nX_{\\mathrm{simple}}=-\\frac B{3A}+\\frac{3q}{p}.\n}"
+    },
+    {
+      "file": "math-2442f47d5f3d.svg",
+      "latex": "\\boxed{X_{\\mathrm{triple}}=-\\frac B{3A}.}"
+    },
+    {
+      "file": "math-741af38bdd8f.svg",
+      "latex": "(r,k,\\alpha,\\beta,e,d)=\n\\left(\\frac{17}{3},\\frac{17}{3},1,\\frac83,1,1\\right),"
+    },
+    {
+      "file": "math-ed47708c7b48.svg",
+      "latex": "f(X)=\\frac{17}{3}\\left(1-\\frac{3X}{17}\\right)(1+X),"
+    },
+    {
+      "file": "math-7f209f6e0a55.svg",
+      "latex": "\\boxed{\nP_m(X)=X^3-\\frac{14}{3}X^2\n+\\left(m-\\frac{17}{3}\\right)X-\\frac83\n}"
+    },
+    {
+      "file": "math-8a61b4a7c512.svg",
+      "latex": "s=\\frac{8}{3m},\\qquad Y=mX-\\frac83."
+    },
+    {
+      "file": "math-81afbe54bdf0.svg",
+      "latex": "\\boxed{\n\\Delta_P(m)=-\\frac4{27}(m-12)(3m-37)(9m+17).\n}"
+    },
+    {
+      "file": "math-ae03b39f401d.svg",
+      "latex": "\\begin{aligned}\nP_{12}(X)\n&=X^3-\\frac{14}{3}X^2+\\frac{19}{3}X-\\frac83\\\\\n&=\\boxed{(X-1)^2\\left(X-\\frac83\\right)}.\n\\end{aligned}"
+    },
+    {
+      "file": "math-53c8e12d45cf.svg",
+      "latex": "Y(1)=12-\\frac83=\\frac{28}{3}>0,"
+    },
+    {
+      "file": "math-2d783cc509da.svg",
+      "latex": "Y(8/3)=12\\cdot\\frac83-\\frac83=\\frac{88}{3}>0."
+    },
+    {
+      "file": "math-c5d02cb0c9f6.svg",
+      "latex": "\\boxed{\nP_{37/3}(X)=(X-2)^2\\left(X-\\frac23\\right).\n}"
+    },
+    {
+      "file": "math-be422c7b9247.svg",
+      "latex": "(r,k,\\alpha,m,\\beta,e,d)\n=\\left(1,1,4,\\frac74,\\frac1{16},1,1\\right)."
+    },
+    {
+      "file": "math-9a31b83ada7a.svg",
+      "latex": "\\boxed{\nP(X)=4X^3-3X^2+\\frac34X-\\frac1{16}\n=4\\left(X-\\frac14\\right)^3.\n}"
+    },
+    {
+      "file": "math-d74513084e94.svg",
+      "latex": "s=\\frac1{28}<\\frac14<1=k,\n\\qquad\nY=\\frac74\\cdot\\frac14-\\frac1{16}=\\frac38>0."
+    },
+    {
+      "file": "math-20baf9e73839.svg",
+      "latex": "\\dot x=xf(x)-\\frac{mxy}{\\beta+y},\\qquad\n\\dot y=y\\left(\\frac{emx}{\\beta+y}-d\\right),\n\\qquad f(x)=r(1-x/k)(1+\\alpha x)."
+    },
+    {
+      "file": "math-e18702fc2ecb.svg",
+      "latex": "\\boxed{E^{(j)}=(X_j,Y_j),\\qquad Y_j=\\frac{emX_j}{d}-\\beta>0.}"
+    },
+    {
+      "file": "math-356cd9880610.svg",
+      "latex": "\\boxed{P(X)=AX^3+BX^2+CX+D=0,}"
+    },
+    {
+      "file": "math-bc8247ce9c7e.svg",
+      "latex": "\\boxed{\\Delta_P=B^2C^2-4AC^3-4B^3D-27A^2D^2+18ABCD.}"
+    },
+    {
+      "file": "math-a9d1b5710b87.svg",
+      "latex": "\\boxed{P(z)=P'(z)=0.}"
+    },
+    {
+      "file": "math-93c22121448c.svg",
+      "latex": "\\boxed{\n\\begin{cases}\nP''(z)\\ne0 &\\Rightarrow\\ \\text{one double plus one simple root},\\\\\nP''(z)=0 &\\Rightarrow\\ \\text{one triple root}.\n\\end{cases}}"
+    },
+    {
+      "file": "math-f1622ec3bc55.svg",
+      "latex": "z=-\\frac B{3A}=\\frac{k-1/\\alpha}{3}."
+    },
+    {
+      "file": "math-30cefe8f4cc3.svg",
+      "latex": "\\boxed{\nP_m(X)=X^3-\\frac{14}{3}X^2\n+\\left(m-\\frac{17}{3}\\right)X-\\frac83.\n}"
+    },
+    {
+      "file": "math-194319e67f6d.svg",
+      "latex": "\\boxed{\\Delta_P(m)=-\\frac4{27}(m-12)(3m-37)(9m+17).}"
+    },
+    {
+      "file": "math-7732ec9e01d4.svg",
+      "latex": "\\boxed{P_{37/3}(X)=(X-2)^2\\left(X-\\frac23\\right).}"
+    },
+    {
+      "file": "math-f9fa8ea8e905.svg",
+      "latex": "(r,k,\\alpha,m,\\beta,e,d)=\n\\left(1,1,4,\\frac74,\\frac1{16},1,1\\right)."
+    }
+  ]
+}

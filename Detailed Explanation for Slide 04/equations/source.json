@@ -1,0 +1,178 @@
+{
+  "slide": 4,
+  "format": "LaTeX display mathematics; original model variables and time",
+  "equations": [
+    {
+      "file": "math-2f06b2064c60.svg",
+      "latex": "\\lambda_{\\mathrm{inv}}(m)=\\frac{emk}{\\beta}-d."
+    },
+    {
+      "file": "math-e792e2a943f1.svg",
+      "latex": "\\boxed{m_c=\\frac{d\\beta}{ek}=2.}"
+    },
+    {
+      "file": "math-5b35347d9498.svg",
+      "latex": "\\lambda_{\\mathrm{inv}}(m)=\\frac{ek}{\\beta}(m-m_c)."
+    },
+    {
+      "file": "math-1925c8248c2e.svg",
+      "latex": "\\frac{emX}{\\beta+Y}=d\n\\quad\\Longrightarrow\\quad\nY=\\frac{emX}{d}-\\beta."
+    },
+    {
+      "file": "math-2e5af849ec2e.svg",
+      "latex": "\\boxed{\nP(X;m)=mX-\\frac{d\\beta}{e}-Xf(X)=0,\n\\qquad Y=\\frac{emX}{d}-\\beta.\n}"
+    },
+    {
+      "file": "math-31d2444ae6d6.svg",
+      "latex": "P(k;m_c)=m_ck-\\frac{d\\beta}{e}=0,\n\\qquad Y(m_c)=0."
+    },
+    {
+      "file": "math-b1ca07cfc3c9.svg",
+      "latex": "\\lambda_1=-r(1+\\alpha k)<0,\n\\qquad \\lambda_2=\\frac{ek}{\\beta}(m-m_c)."
+    },
+    {
+      "file": "math-97df748e11ee.svg",
+      "latex": "\\boxed{\nT=Xf'(X)-\\frac{dY}{\\beta+Y},\n\\qquad\nD=\\frac{dY}{\\beta+Y}P_X(X;m).\n}"
+    },
+    {
+      "file": "math-902ebebfc2ad.svg",
+      "latex": "\\dot x=xf(x)-\\frac{mxy}{\\beta+y},\n\\qquad\n\\dot y=y\\left(\\frac{emx}{\\beta+y}-d\\right),\n\\qquad f(x)=r(1-x/k)(1+\\alpha x)."
+    },
+    {
+      "file": "math-1aa1d18d946a.svg",
+      "latex": "\\frac{\\partial P_{\\mathrm{pred}}}{\\partial m}=\\frac{xy}{\\beta+y}>0."
+    },
+    {
+      "file": "math-9ce18d60565b.svg",
+      "latex": "J(x,y)=\\begin{pmatrix}\nf(x)+xf'(x)-\\dfrac{my}{\\beta+y}&-\\dfrac{m\\beta x}{(\\beta+y)^2}\\\\[7pt]\n\\dfrac{emy}{\\beta+y}&\\dfrac{em\\beta x}{(\\beta+y)^2}-d\n\\end{pmatrix}."
+    },
+    {
+      "file": "math-7a828ba78fbb.svg",
+      "latex": "J(E_1)=\\begin{pmatrix}\n-r(1+\\alpha k)&-mk/\\beta\\\\\n0&emk/\\beta-d\n\\end{pmatrix}."
+    },
+    {
+      "file": "math-5609cef339e3.svg",
+      "latex": "\\lambda_1=-r(1+\\alpha k)<0,\n\\qquad\n\\lambda_2=\\frac{ek}{\\beta}(m-m_c)."
+    },
+    {
+      "file": "math-20af43676464.svg",
+      "latex": "\\boxed{\\frac{d\\lambda_2}{dm}\\bigg|_{m=m_c}=\\frac{ek}{\\beta}>0.}"
+    },
+    {
+      "file": "math-2c9d34186c98.svg",
+      "latex": "\\frac{mXY}{\\beta+Y}=\\frac{dY}{e}."
+    },
+    {
+      "file": "math-d14676ab1917.svg",
+      "latex": "Xf(X)-\\frac{dY}{e}=0\n\\quad\\Longleftrightarrow\\quad\nP(X;m)=mX-\\frac{d\\beta}{e}-Xf(X)=0."
+    },
+    {
+      "file": "math-d21802b6de80.svg",
+      "latex": "P(X;m)=\\frac{r\\alpha}{k}X^3\n-r\\left(\\alpha-\\frac1k\\right)X^2\n+(m-r)X-\\frac{d\\beta}{e}."
+    },
+    {
+      "file": "math-cfec16af325c.svg",
+      "latex": "P_X=m-f(X)-Xf'(X),"
+    },
+    {
+      "file": "math-6e86975ae190.svg",
+      "latex": "\\boxed{P_X(k;m_c)=m_c+r(1+\\alpha k)>0.}"
+    },
+    {
+      "file": "math-98a31b78b581.svg",
+      "latex": "P_X X'(m)+P_m=0,\\qquad P_m=X,"
+    },
+    {
+      "file": "math-4a56616b1455.svg",
+      "latex": "\\boxed{X'(m_c)=-\\frac{k}{m_c+r(1+\\alpha k)}<0.}"
+    },
+    {
+      "file": "math-22a49f7ea4e2.svg",
+      "latex": "Y'(m)=\\frac ed\\left[X(m)+mX'(m)\\right],"
+    },
+    {
+      "file": "math-3097681837f9.svg",
+      "latex": "\\boxed{\nY'(m_c)=\\frac{ekr(1+\\alpha k)}\n{d[m_c+r(1+\\alpha k)]}>0.\n}"
+    },
+    {
+      "file": "math-70ec9444ded0.svg",
+      "latex": "\\frac{emX}{\\beta+Y}=d,\n\\qquad\nf(X)=\\frac{mY}{\\beta+Y}."
+    },
+    {
+      "file": "math-efed82ecfa60.svg",
+      "latex": "\\boxed{\nJ(E_c)=\\begin{pmatrix}\nXf'(X)&-\\dfrac{d\\beta}{e(\\beta+Y)}\\\\[8pt]\n\\dfrac{dY}{X}&-\\dfrac{dY}{\\beta+Y}\n\\end{pmatrix}.\n}"
+    },
+    {
+      "file": "math-f85f2d6b71bc.svg",
+      "latex": "T=\\operatorname{tr}J=Xf'(X)-\\frac{dY}{\\beta+Y}."
+    },
+    {
+      "file": "math-8e796df70286.svg",
+      "latex": "T\\to kf'(k)=-r(1+\\alpha k)<0."
+    },
+    {
+      "file": "math-27b46dc0e576.svg",
+      "latex": "\\begin{aligned}\nD&=\\det J\\\\\n&=-\\frac{dXYf'(X)}{\\beta+Y}\n+\\frac{d^2\\beta Y}{eX(\\beta+Y)}\\\\\n&=\\frac{dY}{\\beta+Y}\\left[\\frac{d\\beta}{eX}-Xf'(X)\\right].\n\\end{aligned}"
+    },
+    {
+      "file": "math-7e889a7f2f4b.svg",
+      "latex": "P_X=m-f(X)-Xf'(X)\n=\\frac{d\\beta}{eX}-Xf'(X)."
+    },
+    {
+      "file": "math-9a08b772a85b.svg",
+      "latex": "\\boxed{D=\\frac{dY}{\\beta+Y}P_X(X;m).}"
+    },
+    {
+      "file": "math-4b9d91a4ff7d.svg",
+      "latex": "\\lambda^2-T\\lambda+D=0."
+    },
+    {
+      "file": "math-f89b92eba821.svg",
+      "latex": "(r,k,\\alpha,\\beta,e,d)\n=\\left(2,3,\\frac23,5,\\frac53,2\\right)."
+    },
+    {
+      "file": "math-de5c765319b1.svg",
+      "latex": "P(X;m)=\\frac49X^3-\\frac23X^2+(m-2)X-6."
+    },
+    {
+      "file": "math-b6ef6648d53d.svg",
+      "latex": "a=r(1+\\alpha k)>0."
+    },
+    {
+      "file": "math-5974f8df1208.svg",
+      "latex": "u=x-k,\\qquad v=y,\\qquad \\mu=m-m_c."
+    },
+    {
+      "file": "math-1fb9e273d6c5.svg",
+      "latex": "-au-\\frac{m_ck}{\\beta}v=0,\n\\qquad\nu=-\\frac{m_ck}{a\\beta}v."
+    },
+    {
+      "file": "math-4a24a079c984.svg",
+      "latex": "\\begin{aligned}\n\\dot v\n&=\\frac{ek}{\\beta}\\mu v\n+\\frac{em_c}{\\beta}uv\n-\\frac d\\beta v^2\n+\\text{higher-order terms}\\\\\n&=b\\mu v-cv^2+\\text{higher-order terms},\n\\end{aligned}"
+    },
+    {
+      "file": "math-4397f1136118.svg",
+      "latex": "\\boxed{\nb=\\frac{ek}{\\beta}>0,\n\\qquad\nc=\\frac d\\beta\\left(1+\\frac{m_c}{a}\\right)>0.\n}"
+    },
+    {
+      "file": "math-a6d20b864f73.svg",
+      "latex": "v_1=0,\n\\qquad v_2=\\frac bc\\mu."
+    },
+    {
+      "file": "math-a8c5a3ae8538.svg",
+      "latex": "\\frac bc\n=\\frac{ekr(1+\\alpha k)}{d[m_c+r(1+\\alpha k)]}\n=Y'(m_c),"
+    },
+    {
+      "file": "math-02cd021e547b.svg",
+      "latex": "\\boxed{\\left.\\frac{d\\lambda_2}{dm}\\right|_{m=m_c}=\\frac{ek}{\\beta}>0.}"
+    },
+    {
+      "file": "math-a416fb068ecd.svg",
+      "latex": "T\\to kf'(k)=-r(1+\\alpha k)<0,"
+    },
+    {
+      "file": "math-cc5d97d1adf6.svg",
+      "latex": "\\frac bc\n=\\frac{ekr(1+\\alpha k)}{d[m_c+r(1+\\alpha k)]}\n=Y'(m_c)."
+    }
+  ]
+}

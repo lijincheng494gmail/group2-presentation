@@ -1,5 +1,7 @@
 [返回目录](../README.md) · **中文** · [English](README_EN.md)
 
+[上一页：Slide 02](../Detailed%20Explanation%20for%20Slide%2002/README.md) · [下一页：Slide 04](../Detailed%20Explanation%20for%20Slide%2004/README.md)
+
 # Slide 03 — 捕食者入侵、灭绝与持续生存
 
 > One threshold for predator invasion and permanence
@@ -18,67 +20,63 @@
 
 ![E₀ 处 Jacobian](equations/eq-014.svg)
 
-即特征值为 $r>0$ 和 $-d<0$，故 **$E_0$ 是 Saddle（鞍点）**。在没有捕食者时，原系统限制于不变轴 $y=0$，化为
+即特征值为 $`r\gt 0`$ 和 $`-d\lt 0`$，故 **$`E_0`$ 是 Saddle（鞍点）**。在没有捕食者时，原系统限制于不变轴 $`y=0`$，化为
 
-$$
-\dot x=rx(1-x/k)(1+\alpha x).
-$$
+![\dot x=rx(1-x/k)(1+\alpha x).](equations/math-5faa79203b5d.svg)
 
-对每个 $x(0)>0$：在 $0<x<k$ 时 $\dot x>0$，在 $x>k$ 时 $\dot x<0$，因此
+对每个 $`x(0)\gt 0`$：在 $`0\lt x\lt k`$ 时 $`\dot x\gt 0`$，在 $`x\gt k`$ 时 $`\dot x\lt 0`$，因此
 
-$$
-\boxed{(x(t),0)\longrightarrow(k,0).}
-$$
+![\boxed{(x(t),0)\longrightarrow(k,0).}](equations/math-b72409c94322.svg)
 
-这说明 $E_1$ 在猎物轴上吸引所有正的猎物初值；其在完整二维系统中的稳定性还取决于捕食者方向。
+这说明 $`E_1`$ 在猎物轴上吸引所有正的猎物初值；其在完整二维系统中的稳定性还取决于捕食者方向。
 
 ### 02 · Predator Invasion Threshold（捕食者入侵阈值）
 
-对 $y>0$，捕食者的人均净增长率为
+对 $`y\gt 0`$，捕食者的人均净增长率为
 
-$$
-\frac{\dot y}{y}=\frac{emx}{\beta+y}-d.
-$$
+![\frac{\dot y}{y}=\frac{emx}{\beta+y}-d.](equations/math-ff1f121f1b7c.svg)
 
-在猎物独存状态 $(x,y)\to(k,0)$ 附近，其低密度极限为：
+在猎物独存状态 $`(x,y)\to(k,0)`$ 附近，其低密度极限为：
 
 ![捕食者入侵增长率的推导](equations/eq-032.svg)
 
-由于 $\beta>0$，该增长率的符号由 $emk-d\beta$ 决定：
+由于 $`\beta\gt 0`$，该增长率的符号由 $`emk-d\beta`$ 决定：
 
-| 参数条件 | 入侵特征值 $\lambda_{\mathrm{inv}}$ | 局部结果 |
+| 参数条件 | 入侵特征值 $`\lambda_{\mathrm{inv}}`$ | 局部结果 |
 |:---|:---:|:---|
-| $emk<d\beta$ | $<0$ | 稀少捕食者衰减 |
-| $emk=d\beta$ | $=0$ | 非双曲临界状态 |
-| $emk>d\beta$ | $>0$ | 稀少捕食者增长 |
+| $`emk\lt d\beta`$ | $`\lt 0`$ | 稀少捕食者衰减 |
+| $`emk=d\beta`$ | $`=0`$ | 非双曲临界状态 |
+| $`emk\gt d\beta`$ | $`\gt 0`$ | 稀少捕食者增长 |
 
-**关键区别：** 入侵增长率描述 $E_1$ 附近的**局部**行为；要推出从所有可行正初值出发的长期结论，还需要全局证明。
+**关键区别：** 入侵增长率描述 $`E_1`$ 附近的**局部**行为；要推出从所有可行正初值出发的长期结论，还需要全局证明。
 
 ### 03 · Extinction vs Permanence（灭绝与持续生存）
 
-| Extinction（灭绝） | Permanence（一致持续生存） |
-|:---|:---|
-| **条件：** $emk\le d\beta$ | **条件：** $emk>d\beta$ |
-| 对任意 $x_0>0,\ y_0\ge0$，有 $(x(t),y(t))\to(k,0)$。 | 对任意 $x_0,y_0>0$，存在与初值无关的 $\varepsilon_x,\varepsilon_y>0$，满足 $\liminf_{t\to\infty}x(t)\ge\varepsilon_x$ 与 $\liminf_{t\to\infty}y(t)\ge\varepsilon_y$。 |
-| 捕食者最终灭绝，猎物趋向单独生存状态。 | 两种群最终远离灭绝边界，不要求收敛到单个平衡点。 |
-| **证明工具：** Lyapunov Function（李雅普诺夫函数）与 LaSalle 不变性分析。 | **证明工具：** Boundedness（有界性）与 Uniform Persistence（一致持续生存），包括显式正下界。 |
+**Extinction（灭绝）。** 若 $`emk\le d\beta`$，对任意 $`x_0\gt 0`$、$`y_0\ge0`$，都有
+
+![(x(t),y(t))\longrightarrow(k,0).](equations/math-a40881a0ea0e.svg)
+
+捕食者最终灭绝，猎物趋向环境容量。
+
+**Uniform permanence（一致持续生存）。** 若 $`emk\gt d\beta`$，存在由参数决定、对所有严格正初值通用的 $`\varepsilon_x,\varepsilon_y\gt 0`$，使
+
+![\begin{aligned} \liminf_{t\to\infty}x(t)&\ge\varepsilon_x,\\ \liminf_{t\to\infty}y(t)&\ge\varepsilon_y. \end{aligned}](equations/math-948df8299c2c.svg)
+
+两种群长期远离灭绝边界。它们不一定收敛到一个平衡点，也可以持续振荡。
 
 灭绝证明使用
 
-$$
-V(x,y)=x-k-k\ln(x/k)+y/e,
-$$
+![V(x,y)=x-k-k\ln(x/k)+y/e,](equations/math-78a86133e7a1.svg)
 
 并沿原始模型的轨迹得到
 
-$$
-\dot V=-\frac r k(x-k)^2(1+\alpha x)
-+\frac{y(emk-d\beta-dy)}{e(\beta+y)}.
-$$
+![\dot V=-\frac r k(x-k)^2(1+\alpha x) +\frac{y(emk-d\beta-dy)}{e(\beta+y)}.](equations/math-56c973b98b8a.svg)
 
-因此 $emk\le d\beta$ 时，除 $E_1$ 外 $\dot V<0$，**临界等号也包含在灭绝结论中**。
+因此 $`emk\le d\beta`$ 时，除 $`E_1`$ 外 $`\dot V\lt 0`$，**临界等号也包含在灭绝结论中**。
 
-对于 $emk>d\beta$，先用加权总量 $W=ex+y$ 建立统一最终上界，再通过低密度恢复与边界排斥性构造统一正下界。**$\lambda_{\mathrm{inv}}>0$ 本身不能代替整个持续生存证明。**
+对于 $`emk\gt d\beta`$，先用加权总量 $`W=ex+y`$ 建立统一最终上界，再通过低密度恢复与边界排斥性构造统一正下界。**$`\lambda_{\mathrm{inv}}\gt 0`$ 本身不能代替整个持续生存证明。**
+
+**接到 Slide 04：** 这个阈值划分了两类长期结果。接下来改变 $`m`$，看平衡点分支怎样在阈值处相交并交换稳定性。
 
 ---
 
@@ -1080,3 +1078,9 @@ Excursion Argument 将轨迹按照进入与离开低密度集合的时间划分�
 报告对应位置：Report Group 2 v9，Theorem 3.2(ii)，Basin and persistence，原始 LaTeX 第 288–290 行。上述显式常数、低密度区间估计的中间推导和数值示例是对报告原有证明路线的补充展开。
 
 </details>
+
+---
+
+[上一页：Slide 02](../Detailed%20Explanation%20for%20Slide%2002/README.md) · [下一页：Slide 04](../Detailed%20Explanation%20for%20Slide%2004/README.md)
+
+**公式源码：** [完整 LaTeX](equations/source.json) · [SVG 生成脚本](../scripts/render_equations.mjs)。展开笔记中的大公式使用矢量图显示。

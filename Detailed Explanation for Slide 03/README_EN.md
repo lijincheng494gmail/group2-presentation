@@ -1,5 +1,7 @@
 [Back to contents](../README.md) · [中文](README.md) · **English**
 
+[Previous：Slide 02](../Detailed%20Explanation%20for%20Slide%2002/README_EN.md) · [Next：Slide 04](../Detailed%20Explanation%20for%20Slide%2004/README_EN.md)
+
 # Slide 03 — Predator Invasion, Extinction and Permanence
 
 > One threshold for predator invasion and permanence
@@ -18,67 +20,63 @@ At the origin, the Jacobian is
 
 ![Jacobian at E₀](equations/eq-014.svg)
 
-with eigenvalues $r>0$ and $-d<0$. Therefore **$E_0$ is a saddle**. Without predators, the invariant prey axis $y=0$ obeys
+with eigenvalues $`r\gt 0`$ and $`-d\lt 0`$. Therefore **$`E_0`$ is a saddle**. Without predators, the invariant prey axis $`y=0`$ obeys
 
-$$
-\dot x=rx(1-x/k)(1+\alpha x).
-$$
+![\dot x=rx(1-x/k)(1+\alpha x).](equations/math-5faa79203b5d.svg)
 
-For every $x(0)>0$, the derivative is positive on $0<x<k$ and negative on $x>k$. Thus
+For every $`x(0)\gt 0`$, the derivative is positive on $`0\lt x\lt k`$ and negative on $`x\gt k`$. Thus
 
-$$
-\boxed{(x(t),0)\longrightarrow(k,0).}
-$$
+![\boxed{(x(t),0)\longrightarrow(k,0).}](equations/math-b72409c94322.svg)
 
 This is convergence along the prey axis. Stability in the full two-dimensional system also depends on the predator direction.
 
 ### 02 · Predator Invasion Threshold
 
-For $y>0$, the net per-capita growth rate of predators is
+For $`y\gt 0`$, the net per-capita growth rate of predators is
 
-$$
-\frac{\dot y}{y}=\frac{emx}{\beta+y}-d.
-$$
+![\frac{\dot y}{y}=\frac{emx}{\beta+y}-d.](equations/math-ff1f121f1b7c.svg)
 
-Near the prey-only state $(x,y)\to(k,0)$, its rare-predator limit is
+Near the prey-only state $`(x,y)\to(k,0)`$, its rare-predator limit is
 
 ![Derivation of the invasion growth rate](equations/eq-032.svg)
 
-Since $\beta>0$, the sign depends on $emk-d\beta$:
+Since $`\beta\gt 0`$, the sign depends on $`emk-d\beta`$:
 
-| Parameter condition | Invasion eigenvalue $\lambda_{\mathrm{inv}}$ | Local result |
+| Parameter condition | Invasion eigenvalue $`\lambda_{\mathrm{inv}}`$ | Local result |
 |:---|:---:|:---|
-| $emk<d\beta$ | $<0$ | Rare predators decline |
-| $emk=d\beta$ | $=0$ | Nonhyperbolic threshold |
-| $emk>d\beta$ | $>0$ | Rare predators grow |
+| $`emk\lt d\beta`$ | $`\lt 0`$ | Rare predators decline |
+| $`emk=d\beta`$ | $`=0`$ | Nonhyperbolic threshold |
+| $`emk\gt d\beta`$ | $`\gt 0`$ | Rare predators grow |
 
-**Important distinction:** the invasion eigenvalue is a **local** statement at $E_1$. Global conclusions from all feasible positive starting states require additional proofs.
+**Important distinction:** the invasion eigenvalue is a **local** statement at $`E_1`$. Global conclusions from all feasible positive starting states require additional proofs.
 
 ### 03 · Extinction vs Permanence
 
-| Extinction | Uniform permanence |
-|:---|:---|
-| **Condition:** $emk\le d\beta$ | **Condition:** $emk>d\beta$ |
-| For all $x_0>0,\ y_0\ge0$, $(x(t),y(t))\to(k,0)$. | For all $x_0,y_0>0$, there exist $\varepsilon_x,\varepsilon_y>0$ independent of initial conditions such that $\liminf_{t\to\infty}x(t)\ge\varepsilon_x$ and $\liminf_{t\to\infty}y(t)\ge\varepsilon_y$. |
-| Predators eventually go extinct and prey approach the prey-only state. | Both species remain away from the extinction boundary at long times; convergence to one equilibrium is not required. |
-| **Proof tools:** Lyapunov function and LaSalle invariance principle. | **Proof tools:** ultimate boundedness and uniform persistence, with explicit positive lower bounds. |
+**Extinction.** If $`emk\le d\beta`$, every initial state with $`x_0\gt 0`$ and $`y_0\ge0`$ satisfies
+
+![(x(t),y(t))\longrightarrow(k,0).](equations/math-a40881a0ea0e.svg)
+
+Predators go extinct and prey approach their carrying capacity.
+
+**Uniform permanence.** If $`emk\gt d\beta`$, there are constants $`\varepsilon_x,\varepsilon_y\gt 0`$, shared by every strictly positive initial state, such that
+
+![\begin{aligned} \liminf_{t\to\infty}x(t)&\ge\varepsilon_x,\\ \liminf_{t\to\infty}y(t)&\ge\varepsilon_y. \end{aligned}](equations/math-948df8299c2c.svg)
+
+Both species remain away from extinction at long times. This does not require convergence to one equilibrium; persistent oscillation is also compatible with permanence.
 
 For extinction, use the Lyapunov function
 
-$$
-V(x,y)=x-k-k\ln(x/k)+y/e.
-$$
+![V(x,y)=x-k-k\ln(x/k)+y/e.](equations/math-804e99d866fc.svg)
 
 Differentiation along trajectories of the original model gives
 
-$$
-\dot V=-\frac r k(x-k)^2(1+\alpha x)
-+\frac{y(emk-d\beta-dy)}{e(\beta+y)}.
-$$
+![\dot V=-\frac r k(x-k)^2(1+\alpha x) +\frac{y(emk-d\beta-dy)}{e(\beta+y)}.](equations/math-56c973b98b8a.svg)
 
-When $emk\le d\beta$, $\dot V<0$ except at $E_1$. **The extinction result also covers the equality case.**
+When $`emk\le d\beta`$, $`\dot V\lt 0`$ except at $`E_1`$. **The extinction result also covers the equality case.**
 
-For $emk>d\beta$, a weighted total $W=ex+y$ first gives a common ultimate upper bound. Low-density recovery estimates and boundary repulsion then provide positive lower bounds independent of the initial state. **A positive invasion eigenvalue alone is not a full permanence proof.**
+For $`emk\gt d\beta`$, a weighted total $`W=ex+y`$ first gives a common ultimate upper bound. Low-density recovery estimates and boundary repulsion then provide positive lower bounds independent of the initial state. **A positive invasion eigenvalue alone is not a full permanence proof.**
+
+**Next: Slide 04.** The threshold separates two long-term outcomes. We now vary $`m`$ and ask how equilibrium branches meet and exchange stability there.
 
 ---
 
@@ -1080,3 +1078,9 @@ For this model with positive parameters, uniform permanence from every strictly 
 Report correspondence: Report Group 2 v9, Theorem 3.2(ii), Basin and persistence, original LaTeX lines 288–290. The explicit constants, intermediate excursion estimates and numerical examples expand the proof route used in the report.
 
 </details>
+
+---
+
+[Previous：Slide 02](../Detailed%20Explanation%20for%20Slide%2002/README_EN.md) · [Next：Slide 04](../Detailed%20Explanation%20for%20Slide%2004/README_EN.md)
+
+**Equation source:** [complete LaTeX](equations/source.json) · [SVG renderer](../scripts/render_equations.mjs). The vector formulas remain readable inside expanded notes.

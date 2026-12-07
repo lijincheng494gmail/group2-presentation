@@ -1,0 +1,38 @@
+{
+  "slide": 3,
+  "format": "LaTeX display mathematics; original model variables and time",
+  "equations": [
+    {
+      "file": "math-5faa79203b5d.svg",
+      "latex": "\\dot x=rx(1-x/k)(1+\\alpha x)."
+    },
+    {
+      "file": "math-b72409c94322.svg",
+      "latex": "\\boxed{(x(t),0)\\longrightarrow(k,0).}"
+    },
+    {
+      "file": "math-ff1f121f1b7c.svg",
+      "latex": "\\frac{\\dot y}{y}=\\frac{emx}{\\beta+y}-d."
+    },
+    {
+      "file": "math-a40881a0ea0e.svg",
+      "latex": "(x(t),y(t))\\longrightarrow(k,0)."
+    },
+    {
+      "file": "math-948df8299c2c.svg",
+      "latex": "\\begin{aligned}\n\\liminf_{t\\to\\infty}x(t)&\\ge\\varepsilon_x,\\\\\n\\liminf_{t\\to\\infty}y(t)&\\ge\\varepsilon_y.\n\\end{aligned}"
+    },
+    {
+      "file": "math-78a86133e7a1.svg",
+      "latex": "V(x,y)=x-k-k\\ln(x/k)+y/e,"
+    },
+    {
+      "file": "math-56c973b98b8a.svg",
+      "latex": "\\dot V=-\\frac r k(x-k)^2(1+\\alpha x)\n+\\frac{y(emk-d\\beta-dy)}{e(\\beta+y)}."
+    },
+    {
+      "file": "math-804e99d866fc.svg",
+      "latex": "V(x,y)=x-k-k\\ln(x/k)+y/e."
+    }
+  ]
+}

@@ -1,0 +1,194 @@
+{
+  "slide": 6,
+  "format": "LaTeX display mathematics; original model variables and time",
+  "equations": [
+    {
+      "file": "math-8523aad4e193.svg",
+      "latex": "(r,k,\\alpha,\\beta,e,d)\n=\\left(\\frac{17}{3},\\frac{17}{3},1,\\frac83,1,1\\right)."
+    },
+    {
+      "file": "math-24025383fc64.svg",
+      "latex": "P(X;m)=X^3-\\frac{14}{3}X^2\n+\\left(m-\\frac{17}{3}\\right)X-\\frac83."
+    },
+    {
+      "file": "math-6f4f7a8bb888.svg",
+      "latex": "\\boxed{P(z;m_f)=0,\\qquad P_X(z;m_f)=0.}"
+    },
+    {
+      "file": "math-f8f6a082aade.svg",
+      "latex": "\\boxed{(m_1,z_1)=(12,1),\\qquad\n(m_2,z_2)=\\left(\\frac{37}{3},2\\right).}"
+    },
+    {
+      "file": "math-33ec4437b724.svg",
+      "latex": "\\dot x=F(x,y)=xf(x)-\\frac{mxy}{\\beta+y},"
+    },
+    {
+      "file": "math-233545f539b1.svg",
+      "latex": "\\dot y=G(x,y)\n=y\\left(\\frac{emx}{\\beta+y}-d\\right),\n\\qquad f(x)=r(1-x/k)(1+\\alpha x)."
+    },
+    {
+      "file": "math-93819f06e2d4.svg",
+      "latex": "Y=\\frac{em}{d}X-\\beta."
+    },
+    {
+      "file": "math-d6955a69177b.svg",
+      "latex": "P(X;m)=mX-\\frac{d\\beta}{e}-Xf(X)=0."
+    },
+    {
+      "file": "math-acc82b2ae370.svg",
+      "latex": "f(X)=\\left(\\frac{17}{3}-X\\right)(1+X)\n=\\frac{17}{3}+\\frac{14}{3}X-X^2."
+    },
+    {
+      "file": "math-c5df965f13ad.svg",
+      "latex": "P(X;m)=X^3-\\frac{14}{3}X^2\n+\\left(m-\\frac{17}{3}\\right)X-\\frac83,\n\\qquad Y=mX-\\frac83."
+    },
+    {
+      "file": "math-01f0b6e0e6fb.svg",
+      "latex": "\\boxed{m=\\mu(X)\n=\\frac{17}{3}+\\frac{14}{3}X-X^2+\\frac{8}{3X}.}"
+    },
+    {
+      "file": "math-a16671550070.svg",
+      "latex": "Y=\\mu(X)X-\\frac83=Xf(X)."
+    },
+    {
+      "file": "math-beae9683108c.svg",
+      "latex": "\\mu(k)=\\frac{8}{3k}=\\frac8{17}=m_c."
+    },
+    {
+      "file": "math-2a7c75b1541f.svg",
+      "latex": "P_X+P_m\\mu'(X)=0."
+    },
+    {
+      "file": "math-c814f7a2f041.svg",
+      "latex": "\\begin{aligned}\n\\mu'(X)\n&=\\frac{14}{3}-2X-\\frac{8}{3X^2}\\\\\n&=-\\frac{2(X-1)(X-2)(3X+2)}{3X^2}.\n\\end{aligned}"
+    },
+    {
+      "file": "math-9f47b59669ba.svg",
+      "latex": "z_1=1,\\qquad z_2=2."
+    },
+    {
+      "file": "math-bb9ebf00c5e3.svg",
+      "latex": "\\mu(1)=12,\\qquad \\mu(2)=\\frac{37}{3}."
+    },
+    {
+      "file": "math-f656bb1da683.svg",
+      "latex": "\\mu''(X)=-2+\\frac{16}{3X^3},\n\\qquad \\mu''(1)=\\frac{10}{3}>0,\n\\quad \\mu''(2)=-\\frac43<0."
+    },
+    {
+      "file": "math-9049e45f2263.svg",
+      "latex": "\\boxed{P(X;12)=(X-1)^2\\left(X-\\frac83\\right).}"
+    },
+    {
+      "file": "math-17bbbc5214ae.svg",
+      "latex": "E_{\\mathrm{double}}=\\left(1,\\frac{28}{3}\\right),\n\\qquad\nE_{\\mathrm{simple}}=\\left(\\frac83,\\frac{88}{3}\\right)."
+    },
+    {
+      "file": "math-fed4981fb106.svg",
+      "latex": "\\boxed{P\\left(X;\\frac{37}{3}\\right)\n=(X-2)^2\\left(X-\\frac23\\right).}"
+    },
+    {
+      "file": "math-de85b8e59082.svg",
+      "latex": "E_{\\mathrm{double}}=(2,22),\n\\qquad\nE_{\\mathrm{simple}}=\\left(\\frac23,\\frac{50}{9}\\right)."
+    },
+    {
+      "file": "math-827f9daac794.svg",
+      "latex": "\\boxed{\\Delta_P\n=-\\frac4{27}(m-12)(3m-37)(9m+17).}"
+    },
+    {
+      "file": "math-6f853169c424.svg",
+      "latex": "u=X-z,\\qquad \\nu=m-m_f."
+    },
+    {
+      "file": "math-bcebc2f218b3.svg",
+      "latex": "P(z+u;m_f+\\nu)\n=P_m\\nu+\\frac12P_{XX}u^2\n+O(|u\\nu|+|u|^3)."
+    },
+    {
+      "file": "math-6a04a4fd972e.svg",
+      "latex": "\\boxed{P(z+u;m_f+\\nu)\n=z\\nu+\\nu u+\\frac12P_{XX}u^2+u^3.}"
+    },
+    {
+      "file": "math-830390c8a33e.svg",
+      "latex": "u^2\\sim-\\frac{2P_m\\nu}{P_{XX}}."
+    },
+    {
+      "file": "math-5e69f1e95028.svg",
+      "latex": "\\boxed{X_\\pm\n=z\\pm\\sqrt{-\\frac{2P_m(m-m_f)}{P_{XX}}}\n+O(|m-m_f|).}"
+    },
+    {
+      "file": "math-0d21d49d41d2.svg",
+      "latex": "P_m=1,\\qquad P_{XX}=-\\frac{10}{3}."
+    },
+    {
+      "file": "math-fe6d1e3b65bc.svg",
+      "latex": "\\boxed{X_\\pm=1\\pm\\sqrt{\\frac35(m-12)}+O(m-12).}"
+    },
+    {
+      "file": "math-8fd7258b1462.svg",
+      "latex": "P_m=2,\\qquad P_{XX}=\\frac83."
+    },
+    {
+      "file": "math-010cf9bc6adb.svg",
+      "latex": "\\boxed{X_\\pm=2\\pm\n\\sqrt{\\frac32\\left(\\frac{37}{3}-m\\right)}\n+O\\left(\\frac{37}{3}-m\\right).}"
+    },
+    {
+      "file": "math-43ef73dddb7d.svg",
+      "latex": "P(X;m_f)=(X-z)^2(X-X_o),\n\\qquad P_X(X_o;m_f)=(X_o-z)^2>0."
+    },
+    {
+      "file": "math-c6a598c9870b.svg",
+      "latex": "\\boxed{P_{XX}\\ne0,\\qquad P_m\\ne0,\\qquad T\\ne0.}"
+    },
+    {
+      "file": "math-b32577316519.svg",
+      "latex": "T=Xf'(X)-d(1-s/X),\n\\qquad D=d(1-s/X)P_X."
+    },
+    {
+      "file": "math-08f6dc4b6c90.svg",
+      "latex": "F_y=-\\frac{m\\beta x}{(\\beta+y)^2}<0"
+    },
+    {
+      "file": "math-f9783f5b4dce.svg",
+      "latex": "\\dot u=w,\\qquad\n\\dot w=F_xF+F_yG=\\Phi(u,w;\\nu)."
+    },
+    {
+      "file": "math-0c95d9582c0d.svg",
+      "latex": "G(x,Y_F)=\\frac{eY_F}{\\beta}P(x;m)."
+    },
+    {
+      "file": "math-2aae4e4a59bc.svg",
+      "latex": "\\Phi(u,0;\\nu)=-q(x;m)P(x;m),\n\\qquad\nq(x;m)=\\frac{emxY_F(x)}{(\\beta+Y_F(x))^2}>0."
+    },
+    {
+      "file": "math-4f23f0fe893d.svg",
+      "latex": "\\dot w=-d\\theta\\left(P_m\\nu+\\frac12P_{XX}u^2\\right)\n+Tw+\\text{高阶项}."
+    },
+    {
+      "file": "math-fe3e7e6ff7da.svg",
+      "latex": "h_u h=\\Phi(u,h;\\nu)."
+    },
+    {
+      "file": "math-876764bfa57e.svg",
+      "latex": "Th=d\\theta\\left(P_m\\nu+\\frac12P_{XX}u^2\\right)\n+\\text{高阶项}."
+    },
+    {
+      "file": "math-78682e068065.svg",
+      "latex": "\\boxed{\\dot u=\\frac{d(1-s/z)}{T}\n\\left(P_m\\nu+\\frac12P_{XX}u^2\\right)\n+O(\\nu^2+|u\\nu|+|u|^3).}"
+    },
+    {
+      "file": "math-7c006c39d2b6.svg",
+      "latex": "\\begin{aligned}\n(m_f,z)&=(12,1),\\\\\n\\dot u&=\\frac7{17}\\nu-\\frac{35}{51}u^2\n+O(\\nu^2+|u\\nu|+|u|^3),\n\\end{aligned}"
+    },
+    {
+      "file": "math-a5a61feb42b8.svg",
+      "latex": "\\begin{aligned}\n(m_f,z)&=\\left(\\frac{37}{3},2\\right),\\\\\n\\dot u&=\\frac{198}{49}\\nu+\\frac{132}{49}u^2\n+O(\\nu^2+|u\\nu|+|u|^3).\n\\end{aligned}"
+    },
+    {
+      "file": "math-36e09304594a.svg",
+      "latex": "\\dot w=-d\\theta\\left(P_m\\nu+\\frac12P_{XX}u^2\\right)\n+Tw+\\text{higher-order terms}."
+    },
+    {
+      "file": "math-0567f6e999f5.svg",
+      "latex": "Th=d\\theta\\left(P_m\\nu+\\frac12P_{XX}u^2\\right)\n+\\text{higher-order terms}."
+    }
+  ]
+}

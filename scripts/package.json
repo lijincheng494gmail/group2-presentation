@@ -1,0 +1,9 @@
+{
+  "name": "math3082-slide-equations",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Reproducible SVG equations for the presentation notes",
+  "dependencies": {
+    "mathjax-full": "3.2.1"
+  }
+}

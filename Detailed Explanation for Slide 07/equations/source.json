@@ -1,0 +1,150 @@
+{
+  "slide": 7,
+  "format": "LaTeX display mathematics; original model variables and time",
+  "equations": [
+    {
+      "file": "math-37a0c7c95d5a.svg",
+      "latex": "\\begin{pmatrix}\\dot u\\\\\\dot v\\end{pmatrix}\n=J_j\\begin{pmatrix}u\\\\v\\end{pmatrix}\n+O\\!\\left(\\lVert(u,v)\\rVert^2\\right)."
+    },
+    {
+      "file": "math-83b4909a88a1.svg",
+      "latex": "T_j=\\operatorname{tr}J_j,\\qquad D_j=\\det J_j."
+    },
+    {
+      "file": "math-9a11a5e24a97.svg",
+      "latex": "\\lambda^2-T_j\\lambda+D_j=0."
+    },
+    {
+      "file": "math-d5bf61d10889.svg",
+      "latex": "\\boxed{D_j=d\\left(1-\\frac{s}{X_j}\\right)P'(X_j).}"
+    },
+    {
+      "file": "math-f3b2c181cd88.svg",
+      "latex": "\\begin{aligned}\nF(x,y)&=xf(x)-\\frac{mxy}{\\beta+y},\\\\\nG(x,y)&=y\\left(\\frac{emx}{\\beta+y}-d\\right),\\\\\nf(x)&=r(1-x/k)(1+\\alpha x).\n\\end{aligned}"
+    },
+    {
+      "file": "math-92f5e4cd6623.svg",
+      "latex": "J(x,y)=\n\\begin{pmatrix}\nF_x&F_y\\\\G_x&G_y\n\\end{pmatrix}."
+    },
+    {
+      "file": "math-64e6633cd165.svg",
+      "latex": "\\begin{aligned}\nF_x&=f(x)+xf'(x)-\\frac{my}{\\beta+y},\\\\\nF_y&=-\\frac{m\\beta x}{(\\beta+y)^2},\\\\\nG_x&=\\frac{em y}{\\beta+y},\\\\\nG_y&=\\frac{em\\beta x}{(\\beta+y)^2}-d.\n\\end{aligned}"
+    },
+    {
+      "file": "math-b0a4a963d4ed.svg",
+      "latex": "\\frac{emX_j}{\\beta+Y_j}=d,\n\\qquad f(X_j)=\\frac{mY_j}{\\beta+Y_j}."
+    },
+    {
+      "file": "math-a5bfb2718496.svg",
+      "latex": "\\frac{\\beta}{\\beta+Y_j}=\\frac{s}{X_j},\n\\qquad\n\\frac{Y_j}{\\beta+Y_j}=1-\\frac{s}{X_j}."
+    },
+    {
+      "file": "math-43d7ab3d2d20.svg",
+      "latex": "\\boxed{\nJ_j=\n\\begin{pmatrix}\nX_jf'(X_j)&-\\dfrac{ds}{eX_j}\\\\[6pt]\nem\\left(1-\\dfrac{s}{X_j}\\right)&-d\\left(1-\\dfrac{s}{X_j}\\right)\n\\end{pmatrix}.}"
+    },
+    {
+      "file": "math-16a276a87c9c.svg",
+      "latex": "T_j=X_jf'(X_j)-d\\left(1-\\frac{s}{X_j}\\right)."
+    },
+    {
+      "file": "math-d5a4f1f9dab0.svg",
+      "latex": "f'(x)=r\\left(\\alpha-\\frac1k-\\frac{2\\alpha x}{k}\\right),"
+    },
+    {
+      "file": "math-33b03970d95d.svg",
+      "latex": "\\begin{aligned}\nT_j={}&rX_j\\left(\\alpha-\\frac1k-\\frac{2\\alpha X_j}{k}\\right)\\\\\n&-d\\left(1-\\frac{d\\beta}{emX_j}\\right).\n\\end{aligned}"
+    },
+    {
+      "file": "math-a0fa7fca9800.svg",
+      "latex": "\\begin{aligned}\nD_j\n&=(X_jf'(X_j))(-d\\theta_j)\n-\\left(-\\frac{ds}{eX_j}\\right)(em\\theta_j)\\\\\n&=-d\\theta_jX_jf'(X_j)+\\frac{dms}{X_j}\\theta_j\\\\\n&=d\\theta_j\\left(\\frac{ms}{X_j}-X_jf'(X_j)\\right).\n\\end{aligned}"
+    },
+    {
+      "file": "math-213b104ce019.svg",
+      "latex": "P(X)=m(X-s)-Xf(X),\n\\qquad P'(X)=m-f(X)-Xf'(X)."
+    },
+    {
+      "file": "math-18ed0e67eb80.svg",
+      "latex": "f(X_j)=m\\left(1-\\frac{s}{X_j}\\right)."
+    },
+    {
+      "file": "math-c08d08b0ca57.svg",
+      "latex": "P'(X_j)=\\frac{ms}{X_j}-X_jf'(X_j)."
+    },
+    {
+      "file": "math-c1af49cb3e32.svg",
+      "latex": "P(X)=A(X-X_1)(X-X_2)(X-X_3)."
+    },
+    {
+      "file": "math-5264cd32cf81.svg",
+      "latex": "\\begin{aligned}\nP'(X_1)&=A(X_1-X_2)(X_1-X_3)>0,\\\\\nP'(X_2)&=A(X_2-X_1)(X_2-X_3)<0,\\\\\nP'(X_3)&=A(X_3-X_1)(X_3-X_2)>0.\n\\end{aligned}"
+    },
+    {
+      "file": "math-e558eb150238.svg",
+      "latex": "P(X)=A(X-z)^2(X-w),\\qquad z\\ne w,"
+    },
+    {
+      "file": "math-e2f6766bf5ac.svg",
+      "latex": "P'(w)=A(w-z)^2>0,"
+    },
+    {
+      "file": "math-f9eca28365b9.svg",
+      "latex": "\\begin{aligned}\n\\det(\\lambda I-J_j)\n&=(\\lambda-a)(\\lambda-d_0)-bc\\\\\n&=\\lambda^2-(a+d_0)\\lambda+(ad_0-bc)\\\\\n&=\\lambda^2-T_j\\lambda+D_j.\n\\end{aligned}"
+    },
+    {
+      "file": "math-3a2b02a235a6.svg",
+      "latex": "\\lambda_j^{\\pm}\n=\\frac{T_j\\pm\\sqrt{T_j^2-4D_j}}{2},\n\\qquad\n\\lambda_j^++\\lambda_j^-=T_j,\n\\qquad\n\\lambda_j^+\\lambda_j^-=D_j."
+    },
+    {
+      "file": "math-9f2c12eba1ba.svg",
+      "latex": "Q_j=T_j^2-4D_j."
+    },
+    {
+      "file": "math-eef99437deba.svg",
+      "latex": "\\dot\\xi=J_j\\xi+R(\\xi),\\qquad R(\\xi)=O(\\lVert\\xi\\rVert^2)."
+    },
+    {
+      "file": "math-682c4eca17af.svg",
+      "latex": "(r,k,\\alpha,\\beta,e,d)\n=\\left(\\frac{17}{3},\\frac{17}{3},1,\\frac83,1,1\\right),\n\\qquad m=\\frac{73}{6}."
+    },
+    {
+      "file": "math-d3c7bbd8af37.svg",
+      "latex": "s=\\frac{16}{73},\\qquad\nP(X)=X^3-\\frac{14}{3}X^2+\\frac{13}{2}X-\\frac83,"
+    },
+    {
+      "file": "math-a220df09de00.svg",
+      "latex": "Y=\\frac{73}{6}X-\\frac83,\n\\qquad\nf'(X)=\\frac{14}{3}-2X."
+    },
+    {
+      "file": "math-8b7ea7a9911e.svg",
+      "latex": "\\begin{aligned}\nE^{(1)}:&\\quad 0.830829\\pm0.403787\\,i,\\\\\nE^{(2)}:&\\quad 2.023283,\\;-0.302489,\\\\\nE^{(3)}:&\\quad -0.812991\\pm0.985603\\,i.\n\\end{aligned}"
+    },
+    {
+      "file": "math-2398b19d605c.svg",
+      "latex": "T_j=X_jf'(X_j)-d\\frac{X_j-s}{X_j}."
+    },
+    {
+      "file": "math-5dc680d328e1.svg",
+      "latex": "x_p=\\frac{k-1/\\alpha}{2}."
+    },
+    {
+      "file": "math-adfd1c5716a7.svg",
+      "latex": "\\begin{aligned}\nT_j<0\n&\\iff d>\\frac{X_j^2f'(X_j)}{X_j-s},\\\\\nT_j>0\n&\\iff d<\\frac{X_j^2f'(X_j)}{X_j-s}.\n\\end{aligned}"
+    },
+    {
+      "file": "math-3751ebc64b9b.svg",
+      "latex": "D=0,\\qquad \\lambda_1=0,\\quad\\lambda_2=T."
+    },
+    {
+      "file": "math-c6b3c7c5aa6f.svg",
+      "latex": "\\lambda_{1,2}=\\pm i\\sqrt D."
+    },
+    {
+      "file": "math-4fd2b0b72519.svg",
+      "latex": "P'(w)=A(w-z)^2>0."
+    },
+    {
+      "file": "math-7da419c0b720.svg",
+      "latex": "J_j=\\begin{pmatrix}a&b\\\\c&d_0\\end{pmatrix}."
+    }
+  ]
+}

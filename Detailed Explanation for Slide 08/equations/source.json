@@ -1,0 +1,246 @@
+{
+  "slide": 8,
+  "format": "LaTeX display mathematics; original model variables and time",
+  "equations": [
+    {
+      "file": "math-4a259899bb3c.svg",
+      "latex": "\\dot\\rho=c_H\\rho^3+o(\\rho^3)."
+    },
+    {
+      "file": "math-22cf12f0d3ca.svg",
+      "latex": "\\begin{aligned}\n\\dot x&=F(x,y)=xf(x)-\\frac{mxy}{\\beta+y},\\\\\n\\dot y&=G(x,y)=y\\left(\\frac{emx}{\\beta+y}-d\\right),\\\\\nf(x)&=r(1-x/k)(1+\\alpha x).\n\\end{aligned}"
+    },
+    {
+      "file": "math-10bc3ddf8ba3.svg",
+      "latex": "P(X)=mX-\\frac{d\\beta}{e}-Xf(X)=0,\n\\qquad Y=\\frac{emX}{d}-\\beta,\n\\qquad s<X<k."
+    },
+    {
+      "file": "math-af6384277b12.svg",
+      "latex": "T=zf'(z)-d\\theta,\n\\qquad D=d\\theta P'(z)."
+    },
+    {
+      "file": "math-6616bd208503.svg",
+      "latex": "m-f(z)=\\frac{d\\beta}{ez},\n\\qquad\nP'(z)=m-f(z)-zf'(z)=0."
+    },
+    {
+      "file": "math-f323bf894b8d.svg",
+      "latex": "z^2f'(z)=\\frac{d\\beta}{e},\n\\qquad\n\\boxed{T=\\frac d z\\left(s+\\frac\\beta e-z\\right),\\quad D=0.}"
+    },
+    {
+      "file": "math-34492cfb75ee.svg",
+      "latex": "u=x-z,\\qquad w=F(x,y)."
+    },
+    {
+      "file": "math-ff485e8250a8.svg",
+      "latex": "F_y=-\\frac{m\\beta x}{(\\beta+y)^2}<0,"
+    },
+    {
+      "file": "math-306967d93590.svg",
+      "latex": "Y_F(x)=\\frac{\\beta f(x)}{m-f(x)}."
+    },
+    {
+      "file": "math-3061791796d1.svg",
+      "latex": "\\Phi(u,0)=-q_{\\mathrm{loc}}(z+u)P(z+u),"
+    },
+    {
+      "file": "math-99f2196ba133.svg",
+      "latex": "q_{\\mathrm{loc}}(x)=\\frac{emxY_F(x)}{(\\beta+Y_F(x))^2},\n\\qquad q_{\\mathrm{loc}}(z)=d\\theta>0."
+    },
+    {
+      "file": "math-fc33a77f03f2.svg",
+      "latex": "\\begin{pmatrix}0&1\\\\0&T\\end{pmatrix},"
+    },
+    {
+      "file": "math-51ed406a62bd.svg",
+      "latex": "P(z+u)=p_\\ell u^\\ell+O(u^{\\ell+1}),\n\\qquad p_\\ell\\ne0."
+    },
+    {
+      "file": "math-c5bd5a243178.svg",
+      "latex": "h'(u)h(u)=\\Phi(u,h(u))."
+    },
+    {
+      "file": "math-4740384482df.svg",
+      "latex": "T a_\\ell-d\\theta p_\\ell."
+    },
+    {
+      "file": "math-15dee30ffe95.svg",
+      "latex": "\\boxed{\\dot u=\\frac{d\\theta p_\\ell}{T}u^\\ell+O(u^{\\ell+1}).}"
+    },
+    {
+      "file": "math-02deb6e465c1.svg",
+      "latex": "p_3=\\frac{r\\alpha}{k}>0."
+    },
+    {
+      "file": "math-f279bfe93be0.svg",
+      "latex": "\\dot\\rho=c_H\\rho^3+O(\\rho^5),\n\\qquad\n\\dot\\varphi=\\omega+O(\\rho^2)."
+    },
+    {
+      "file": "math-ffe43ca975c2.svg",
+      "latex": "\\frac{1}{\\rho(t)^2}=\\frac{1}{\\rho_0^2}-2c_H t."
+    },
+    {
+      "file": "math-61c4593d2617.svg",
+      "latex": "\\sigma_\\lambda=\\frac12\\widehat T'(\\lambda_H),\n\\qquad \\Delta\\lambda=\\lambda-\\lambda_H."
+    },
+    {
+      "file": "math-bf2736bcb9f1.svg",
+      "latex": "\\dot\\rho=\\rho\\left[\\sigma_\\lambda\\Delta\\lambda+c_H\\rho^2\n+O\\!\\left((\\Delta\\lambda)^2+|\\Delta\\lambda|\\rho^2+\\rho^4\\right)\\right]."
+    },
+    {
+      "file": "math-64ca98cf5467.svg",
+      "latex": "\\rho^2=-\\frac{\\sigma_\\lambda\\Delta\\lambda}{c_H}+o(|\\Delta\\lambda|)>0."
+    },
+    {
+      "file": "math-6bab50b49eea.svg",
+      "latex": "\\dot\\xi=A\\xi+\\frac12\\mathcal B(\\xi,\\xi)\n+\\frac16\\mathcal C(\\xi,\\xi,\\xi)+O(\\|\\xi\\|^4),\n\\qquad A=J(E)."
+    },
+    {
+      "file": "math-df3de2df28fc.svg",
+      "latex": "\\mathcal B_i(a,b)=\\sum_{j,k=1}^{2}\n\\frac{\\partial^2\\mathcal F_i}{\\partial\\xi_j\\partial\\xi_k}(E)a_jb_k,"
+    },
+    {
+      "file": "math-aae4a63e9659.svg",
+      "latex": "\\mathcal C_i(a,b,c)=\\sum_{j,k,l=1}^{2}\n\\frac{\\partial^3\\mathcal F_i}{\\partial\\xi_j\\partial\\xi_k\\partial\\xi_l}(E)a_jb_kc_l."
+    },
+    {
+      "file": "math-d74006602dc2.svg",
+      "latex": "Aq=i\\omega q,\\qquad A^{\\mathsf T}p=-i\\omega p,\n\\qquad \\bar p^{\\mathsf T}q=1."
+    },
+    {
+      "file": "math-588fba8e3bc4.svg",
+      "latex": "h_{11}=-A^{-1}\\mathcal B(q,\\bar q),\n\\qquad\nh_{20}=(2i\\omega I-A)^{-1}\\mathcal B(q,q)."
+    },
+    {
+      "file": "math-d7c04abbe729.svg",
+      "latex": "\\begin{aligned}\nG_{21}=\\big\\langle p,\\;&\\mathcal C(q,q,\\bar q)\n+2\\mathcal B(q,h_{11})\\\\\n&+\\mathcal B(\\bar q,h_{20})\\big\\rangle.\n\\end{aligned}"
+    },
+    {
+      "file": "math-d66c2e6f8c2b.svg",
+      "latex": "\\boxed{c_H=\\frac12\\operatorname{Re}G_{21},\\qquad \\rho=|w_H|.}"
+    },
+    {
+      "file": "math-92463e5df041.svg",
+      "latex": "\\ell_1=\\frac{1}{2\\omega}\\operatorname{Re}G_{21}\n=\\frac{c_H}{\\omega}."
+    },
+    {
+      "file": "math-687e72a851d7.svg",
+      "latex": "(r,k,\\alpha,m,\\beta,e,d)\n=\\left(1,1,10,\\frac{24}{5},\\frac6{25},1,2\\right)."
+    },
+    {
+      "file": "math-28c392ccb5dc.svg",
+      "latex": "A=\\begin{pmatrix}1&-1\\\\12/5&-1\\end{pmatrix},\n\\qquad T=0,\n\\qquad D=\\frac75,\n\\qquad \\omega=\\frac{\\sqrt{35}}5."
+    },
+    {
+      "file": "math-ec8266acd727.svg",
+      "latex": "q=\\begin{pmatrix}1\\\\1-i\\omega\\end{pmatrix},\n\\qquad\np=\\begin{pmatrix}\\frac12+\\frac{i}{2\\omega}\\\\-\\frac{i}{2\\omega}\\end{pmatrix}."
+    },
+    {
+      "file": "math-8223924e5945.svg",
+      "latex": "\\mathcal B_F(a,b)\n=6a_1b_1-5(a_1b_2+a_2b_1)+\\frac{25}{6}a_2b_2."
+    },
+    {
+      "file": "math-94d6bfdda806.svg",
+      "latex": "h_{11}=\\begin{pmatrix}30/7\\\\72/7\\end{pmatrix},"
+    },
+    {
+      "file": "math-821f7a8f166b.svg",
+      "latex": "h_{20}=\\frac1{21}\n\\begin{pmatrix}110+8i\\sqrt{35}\\\\103-29i\\sqrt{35}\\end{pmatrix}."
+    },
+    {
+      "file": "math-684f84c870fd.svg",
+      "latex": "G_{21}=-\\frac{1525}{84}-i\\frac{1513\\sqrt{35}}{588}."
+    },
+    {
+      "file": "math-2b9fd6802788.svg",
+      "latex": "\\boxed{c_H=-\\frac{1525}{168}<0.}"
+    },
+    {
+      "file": "math-a6fb862301d1.svg",
+      "latex": "\\dot u=w,\n\\qquad\n\\dot w=b_2u^2+O(|u|^3+|uw|+w^2),"
+    },
+    {
+      "file": "math-9b4067d4d08f.svg",
+      "latex": "b_2=-\\frac{d\\theta P''(z)}2\\ne0."
+    },
+    {
+      "file": "math-b77fd85e42cb.svg",
+      "latex": "\\frac{d}{dt}\\left(w-c u^{3/2}\\right)\n=\\left(b_2-\\frac32c^2\\right)u^2+o(u^2)."
+    },
+    {
+      "file": "math-84bf06e94429.svg",
+      "latex": "0<c_-<\\sqrt{2b_2/3}<c_+."
+    },
+    {
+      "file": "math-23aa02ea0754.svg",
+      "latex": "\\zeta=\\frac{s}{z},\\qquad 0<\\zeta<\\frac13."
+    },
+    {
+      "file": "math-db8a0c40c50c.svg",
+      "latex": "\\begin{aligned}\na_f&=\\frac{m\\zeta}{z^2},\\qquad r=m(1-3\\zeta),\\\\\n\\frac\\beta e&=z(1-\\zeta),\\qquad d=\\frac{m\\zeta}{1-\\zeta}.\n\\end{aligned}"
+    },
+    {
+      "file": "math-f67aa58b02ad.svg",
+      "latex": "f(z+u)=m(1-\\zeta)+\\frac{m\\zeta}{z}u-\\frac{m\\zeta}{z^2}u^2."
+    },
+    {
+      "file": "math-5c95af263b10.svg",
+      "latex": "\\Phi(u,w)=\\left(xf'(x)+\\frac wx\\right)w\n-\\frac{xH(m-H)}m\\left(\\frac{ex(m-H)}\\beta-d\\right)."
+    },
+    {
+      "file": "math-1c007bc3b980.svg",
+      "latex": "\\dot w=-Au^3+Buw+\\Phi_4(u,w)+O_{\\mathrm w}(5),"
+    },
+    {
+      "file": "math-14aa886581d1.svg",
+      "latex": "A=\\frac{m^2\\zeta^2}{z^2},\n\\qquad B=-\\frac{m\\zeta}{z(1-\\zeta)},"
+    },
+    {
+      "file": "math-1664d52e2e5b.svg",
+      "latex": "\\Phi_4=\\frac{\\zeta}{z^3(1-\\zeta)}\n\\left[-m^2\\zeta^2u^4+mz(3\\zeta-2)u^2w+z^2w^2\\right]."
+    },
+    {
+      "file": "math-baf28ad0fb39.svg",
+      "latex": "\\begin{aligned}\nQ&=w^2-\\frac B2u^2w+\\frac A2u^4\\\\\n&=\\left(w-\\frac B4u^2\\right)^2\n+\\frac{8A-B^2}{16}u^4.\n\\end{aligned}"
+    },
+    {
+      "file": "math-a71e5bba2312.svg",
+      "latex": "\\eta_5=\\frac{m^2\\zeta^2(30\\zeta^3-57\\zeta^2+21\\zeta+2)}\n{2z^3(1-\\zeta)L},"
+    },
+    {
+      "file": "math-302cb01d1736.svg",
+      "latex": "\\eta_{31}=\\frac{m\\zeta(60\\zeta^4-213\\zeta^3+280\\zeta^2-164\\zeta+36)}\n{2z^2(1-\\zeta)^2L}."
+    },
+    {
+      "file": "math-0a4dfb07f865.svg",
+      "latex": "\\mathcal XV-(\\operatorname{div}\\mathcal X)V\n=\\Lambda u^2Q+O_{\\mathrm w}(7),"
+    },
+    {
+      "file": "math-af23433d286c.svg",
+      "latex": "\\boxed{\\Lambda=\\frac{m\\zeta(15\\zeta^2-27\\zeta+10)}{z^2L}>0.}"
+    },
+    {
+      "file": "math-108c60b6e6ff.svg",
+      "latex": "u=R\\cos\\varphi,\\qquad\nw=\\sqrt A\\,R^2\\sin\\varphi."
+    },
+    {
+      "file": "math-0d51425551d6.svg",
+      "latex": "\\frac{\\dot\\varphi}{R}\n=\\frac{-\\sqrt A(C^4+2S^2)+BC^2S}{C^2+2S^2}+O(R)."
+    },
+    {
+      "file": "math-c9db1c49b222.svg",
+      "latex": "I=\\int\\left(\\frac{\\mathcal XV}{V}-\\operatorname{div}\\mathcal X\\right)dt\n=\\int\\Lambda u^2\\,dt+O(R_0^2)>0"
+    },
+    {
+      "file": "math-6edd87cd2ccf.svg",
+      "latex": "\\int\\frac{\\mathcal XV}{V}\\,dt\n=2\\log\\frac{\\Pi(w)}w."
+    },
+    {
+      "file": "math-6d28302dd857.svg",
+      "latex": "\\Pi'(w)=\\frac{w}{\\Pi(w)}\n\\exp\\left(\\int\\operatorname{div}\\mathcal X\\,dt\\right)\n=\\frac{\\Pi(w)}w e^{-I}."
+    },
+    {
+      "file": "math-3cbdb3e257c6.svg",
+      "latex": "\\frac{d}{dw}\\log\\frac{\\Pi(w)}w\n=\\frac{e^{-I}-1}{w}<0."
+    }
+  ]
+}
