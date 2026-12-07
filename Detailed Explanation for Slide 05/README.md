@@ -97,16 +97,16 @@
 
 ## 03 — Literature & Mathematical Analysis（文献与模型逐步对照）
 
-**请逐行从左往右读。** 左边是调研文献中的实际分析路径或明确标出的标准数学判据；右边在同一步对我们的原始有量纲模型进行代入、求导、证明和核验。完整推导**直接在对应右栏展开**，不再把文献与计算拆成两份独立摘要。
+**请逐行从左往右读。** 左边是调研文献中的实际分析路径或明确标出的标准数学判据；右边在同一步对我们的原始有量纲模型进行代入、求导、证明和核验。左栏按 Haque (2011) 的原始方程复算，明确标注补推；右栏保留本模型完整推导。
 
 ### 5.1 · 消元并确定生态可行区间
 
 <table>
 <thead><tr><th width="50%">文献的分析流程 · Literature Workflow</th><th width="50%">我们的对应分析 · Model Calculation</th></tr></thead>
 <tbody>
-<tr><td><strong>1. 文献步骤 / 数学判据</strong><p><a href="https://doi.org/10.1016/j.mbs.2011.07.003">Haque (2011) · Mathematical Biosciences, steady-state analysis</a></p><p>原论文先从捕食者–猎物二维稳态方程出发：同时令 F₁(X,Y)=0、F₂(X,Y)=0，再区分捕食者缺席与共存情况。||The cited predator–prey study starts from simultaneous steady-state equations F₁(X,Y)=F₂(X,Y)=0 and separates boundary states from coexistence.</p></td><td><strong>1. 我们的代入 / 推导</strong><p>undefined</p></td></tr>
-<tr><td><strong>2. 文献步骤 / 数学判据</strong><p>文献式的消元顺序：先用一条 nullcline 表示一个未知量，再代入另一方程，所得根才是稳态候选者。||Elimination workflow: solve one nullcline for one variable, substitute it into the other, and treat resulting roots as candidate steady states.</p></td><td><strong>2. 我们的代入 / 推导</strong><p>undefined</p></td></tr>
-<tr><td><strong>3. 文献步骤 / 数学判据</strong><p>稳态存在性与种群可行性是两个检验：代数方程的实根还必须回代检查 X&gt;0、Y&gt;0。||Existence of a real algebraic root and ecological feasibility are separate tests: substitute each root back and require X&gt;0,Y&gt;0.</p></td><td><strong>3. 我们的代入 / 推导</strong><p>undefined</p><details><summary><strong>具体数学说明：5.1 对应步骤的完整计算</strong></summary>
+<tr><td><strong>1. 原文实际计算</strong><p><a href="https://doi.org/10.1016/j.mbs.2011.07.003">Haque (2011)，第2–5、7–8页：式(2.1)、(3.1)–(3.2)，§3.1.1、§3.2、§4</a></p><p>Haque 的有量纲原模型（2.1a,b）：令 S=ax+by+c，F₁=rx(1−x/k)−mxy/S，F₂=emxy/S−dy−hy²。这里 a,b,c 是原论文的三个分母参数，h 是捕食者种内竞争参数。</p><p>令 F₁=F₂=0。若 x=0，则 F₂=−y(d+hy)，非负根只有 y=0；若 y=0，则 F₁=rx(1−x/k)，所以有 E₀=(0,0) 和 E₁=(k,0)。其余解必须同时满足 x&gt;0、y&gt;0。原文 §3.1.1 将共存点记为 E₂。</p></td><td><strong>1. 对应计算</strong><p>令我们模型的两条 ODE 同时为零，先得 E₀、E₁；对 X,Y&gt;0 分别除以 X、Y，求两个零增长条件。</p></td></tr>
+<tr><td><strong>2. 原文实际计算</strong><p>原文 §3.1.1 的消元方向是先求猎物坐标。设 z=y₂，L(z)=em−a(d+hz)，B(z)=bz+c。由 F₂/z=0 得 emx₂=(d+hz)(ax₂+B)，故 Lx₂=(d+hz)B，从而 x₂=(d+hz)B/L。这就是原文 E₂ 的坐标公式。</p><p>补推：ax₂+B=B[ a(d+hz)+L]/L=emB/L。再由 F₁/x₂=0 得 r(1−x₂/k)=mz/S；代入 S=emB/L 后，两边乘 keBL，得到 r e B[kL−(d+hz)B]=kzL²。</p><p>所以原论文的三次方程 (3.1) 可由 Q(z)=kzL²+reB[(d+hz)B−kL]=0 重建。下面逐项展开，不直接把我们的 P(X) 代替 Q(z)。</p></td><td><strong>2. 对应计算</strong><p>从捕食者方程得 Y=emX/d−β。代入猎物方程，得到 P(X)=m(X−s)−Xf(X)=0，其中 s=dβ/(em)。</p></td></tr>
+<tr><td><strong>3. 原文实际计算</strong><p>原文要求 z&gt;0 且 em−da−hza&gt;0（§3.1.1，式 (3.1) 后）。从坐标公式可见：分子 (d+hz)(bz+c)&gt;0，所以 x₂&gt;0 当且仅当 L&gt;0。由于 h,a&gt;0，必有 em&gt;ad，且 0&lt;z&lt;(em−ad)/(ah)。</p><p>补推：由 r(1−x₂/k)=mz/S&gt;0 得 x₂&lt;k。因此每个候选实根需满足上述严格不等式，再将 x₂,z 回代 F₁,F₂。若 L=0，不能使用乘分母得到的多项式根；若 z=0，则为边界，不计入共存。</p><p>在 m&gt;m[tc]=d(ak+c)/(ek) 时，Q(0)=re c[dc−k(em−ad)]&lt;0，而 Q((em−ad)/(ah))=re(d+hz)B²&gt;0，因此至少有一个根在该可行 z 区间（补充介值证明）。</p></td><td><strong>3. 对应计算</strong><p>验证 Y&gt;0 等价于 X&gt;s；由 f(X)&gt;0 得 X&lt;k。P(s)&lt;0、P(k)&gt;0；区间外正轴的符号证明所有正根可行。下方完整展开。</p><details><summary><strong>具体数学说明：5.1 对应步骤的完整计算</strong></summary>
 <h6>两条零增长线</h6>
 <p>令 <code>\dot y=0</code>。如果 <code>Y=0</code>，得到猎物独存边界；若 <code>Y\gt 0</code>，则</p>
 <p><img src="equations/math-7f0e222e9bf3.svg" alt="\frac{emX}{\beta+Y}=d \ \Longleftrightarrow\quad Y_G(X)=\frac{emX}{d}-\beta." /></p>
@@ -145,9 +145,9 @@
 <table>
 <thead><tr><th width="50%">文献的分析流程 · Literature Workflow</th><th width="50%">我们的对应分析 · Model Calculation</th></tr></thead>
 <tbody>
-<tr><td><strong>1. 文献步骤 / 数学判据</strong><p><a href="https://doi.org/10.1016/j.mbs.2011.07.003">Standard polynomial root tests · Descartes' sign rule (used alongside Haque 2011)</a></p><p>实多项式的正根计数先使用 Descartes' Rule of Signs：观察按降幂排列的非零系数出现几次符号变化。此判据属于标准代数工具，不是从相关生态论文中直接照搬的特殊定理。||Apply the standard Descartes' rule of signs: count sign changes in nonzero coefficients in descending order. This is ordinary algebra, not a model-specific theorem copied from the ecological article.</p></td><td><strong>1. 我们的代入 / 推导</strong><p>undefined</p></td></tr>
-<tr><td><strong>2. 文献步骤 / 数学判据</strong><p>正根计数之后还需要用负半轴检验与可行区间端点检验排除错误的根数解释。||Root counting must be supplemented by checks on the negative axis and the endpoints of the feasible interval.</p></td><td><strong>2. 我们的代入 / 推导</strong><p>undefined</p></td></tr>
-<tr><td><strong>3. 文献步骤 / 数学判据</strong><p>若 m&gt;r，系数符号变为 +,−,+,−，笛卡尔法则只允许一个或三个正根；究竟是哪一种，要进入判别式步骤。||If m&gt;r, the sign sequence +,−,+,− permits one or three positive roots; the cubic discriminant resolves which possibility occurs.</p></td><td><strong>3. 我们的代入 / 推导</strong><p>undefined</p><details><summary><strong>具体数学说明：5.2 对应步骤的完整计算</strong></summary>
+<tr><td><strong>1. 原文实际计算</strong><p><a href="https://doi.org/10.1016/j.mbs.2011.07.003">Haque (2011)，第2–5、7–8页：式(2.1)、(3.1)–(3.2)，§3.1.1、§3.2、§4</a></p><p>展开原文 (3.1)–(3.2) 的多项式。令 L₀=em−ad，于是 L=L₀−ahz，B=bz+c。</p><p>kzL²=k a²h²z³−2kL₀ahz²+kL₀²z。</p><p>(d+hz)B−kL=hbz²+(db+hc+kah)z+dc−kL₀。</p><p>将第二个式子乘 re(bz+c)，再与第一项相加，就得到 Q(z)=Az³+B₁z²+Cz+D。补推系数：</p><p>A=ka²h²+rehb²；</p><p>B₁=−2kL₀ah+re[b(db+hc+kah)+chb]；</p><p>C=kL₀²+re[b(dc−kL₀)+c(db+hc+kah)]；</p><p>D=rec(dc−kL₀)。</p><p>以上是从 (2.1) 直接复算的紧凑系数形式；A,B₁,C,D 对应原文三次项至常数项，不把 B₁ 与 B(z) 混淆。</p></td><td><strong>1. 对应计算</strong><p>展开弱 Allee 函数并乘 X：P=AX³+BX²+CX+D，A=rα/k，B=−r(α−1/k)，C=m−r，D=−dβ/e。</p></td></tr>
+<tr><td><strong>2. 原文实际计算</strong><p>原文 (3.1) 采用 Cardano 法求实根，不是在 §3.1.1 中直接给出本项目的 m≤r 判据。这里补用 Descartes 符号法则分析刚推导的 Q：A&gt;0；当 m&gt;m[tc] 时 D&lt;0；B₁、C 的符号取决于 a,b,c,h 和其他参数，并不能从本项目的弱 Allee 条件直接确定。</p><p>若 (B₁,C) 不同时满足 B₁&lt;0、C&gt;0，非零系数序列只有一次符号变化，因此 Q 有一个正根（计重数）。若 B₁&lt;0、C&gt;0，则符号序列 +,−,+,− 有三次变化，正根数可为 1 或 3。零系数按规则跳过。</p></td><td><strong>2. 对应计算</strong><p>αk&gt;1 给出 A&gt;0、B&lt;0、D&lt;0；m≤r 时 C≤0，忽略零系数后仅一次符号变化，故恰有一个简单正根。</p></td></tr>
+<tr><td><strong>3. 原文实际计算</strong><p>在 B₁&lt;0、C&gt;0 的情形，设 u≥0，则 Q(−u)=−Au³+B₁u²−Cu+D&lt;0。因此三个互异实根如果出现，必全为正数。这是补充的代数检验。</p><p>不过原论文还要求 L(z)&gt;0。不能仅从“正根”推导所有根均可行；应对每个 z 检查 0&lt;z&lt;L₀/(ah)，计算 x₂=(d+hz)B/L，再验证 x₂&lt;k。相比之下，我们的 P(X) 可以独立证明所有正根落在 (s,k)；两模型的可行性论证不是同一条公式。</p></td><td><strong>3. 对应计算</strong><p>m&gt;r 时 C&gt;0；P(−u)=−Au³+Bu²−Cu+D&lt;0。实根全为正，再用 5.1 的可行区间与判别式分类。</p><details><summary><strong>具体数学说明：5.2 对应步骤的完整计算</strong></summary>
 <p>原来的弱阿利增长函数为</p>
 <p>![f(X)=r\left(1-\frac Xk\right)(1+\alpha X) =r\left\[1+\left(\alpha-\frac1k\right)X-\frac{\alpha}{k}X^2\right\].](equations/math-2bb000e84952.svg)</p>
 <p>乘以 <code>X</code>：</p>
@@ -171,8 +171,8 @@
 <table>
 <thead><tr><th width="50%">文献的分析流程 · Literature Workflow</th><th width="50%">我们的对应分析 · Model Calculation</th></tr></thead>
 <tbody>
-<tr><td><strong>1. 文献步骤 / 数学判据</strong><p><a href="https://doi.org/10.1016/j.mbs.2011.07.003">Standard cubic discriminant and model-specific root counting (Haque 2011 for ecological context)</a></p><p>三次判别法针对 aX³+bX²+cX+d₀，计算 Δ=b²c²−4ac³−4b³d₀−27a²d₀²+18abcd₀。它区分三个不同实根、一个实根与重根。||The standard cubic discriminant Δ=b²c²−4ac³−4b³d₀−27a²d₀²+18abcd₀ separates three distinct real roots, one real root, and repeated-root cases.</p></td><td><strong>1. 我们的代入 / 推导</strong><p>undefined</p></td></tr>
-<tr><td><strong>2. 文献步骤 / 数学判据</strong><p>判别式的判定顺序：Δ&gt;0 三个不同实根；Δ&lt;0 一个实根；Δ=0 至少一个重根。还需独立验证每个根的生态可行性。||Decision sequence: Δ&gt;0 gives three distinct real roots; Δ&lt;0 one real root; Δ=0 repeated roots. Ecological feasibility remains a separate check.</p></td><td><strong>2. 我们的代入 / 推导</strong><p>undefined</p><details><summary><strong>具体数学说明：5.3 对应步骤的完整计算</strong></summary>
+<tr><td><strong>1. 原文实际计算</strong><p><a href="https://doi.org/10.1016/j.mbs.2011.07.003">Haque (2011)，第2–5、7–8页：式(2.1)、(3.1)–(3.2)，§3.1.1、§3.2、§4</a></p><p>原文在 (3.1) 后调用 Cardano 法并引入 G、H。为避免把原文印刷的系数记号与标准三次式混用，这里对刚复算的 Q=Az³+B₁z²+Cz+D 明确推导。置 z=w−B₁/(3A)，除以 A，得到 w³+pw+q=0：</p><p>p=(3AC−B₁²)/(3A²)，q=(2B₁³−9AB₁C+27A²D)/(27A³)。</p><p>置 w=u+v，则 w³+pw+q=u³+v³+(3uv+p)(u+v)+q。取 uv=−p/3、u³+v³=−q。故 u³、v³ 是 t²+qt−(p/3)³=0 的两根。</p><p>定义 Hc=(q/2)²+(p/3)³，u³=−q/2+√Hc，v³=−q/2−√Hc。取满足 uv=−p/3 的立方根配对，z=u+v−B₁/(3A)。这是标准 Cardano 展开（对原文省略步骤的补推）。</p></td><td><strong>1. 对应计算</strong><p>平移 X=u−B/(3A)，求 p,q 和 Cardano 辅助量 H；再通过 ΔP=−108A⁴H 计算原三次式的判别式。</p></td></tr>
+<tr><td><strong>2. 原文实际计算</strong><p>定义 ΔQ=B₁²C²−4AC³−4B₁³D−27A²D²+18AB₁CD。把上一步 p、q 代入可化为 ΔQ=A⁴(−4p³−27q²)=−108A⁴Hc。于是 Hc&gt;0 对应一个实根；Hc&lt;0 对应三个不同实根；Hc=0 对应重根。原文 §3.1.1 关于实根数的印刷文字出现重复的大于号，故此处以这个可独立核验的恒等式判断，而不照抄该符号。</p><p>每个实根还须代入 x₂=(d+hz)(bz+c)/L；只保留 z&gt;0 且 L&gt;0 的根，并检查原方程残差。原文将三个共存点记为 E₂ᴵ、E₂ᴵᴵ、E₂ᴵᴵᴵ。</p></td><td><strong>2. 对应计算</strong><p>ΔP&gt;0、&lt;0、=0 分别表示三不同实根、一个实根、重根；与 C 的符号和 s&lt;X&lt;k 联合判断共存数量。</p><details><summary><strong>具体数学说明：5.3 对应步骤的完整计算</strong></summary>
 <p>对于一般三次式</p>
 <p><img src="equations/math-d4e8d3ca606c.svg" alt="P(X)=AX^3+BX^2+CX+D,\qquad A\ne0," /></p>
 <p>其判别式定义为</p>
@@ -212,8 +212,8 @@
 <table>
 <thead><tr><th width="50%">文献的分析流程 · Literature Workflow</th><th width="50%">我们的对应分析 · Model Calculation</th></tr></thead>
 <tbody>
-<tr><td><strong>1. 文献步骤 / 数学判据</strong><p><a href="https://doi.org/10.1016/j.mbs.2011.07.003">Polynomial multiplicity test · model-specific derivation</a></p><p>重根判定使用 P(z)=P'(z)=0；若 P''(z)≠0 为二重根，若 P''(z)=0、P'''(z)≠0 则是三重根。这个判据只数代数重数，不直接分类稳定性。||A repeated root satisfies P(z)=P'(z)=0; P''(z)≠0 identifies a double root, while P''(z)=0 and P'''(z)≠0 identifies a triple root. Multiplicity alone does not classify stability.</p></td><td><strong>1. 我们的代入 / 推导</strong><p>undefined</p></td></tr>
-<tr><td><strong>2. 文献步骤 / 数学判据</strong><p>在求根的文献式流程中必须区分不同根数和按重数计数：二重根加一单根只提供两个不同平衡点。||Always distinguish the number of distinct roots from algebraic multiplicity: one double root plus one simple root yields only two distinct equilibria.</p></td><td><strong>2. 我们的代入 / 推导</strong><p>undefined</p><details><summary><strong>具体数学说明：5.4 对应步骤的完整计算</strong></summary>
+<tr><td><strong>1. 原文实际计算</strong><p><a href="https://doi.org/10.1016/j.mbs.2011.07.003">Haque (2011)，第2–5、7–8页：式(2.1)、(3.1)–(3.2)，§3.1.1、§3.2、§4</a></p><p>原文 §3.1.1 讨论相等根，并在 §3.2.3(iii) 与图 3 继续分析鞍结；这里补出对 Q 的重数计算。Q′(z)=3Az²+2B₁z+C，Q″(z)=6Az+2B₁，Q‴(z)=6A&gt;0。</p><p>若 Q(z₀)=Q′(z₀)=0 且 Q″(z₀)≠0，则 Q=A(z−z₀)²(z−z₁)，从 z² 项得到 z₁=−B₁/A−2z₀；因此 Q″(z₀)=2A(z₀−z₁)≠0。两不同根若都满足可行条件，就对应两个共存位置。</p></td><td><strong>1. 对应计算</strong><p>求 P′、P″、P‴，由 P(z)=P′(z)=0 及 P″(z)≠0 得 P=A(X−z)²(X−w)，并区分两个不同的位置。</p></td></tr>
+<tr><td><strong>2. 原文实际计算</strong><p>三重根需 Q=Q′=Q″=0。由 Q″=0 得 z₀=−B₁/(3A)，再代入 Q′=0 得 3AC=B₁²；代回 Q=0 得 27A²D=B₁³。此时 Q=A(z−z₀)³，只有一个不同根；仍需 z₀&gt;0 与 L(z₀)&gt;0。</p><p>这是对论文图 5(d) 所示三根区域边界的代数补充，不是声称作者在 §3.1.1 已证明 cusp 的全部动力学非退化条件。鞍结和 cusp 的动力学验证属于后续步骤。</p></td><td><strong>2. 对应计算</strong><p>P″(z)=0 给出三重根；P=A(X−z)³，只回代一次 Y=emz/d−β，故一个共存位置。</p><details><summary><strong>具体数学说明：5.4 对应步骤的完整计算</strong></summary>
 <h6>为什么 <code>P(z)=P'(z)=0</code> 表示重根？</h6>
 <p>若 <code>z</code> 是一个二重根、<code>w</code> 是另一简单根，则</p>
 <p><img src="equations/math-fffc1c187ff8.svg" alt="P(X)=A(X-z)^2(X-w),\qquad z\ne w." /></p>
@@ -254,8 +254,8 @@
 <table>
 <thead><tr><th width="50%">文献的分析流程 · Literature Workflow</th><th width="50%">我们的对应分析 · Model Calculation</th></tr></thead>
 <tbody>
-<tr><td><strong>1. 文献步骤 / 数学判据</strong><p><a href="https://doi.org/10.1016/j.mbs.2011.07.003">Haque (2011) · analytic results checked with numerical examples</a></p><p>理论判别给出根数以后，数值/解析案例应完成四步：固定参数→解 P→筛选可行根→回代 Y。只报告判别式符号而不检查根坐标是不完整的。||After classifying root counts, a complete worked case fixes parameters, solves P, filters feasible roots, and reconstructs Y. A discriminant sign alone is not a checked equilibrium.</p></td><td><strong>1. 我们的代入 / 推导</strong><p>undefined</p></td></tr>
-<tr><td><strong>2. 文献步骤 / 数学判据</strong><p>研究报告的分析过程必须把“存在多个稳态”和“这些稳态吸引轨迹”严格分开，稳定性需要另外求 Jacobian。||The workflow separates the existence of several equilibria from their attractiveness; stability requires an independent Jacobian calculation.</p></td><td><strong>2. 我们的代入 / 推导</strong><p>undefined</p><details><summary><strong>具体数学说明：5.5 对应步骤的完整计算</strong></summary>
+<tr><td><strong>1. 原文实际计算</strong><p><a href="https://doi.org/10.1016/j.mbs.2011.07.003">Haque (2011)，第2–5、7–8页：式(2.1)、(3.1)–(3.2)，§3.1.1、§3.2、§4</a></p><p>原文 §4、表 7 使用实际量纲参数，图 2(b) 选 m=24.17。用表 7 的默认值另作独立复算示例：r=.806,k=100,a=15,b=16,c=17,e=.333,d=.3,h=.01,m=24.17。</p><p>于是 L₀=3.54861，L(z)=3.54861−.15z，B(z)=16z+17，z 的可行上界为 23.6574。求 Q(z)=0 的区间内根 z≈13.56066376，代入 x₂=(.3+.01z)(16z+17)/(3.54861−.15z) 得 x₂≈67.29511574。</p><p>用未四舍五入坐标回代得 F₁≈3.6×10⁻¹⁵、F₂≈−2.2×10⁻¹⁶；因此这个候选满足原稳态方程。这里是基于表 7 参数的补充复算，不把它冒充图 2(b) 未列明的精确坐标。</p><p>原文 §4、图 5(d) 另随 m,h 改变展示一个及三个正共存点的区域；图 3 显示折叠。本项目右列使用不同参数族展示四种重数结构。</p></td><td><strong>1. 对应计算</strong><p>使用报告的参数族，逐项求 Pm、ΔP(m)、可行根及对应 Y。下面有两个精确二重根和一个精确三重根的计算。</p></td></tr>
+<tr><td><strong>2. 原文实际计算</strong><p>原文 §3.2 把稳态求解与稳定性分开。对 S=ax₂+bz+c 使用两个平衡条件简化 Jacobian：J₁₁=−rx₂/k+max₂z/S²，J₁₂=−mx₂(ax₂+c)/S²，J₂₁=emz(bz+c)/S²，J₂₂=−embx₂z/S²−hz。</p><p>上例得到 trJ≈−.54001847、detJ≈.08733217，所以两个特征值实部为负（局部吸引）。这些值来自另一次 Jacobian 计算，并非由 Q 的根数推断。原文 §3.2.3(i) 同样采用迹和行列式判断 E₂ 的局部稳定性。</p></td><td><strong>2. 对应计算</strong><p>根数与稳定性分开：此处只由 P、Y 及可行区间计数；稳定性需在 P7–P8 另外计算 Jacobian 和非线性项。</p><details><summary><strong>具体数学说明：5.5 对应步骤的完整计算</strong></summary>
 <p>以下均使用<strong>原始时间、原始密度及原始参数</strong>。前三类例子采用报告 Section 4.2.1 中的固定参数族：</p>
 <p><img src="equations/math-741af38bdd8f.svg" alt="(r,k,\alpha,\beta,e,d)= \left(\frac{17}{3},\frac{17}{3},1,\frac83,1,1\right)," /></p>
 <p>仅改变捕食强度 <code>m</code>。此时</p>
