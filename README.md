@@ -10,6 +10,7 @@ MATH3082 Group 2 展示与 Q&A 的数学说明。按幻灯片编号进入对应�
 
 | Slide | 主题 | 这一页回答的数学问题 |
 | --- | --- | --- |
+| [00](Detailed%20Explanation%20for%20Slide%2000/README.md) | 研究问题的文献来源 | 教授指定了哪些论文？从中提炼了哪些数学研究思想？ |
 | [02](Detailed%20Explanation%20for%20Slide%2002/README.md) | 模型构建 | 每个变量、参数和增长／捕食项表示什么？ |
 | [03](Detailed%20Explanation%20for%20Slide%2003/README.md) | 入侵、灭绝与持续生存 | 捕食者能否建立种群？这个阈值对所有正初值意味着什么？ |
 | [04](Detailed%20Explanation%20for%20Slide%2004/README.md) | Transcritical 分岔 | 猎物独存与共存分支如何在入侵阈值交换稳定性？ |
@@ -23,6 +24,8 @@ MATH3082 Group 2 展示与 Q&A 的数学说明。按幻灯片编号进入对应�
 | [12](Detailed%20Explanation%20for%20Slide%2012/README.md) | 全局稳定性 | 哪些充分条件保证每个正初始状态都趋向唯一共存点？ |
 | [13](Detailed%20Explanation%20for%20Slide%2013/README.md) | 双稳定与吸引域 | 相同参数下，为什么不同初值会趋向不同稳定点？ |
 | [14](Detailed%20Explanation%20for%20Slide%2014/README.md) | 富营养化与吸引域切换 | 两个稳定点仍然稳定时，提高环境容量为何能改变最终状态？ |
+
+先阅读 [Slide 00：指定论文及提炼出的研究思想](Detailed%20Explanation%20for%20Slide%2000/README.md)，再查看模型与后续数学证明。Slide 00 说明研究问题来源；Slide 02 说明原模型与生态机制；P3–P14 展示具体分析。
 
 ## 每页的阅读顺序
 

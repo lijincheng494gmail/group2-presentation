@@ -10,6 +10,7 @@ Mathematical explanations accompanying the MATH3082 Group 2 presentation and Q&A
 
 | Slide | Topic | Mathematical question |
 | --- | --- | --- |
+| [00](Detailed%20Explanation%20for%20Slide%2000/README_EN.md) | Research ideas from the assigned literature | Which research questions were identified in the recommended papers? |
 | [02](Detailed%20Explanation%20for%20Slide%2002/README_EN.md) | Model formulation | What do the variables, parameters and growth/predation terms mean? |
 | [03](Detailed%20Explanation%20for%20Slide%2003/README_EN.md) | Invasion, extinction and permanence | Can predators establish, and what does the threshold imply for every positive initial state? |
 | [04](Detailed%20Explanation%20for%20Slide%2004/README_EN.md) | Transcritical bifurcation | How do the prey-only and coexistence branches exchange stability? |
@@ -23,6 +24,8 @@ Mathematical explanations accompanying the MATH3082 Group 2 presentation and Q&A
 | [12](Detailed%20Explanation%20for%20Slide%2012/README_EN.md) | Global stability | Which sufficient conditions make every positive initial state converge to the unique coexistence equilibrium? |
 | [13](Detailed%20Explanation%20for%20Slide%2013/README_EN.md) | Bistability and basins | Why can different initial states approach different sinks under identical parameters? |
 | [14](Detailed%20Explanation%20for%20Slide%2014/README_EN.md) | Enrichment and basin switching | Why can increased carrying capacity change the outcome while both sinks remain stable? |
+
+Start with [Slide 00: research questions extracted from the assigned literature](Detailed%20Explanation%20for%20Slide%2000/README_EN.md). Slide 00 explains where the research questions came from; Slide 02 presents the assigned model and its ecological mechanisms; Slides 03–14 give the detailed analysis.
 
 ## Reading each page
 

@@ -572,3 +572,15 @@ Slide 2 的陈述：捕食者越拥挤，个体捕食量越少；接近猎物独
 **参考文献：** Slide 2 引用 Ahrens, R. N. M., Walters, C. J., & Christensen, V. (2012). *Foraging arena theory*. Fish and Fisheries, 13(1), 41–59. [DOI: 10.1111/j.1467-2979.2011.00432.x](https://doi.org/10.1111/j.1467-2979.2011.00432.x)。
 
 以上数值和图像均为补充教学演示，不是原报告的数值实验。模型含分母中的捕食者干扰，不含额外的直接竞争死亡项 −hy²。
+
+
+## 2.5 模型来源与相关文献（Model Origins and Biological References）
+
+本页的**完整 ODE 与参数定义直接来自 Mainul 提供的 Project 3H (Version B)，§1.1.1, Eq. (1.1)**。下面文献分别提供生态机制及相关模型的研究背景，**并不意味着各篇论文都采用了本页完全相同的两条方程**。关于从指定论文提炼出的整体研究问题，见 [Slide 00 — Research Ideas](../Detailed%20Explanation%20for%20Slide%2000/README.md)。
+
+- **弱阿利效应的增长项 — Guin et al. (2023).** [*Influence of Allee effect on the spatiotemporal behavior of a diffusive predator–prey model with Crowley–Martin type response function*](https://doi.org/10.1038/s41598-023-28419-0), *Scientific Reports* **13**, 4710。其常见猎物增长项可写为 $Rx(1-x/K)(x-l)$；令 $R=r\alpha$, $K=k$, $l=-1/\alpha$，便与本页的 $rx(1-x/k)(1+\alpha x)$ **代数等价**。对应的是**增长项**，不是完整的摄食函数或空间扩散模型。
+- **Foraging-arena 的生态机制 — Ahrens, Walters & Christensen (2012).** [*Foraging arena theory*](https://doi.org/10.1111/j.1467-2979.2011.00432.x), *Fish and Fisheries* **13**, 41–59。讨论猎物脆弱／受保护状态及其交换如何限制捕食流量，支持本页的觅食机制解释；**不是本模型精确分母的直接公式来源**。
+- **捕食者相互干扰 — Beddington (1975).** [*Mutual Interference Between Parasites or Predators and its Effect on Searching Efficiency*](https://doi.org/10.2307/3866), *Journal of Animal Ecology* **44**, 331–340。说明搜索效率可能随捕食者密度增加而下降，是捕食者干扰的经典研究背景。
+- **相关捕食模型与动力学 — Haque (2011).** [*A detailed study of the Beddington–DeAngelis predator–prey model*](https://doi.org/10.1016/j.mbs.2011.07.003), *Mathematical Biosciences* **234**, 1–16。研究含捕食者竞争的相关模型，但其猎物增长律和完整摄食分母与本页不同，不应直接将其结果当作本模型的定理。
+
+**指定手稿说明：** Project Brief 的 References [2] 还列出 Khan et al. 的离散时间 Foraging-arena 手稿，并将本页摄食响应的模型来源联系到该手稿；由于确切公开版本尚未核实，这里依据任务书标注，不补写未经确认的 DOI 或具体定理。以上是文献补充，**本页原有模型、教学图、计算与结论没有调整**。
