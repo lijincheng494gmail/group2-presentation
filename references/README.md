@@ -1,5 +1,7 @@
 # 我们调研的文献 · Literature We Reviewed
 
+**本次上传的完整报告 / Latest uploaded full report:** [Report_Group2.pdf — GitHub 在线 PDF 预览 / View online](https://github.com/lijincheng494gmail/group2-presentation/blob/main/Report_Group2.pdf) (39 pages). 原 `references/report-v9/` 中的旧版本保留作对照。 / The earlier v9 copy remains available for comparison.
+
 [返回目录 / Back to index](../README.md) · [原报告与计算材料 / Original report and calculations](report-v9/README.md)
 
 每页第 03 部分把文献中的具体方程、计算和条件验证，与本模型的完整推导并排展开。左列注明原文章节、公式或定理位置；为读懂原文而补出的中间计算另行说明。以下索引给出所读版本与对应内容。

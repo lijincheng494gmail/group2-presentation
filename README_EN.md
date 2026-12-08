@@ -6,6 +6,12 @@
 
 Mathematical explanations accompanying the MATH3082 Group 2 presentation and Q&A. Choose a slide below. Each explanation has matching Chinese and English versions.
 
+## Full Report · View PDF Online
+
+**[Open Report_Group2.pdf · 39-page PDF in GitHub viewer](https://github.com/lijincheng494gmail/group2-presentation/blob/main/Report_Group2.pdf)**
+
+The original PDF is preserved for in-browser page-by-page viewing on GitHub, without using a Raw or download URL. Earlier v9 materials and source files remain under `references/report-v9/`.
+
 ## Browse by slide
 
 | Slide | Topic | Mathematical question |

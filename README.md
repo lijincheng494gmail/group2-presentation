@@ -6,6 +6,12 @@
 
 MATH3082 Group 2 展示与 Q&A 的数学说明。按幻灯片编号进入对应页面；每页默认中文，可在顶部切换英文。
 
+## 完整报告 · PDF 在线预览
+
+**[直接打开《Report_Group2.pdf》｜39 页 PDF（GitHub 内置预览）](https://github.com/lijincheng494gmail/group2-presentation/blob/main/Report_Group2.pdf)**
+
+这份报告保留原始 PDF 格式，可在 GitHub 页面直接翻页阅读，无须通过 Raw 或下载链接打开。原有 v9 资料与代码仍保留在 `references/report-v9/`。
+
 ## 按幻灯片查阅
 
 | Slide | 主题 | 这一页回答的数学问题 |
